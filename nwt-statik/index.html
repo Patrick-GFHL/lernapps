@@ -234,6 +234,7 @@ label.chk input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
 textarea.code{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px;background:#111;color:var(--text);border:3px solid var(--line);padding:8px}
 .inline-confirm{margin-top:10px;background:#4a1f1a;border:3px solid var(--line);padding:10px}
 @media (max-width:560px){body{font-size:17px}.q{font-size:19px}h1{font-size:14px}}
+.multb{font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;background:rgba(242,201,76,.18);border:1px solid rgba(242,201,76,.6);white-space:nowrap}.multb.low{background:rgba(150,150,150,.15);border-color:rgba(150,150,150,.5)}
 </style>
 </head>
 <body>
@@ -634,9 +635,9 @@ function renderMap(){
   }
   h+=`<div class="panel intro"><h2>NWT Kl. 9 · Statik</h2>
   <p>Auf der Baustelle muss alles halten! Jede Anlage ist ein Thema der Klassenarbeit (Tafelbild). Viele Aufgaben sind <b>Rechenaufgaben mit dem Taschenrechner</b>, die letzte Aufgabe jeder Runde ist eine <b>Schreibaufgabe</b> wie in der KA. Gerechnet wird mit <b>g = 10 N/kg</b>, falls nicht anders angegeben.</p>
-  <p class="muted">Wenn du in 6 Anlagen mindestens einen Stern hast, schwingt die Abrissbirne heran.</p></div>
+  <p class="muted">Wenn du in 6 Anlagen mindestens einen Stern hast, schwingt die Abrissbirne heran.</p><p class="muted" style="font-size:15px">🎁 Stationen mit fehlenden Sternen oder die du 5 Tage nicht geübt hast, geben <b>doppelte XP</b>. Dieselbe Station am selben Tag: ab der 3. Runde weniger XP.</p></div>
   <div class="worlds">`;
-  W.forEach((w,i)=>{const s=S.stars[w.id]||0;h+=`<button class="world" data-w="${w.id}"><div class="ic">${w.icon}</div><div><div class="num-badge">ANLAGE ${i+1}</div><div class="nm">${w.name}</div><div class="tp">${w.topic}</div>${w.note?`<div class="tag">${w.note}</div>`:''}<div class="stars">${starHtml(s)}</div></div></button>`;});
+  W.forEach((w,i)=>{const s=S.stars[w.id]||0;h+=`<button class="world" data-w="${w.id}"><div class="ic">${w.icon}</div><div><div class="num-badge">ANLAGE ${i+1}</div><div class="nm">${w.name}</div><div class="tp">${w.topic}</div>${(()=>{const pm=H.peekMult(APP,w.id,S.stars[w.id]||0);return pm.label?`<div class="multb ${pm.m<1?'low':''}" style="display:inline-block;margin-top:4px">${pm.label}</div>`:'';})()}${w.note?`<div class="tag">${w.note}</div>`:''}<div class="stars">${starHtml(s)}</div></div></button>`;});
   h+=`<button class="world boss ${unlocked?'':'locked'}" id="bossbtn"><div class="ic">💣</div><div><div class="num-badge">ENDBOSS</div><div class="nm">Die Abrissbirne</div><div class="tp">${unlocked?'14 gemischte Aufgaben, 3 Herzen. Hält dein Bauwerk stand?':`🔒 Noch ${6-worldsDone()} Anlage(n) mit mindestens 1 Stern nötig`}</div>${S.stats.bossWins?`<div class="stars">👑 ${S.stats.bossWins}× besiegt</div>`:''}</div></button></div>`;
   view.innerHTML=h;
   view.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>startWorld(b.dataset.w));
@@ -646,8 +647,8 @@ function renderMap(){
 
 /* ============ Spiel ============ */
 let P=null;
-function startWorld(id){const w=W.find(x=>x.id===id);const tasks=w.build().map(t=>Object.assign({w:id},t));P={world:id,name:w.name,icon:w.icon,tasks,i:0,res:[],combo:(S.curCombo||0),hints:0,boss:false,secs:0};renderTask();}
-function startBoss(){P={world:'boss',name:'Die Abrissbirne',icon:'💣',tasks:bossBuild(),i:0,res:[],combo:(S.curCombo||0),hints:0,boss:true,hearts:3,secs:0};renderTask();}
+function startWorld(id){const _m=H.roundMult(APP,id,S.stars[id]||0);const w=W.find(x=>x.id===id);const tasks=w.build().map(t=>Object.assign({w:id},t));P={mult:_m,world:id,name:w.name,icon:w.icon,tasks,i:0,res:[],combo:(S.curCombo||0),hints:0,boss:false,secs:0};renderTask();}
+function startBoss(){P={mult:H.roundMult(APP,'boss',3),world:'boss',name:'Die Abrissbirne',icon:'💣',tasks:bossBuild(),i:0,res:[],combo:(S.curCombo||0),hints:0,boss:true,hearts:3,secs:0};renderTask();}
 function bossSvg(hp){
   const ball=hp>0?'#3a3a42':'#777',sh=hp>0?'#5b5b66':'#999',eye=hp>0?'#ff5a3a':'#555';
   return `<svg width="116" height="116" viewBox="0 0 28 28" shape-rendering="crispEdges">
@@ -659,7 +660,7 @@ function renderTask(){
   document.onkeydown=null;const t=P.tasks[P.i];P.answered=false;P.usedHint=false;P.taskT=Date.now();
   let prog='';P.tasks.forEach((_,k)=>{prog+=`<span class="${k<P.res.length?(P.res[k]?'ok':'bad'):(k===P.i?'cur':'')}">${k<P.res.length?(P.res[k]?'🧱':'💥'):'⬜'}</span>`;});
   view.innerHTML=`<div class="playtop"><button class="btn small" id="quit">✕ Karte</button><div class="pix" style="font-size:11px">${P.icon} ${P.name}</div><div class="prog">${prog}</div>
-   ${P.boss?`<div class="hearts">${'❤️'.repeat(P.hearts)}${'🖤'.repeat(3-P.hearts)}</div>`:''}<div class="combo">${P.combo>=2?'COMBO ×'+P.combo:''}</div></div>
+   ${P.boss?`<div class="hearts">${'❤️'.repeat(P.hearts)}${'🖤'.repeat(3-P.hearts)}</div>`:''}${P.mult&&P.mult.label?`<div class="multb ${P.mult.m<1?'low':''}">${P.mult.label}</div>`:''}<div class="combo">${P.combo>=2?'COMBO ×'+P.combo:''}</div></div>
    ${P.boss?`<div class="boss-art">${bossSvg(P.hearts)}</div>`:''}
    <div class="panel"><div class="taskhead"><span class="pix">AUFGABE ${P.i+1} / ${P.tasks.length}</span>${t.hint?'<button class="btn small gold" id="hintb">💡 Tipp</button>':''}</div>
    <div class="q">${t.q}</div><div id="inp"></div><div id="hintbox"></div><div class="fb" id="fb"></div></div>`;
@@ -837,7 +838,7 @@ function answer(ok,extra){
   if(P.answered)return;P.answered=true;const t=P.tasks[P.i];let gain=0;
   P.secs+=Math.min(Date.now()-(P.taskT||Date.now()),300000)/1000;
   if(ok){P.combo++;S.curCombo=P.combo;S.stats.correct++;const w=t.w||P.world;S.stats.byWorld[w]=(S.stats.byWorld[w]||0)+1;
-    gain=10+(P.usedHint?0:5);if(P.combo%5===0)gain+=10;S.stats.bestCombo=Math.max(S.stats.bestCombo,P.combo);if(t.onOk)t.onOk();S.stats['k_'+t.kind]=(S.stats['k_'+t.kind]||0)+1;if(t.kind==='num'&&/curvebox/.test(t.q))S.stats.curveNum=(S.stats.curveNum||0)+1;}
+    gain=10+(P.usedHint?0:5);if(P.combo%5===0)gain+=10;gain=Math.max(1,Math.round(gain*((P.mult&&P.mult.m)||1)));S.stats.bestCombo=Math.max(S.stats.bestCombo,P.combo);if(t.onOk)t.onOk();S.stats['k_'+t.kind]=(S.stats['k_'+t.kind]||0)+1;if(t.kind==='num'&&/curvebox/.test(t.q))S.stats.curveNum=(S.stats.curveNum||0)+1;}
   else{P.combo=0;S.curCombo=0;if(P.boss)P.hearts--;}
   P.res.push(ok);if(gain)gainXP(gain);
   const last=P.i===P.tasks.length-1||(P.boss&&P.hearts<=0);
@@ -858,7 +859,7 @@ function finish(){
   if(P.boss){
     const won=P.hearts>0;
     logRound(true,null);
-    if(won){S.stats.bossWins++;if(P.hearts===3)S.stats.bossPerfect++;gainXP(100);}
+    if(won){S.stats.bossWins++;if(P.hearts===3)S.stats.bossPerfect++;gainXP(Math.round(100*P.mult.m));}
     h=`<div class="panel result"><div class="boss-art">${bossSvg(won?0:3)}</div><h2>${won?'Die Abrissbirne prallt ab, dein Bauwerk steht!':'Die Abrissbirne hat dein Bauwerk erwischt …'}</h2>
      <p>${right} von ${P.res.length} richtig${won?' · <b style="color:var(--gold)">+100 XP</b>':''}</p>
      <p class="muted">${won?'Stark! Das war fast schon Klassenarbeits-Niveau.':'Schau dir die Lösungswege nochmal an und trainiere die Welten, in denen es gehakt hat. Dann nochmal!'}</p>
@@ -870,7 +871,7 @@ function finish(){
     S.stars[P.world]=Math.max(prev,st);S.plays[P.world]=(S.plays[P.world]||0)+1;
     logRound(true,st);
     if(st===3&&P.hints===0)S.stats.nohint++;
-    if(st)gainXP(st*10);
+    if(st)gainXP(Math.max(1,Math.round(st*10*P.mult.m)));
     h=`<div class="panel result"><h2>${P.icon} ${P.name}: Runde beendet</h2><div class="bigstars">${[0,1,2].map(i=>i<st?'<span>★</span>':'<span class="off">★</span>').join('')}</div>
      <p>${right} von ${total} richtig${st?` · <b style="color:var(--gold)">+${st*10} XP</b> Sternbonus`:''}${st>prev&&prev>0?' · neuer Rekord!':''}</p>
      <p class="muted">${st===3?'Perfekt! Diese Anlage hast du im Griff.':st===2?'Fast perfekt. Noch eine Runde für den dritten Stern?':st===1?'Geschafft! Mit etwas Übung holst du mehr Sterne.':'Für einen Stern brauchst du '+Math.ceil(total*0.6)+' richtige. Versuch es gleich nochmal, die Aufgaben sind jedes Mal neu.'}</p>

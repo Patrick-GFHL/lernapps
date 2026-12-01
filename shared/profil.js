@@ -68,6 +68,26 @@
     return L;
   }
 
+
+  /* ---------- Anti-Farming: abnehmende Belohnung + Bonus für Schwachstellen ----------
+     Pro Station und Tag: Runde 1–2 volle Belohnung, Runde 3 halb, Runde 4 ein Viertel, ab Runde 5 ein Zehntel.
+     Doppelte Belohnung, solange die Station noch keine 3 Sterne hat oder 5+ Tage nicht geübt wurde. */
+  function farmInit(){ var t=day(); if(!P.farm || P.farm.day!==t){ P.farm={day:t,n:{},last:(P.farm&&P.farm.last)||{}}; } }
+  function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/864e5); }
+  function peekMult(app,world,stars){
+    farmInit(); var k=app+':'+world, n=P.farm.n[k]||0, last=P.farm.last[k];
+    var dim = n<2?1 : n===2?0.5 : n===3?0.25 : 0.1;
+    var weak = world!=='boss' && stars<3, stale = !!last && last!==day() && daysBetween(last,day())>=5;
+    var bonus = (weak||stale)?2:1, m=dim*bonus;
+    var parts=[];
+    if(bonus===2) parts.push(weak?'Sterne fehlen noch':'lange nicht geübt');
+    if(dim<1) parts.push((n+1)+'. Runde heute hier');
+    var f=String(m).replace('.',',');
+    var label = m===1 ? '' : (m>1?'🎁 Belohnung ×'+f:'⏬ Belohnung ×'+f)+(parts.length?' ('+parts.join(', ')+')':'');
+    return {m:m,n:n,bonus:bonus,dim:dim,label:label};
+  }
+  function roundMult(app,world,stars){ var r=peekMult(app,world,stars); var k=app+':'+world; P.farm.n[k]=r.n+1; P.farm.last[k]=day(); save(); return r; }
+
   var listeners = [];
   function emit(ev){ listeners.forEach(function(f){ try{ f(ev); }catch(e){} }); }
   function checkGlobal(){
@@ -101,6 +121,7 @@
     /* Lernprotokoll: eine Zeile pro Runde (auch abgebrochene). Wird nur auf diesem Gerät gespeichert. */
     logRound: function(e){ e.t = Date.now(); P.log.push(e); if(P.log.length > 1500) P.log = P.log.slice(-1500); save(); },
     getLog: function(){ return P.log.slice(); },
+    peekMult: peekMult, roundMult: roundMult,
     countApp: achOf,
     checkGlobal: checkGlobal,
     exportData: function(){ return JSON.parse(JSON.stringify(P)); },
