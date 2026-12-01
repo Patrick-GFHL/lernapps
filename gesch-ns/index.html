@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geschichtsarchiv 1933–1939 – Geschichte Klasse 9</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lern-Hub">
+<meta name="theme-color" content="#17171c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17171c; --panel:#2b2b33; --panel2:#35353f; --line:#0b0b0e;
+  --text:#f1efe6; --muted:#a9a7a0; --green:#5fbf3a; --green-d:#3c8a20;
+  --gold:#f2c94c; --red:#e05a47; --blue:#4fa3e0; --dia:#4ee6e0; --stone:#7d7d7d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:'Atkinson Hyperlegible',ui-monospace,Menlo,Consolas,monospace;font-size:19px;line-height:1.45;
+  background-image:linear-gradient(rgba(255,255,255,.025) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.025) 2px,transparent 2px);
+  background-size:32px 32px;min-height:100vh}
+h1,h2,h3,.pix{font-family:'Press Start 2P',ui-monospace,monospace;font-weight:400;letter-spacing:.5px}
+h1{font-size:18px;margin:0;line-height:1.5}
+h2{font-size:15px;margin:0 0 14px;line-height:1.6}
+h3{font-size:12px;margin:0 0 8px;line-height:1.6}
+sub,sup{font-size:.7em;line-height:0}
+button{font-family:inherit;font-size:18px;color:var(--text);cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 60px}
+
+/* ore strip */
+.ores{display:flex;overflow:hidden;height:44px;border-bottom:4px solid var(--line)}
+.ore{flex:0 0 44px;height:44px;position:relative;background:#6f6f6f;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:10px;color:rgba(0,0,0,.55)}
+.ore i{position:absolute;width:8px;height:8px}
+/* header */
+header.top{background:#202027;border-bottom:4px solid var(--line)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:12px 14px;max-width:980px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;background:var(--green);box-shadow:inset -4px -4px 0 var(--green-d),inset 4px 4px 0 rgba(255,255,255,.3);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.player{display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
+.rank{display:flex;align-items:center;gap:8px;font-weight:700}
+.rankblock{width:22px;height:22px;border:3px solid var(--line);box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.35)}
+.xpbar{flex:1;min-width:120px;height:18px;background:#111;border:3px solid var(--line);position:relative}
+.xpbar>div{height:100%;background:linear-gradient(#8ff05a,#5fbf3a);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:width .5s}
+.xptxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-shadow:1px 1px 0 #000}
+.streak{font-weight:700;white-space:nowrap}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 12px;max-width:980px;margin:0 auto}
+
+/* buttons */
+.btn{background:#6d6d78;border:3px solid var(--line);padding:9px 16px;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.22);text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{box-shadow:inset 4px 4px 0 rgba(0,0,0,.35)}
+.btn:disabled{filter:grayscale(1) brightness(.7);cursor:default}
+.btn.green{background:var(--green)}
+.btn.gold{background:#c99a1e}
+.btn.red{background:#b6412f}
+.btn.blue{background:#3b7fb8}
+.btn.small{font-size:16px;padding:6px 12px}
+.btn.on{background:var(--green)}
+
+/* panels */
+.panel{background:var(--panel);border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.07);padding:18px;margin:16px 0}
+.muted{color:var(--muted)}
+.intro p{margin:6px 0}
+
+/* world map */
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.world{background:var(--panel2);border:4px solid var(--line);padding:14px;text-align:left;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.08);transition:transform .1s}
+.world:hover{transform:translateY(-3px)}
+.world .ic{font-size:36px;line-height:1;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#1d1d23;border:3px solid var(--line);flex:0 0 52px}
+.world .nm{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;margin-bottom:4px}
+.world .tp{font-size:15px;color:var(--muted);line-height:1.3}
+.stars{color:var(--gold);font-size:20px;letter-spacing:2px;margin-top:6px}
+.stars .off{color:#55545c}
+.world.boss{grid-column:1/-1;background:#3a2346}
+.world.locked{filter:grayscale(.8);opacity:.75}
+.num-badge{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--muted)}
+.tag{display:inline-block;font-size:13px;background:#5a4a1e;border:2px solid var(--line);padding:0 6px;margin-top:4px}
+
+/* play */
+.playtop{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.prog{flex:1;display:flex;gap:4px;min-width:180px}
+.prog span{flex:1;height:16px;background:#111;border:3px solid var(--line)}
+.prog span.ok{background:var(--green)}
+.prog span.bad{background:var(--red)}
+.prog span.cur{background:#777}
+.hearts{font-size:22px;letter-spacing:2px}
+.combo{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--gold)}
+.q{font-size:21px;margin:6px 0 16px}
+.q .eq{display:inline-block;background:#1d1d23;border:3px solid var(--line);padding:6px 12px;margin:8px 0;font-size:22px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input.in{font-family:inherit;font-size:22px;width:170px;padding:8px 10px;background:#111;color:var(--text);border:3px solid var(--line);box-shadow:inset 3px 3px 0 rgba(0,0,0,.6)}
+input.in.exp{width:80px}
+input.in:focus{outline:3px solid var(--blue)}
+.unit{font-size:21px}
+.choices{display:grid;gap:10px}
+.choices .btn{text-align:left;font-size:18px;padding:12px 14px;background:#4a4a55}
+.choices .btn.right{background:var(--green)}
+.choices .btn.wrong{background:var(--red)}
+.fb{margin-top:16px}
+.fb .ok,.fb .bad{font-family:'Press Start 2P',monospace;font-size:12px;padding:10px 12px;border:3px solid var(--line);margin-bottom:10px;line-height:1.6}
+.fb .ok{background:var(--green-d)}
+.fb .bad{background:#8a3328}
+.sol{background:#1d1d23;border:3px solid var(--line);padding:12px 14px;font-size:18px}
+.sol ol{margin:4px 0;padding-left:22px}
+.hintbox{margin-top:12px;background:#4a3f1c;border:3px solid var(--line);padding:10px 12px;font-size:17px}
+.taskhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.taskhead .pix{font-size:10px;color:var(--muted)}
+
+/* element grid */
+.elgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:14px}
+.el{height:64px;font-family:'Press Start 2P',monospace;font-size:15px;background:#5b5b66;border:3px solid var(--line);
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.2)}
+.el.sel{background:var(--blue)}
+.el.right{background:var(--green)}
+.el.wrong{background:var(--red)}
+.el.miss{outline:4px dashed var(--gold);outline-offset:-8px}
+
+/* balance */
+.bal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:24px;margin:6px 0 14px}
+.sp{display:flex;align-items:center;gap:6px;background:#1d1d23;border:3px solid var(--line);padding:6px 8px}
+.sp .co{font-family:'Press Start 2P',monospace;font-size:16px;min-width:26px;text-align:center;color:var(--gold)}
+.sp .st{display:flex;flex-direction:column;gap:3px}
+.sp .st button{width:34px;height:26px;padding:0;font-size:16px;line-height:1;background:#5b5b66;border:2px solid var(--line)}
+.op{font-size:26px;color:var(--muted)}
+table.atoms{border-collapse:collapse;width:100%;font-size:17px;margin-bottom:12px}
+table.atoms td,table.atoms th{border:3px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+table.atoms th{background:#1d1d23;font-weight:600}
+.blk{display:inline-block;width:13px;height:13px;margin:1px;border:2px solid rgba(0,0,0,.6)}
+.cnt{font-weight:700;margin-right:6px}
+td.okc{background:rgba(95,191,58,.25)} td.badc{background:rgba(224,90,71,.25)}
+
+/* order */
+.orderpool,.orderlist{display:grid;gap:8px;margin-bottom:12px}
+.orderlist .item{background:#1d1d23;border:3px solid var(--line);padding:8px 10px}
+.orderlist .item b{color:var(--gold);margin-right:8px}
+
+/* result */
+.result{text-align:center}
+.bigstars{font-size:58px;color:var(--gold);letter-spacing:6px;margin:10px 0}
+.bigstars .off{color:#4d4c55}
+.bigstars span{display:inline-block;animation:pop .45s both}
+.bigstars span:nth-child(2){animation-delay:.25s}.bigstars span:nth-child(3){animation-delay:.5s}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.boss-art{display:flex;justify-content:center;margin:6px 0 4px}
+
+/* achievements */
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ach{display:flex;gap:12px;align-items:center;background:var(--panel2);border:4px solid var(--line);padding:10px 12px}
+.ach .ai{font-size:30px;width:50px;height:50px;flex:0 0 50px;display:flex;align-items:center;justify-content:center;background:#1d1d23;border:3px solid var(--line)}
+.ach .an{font-weight:700;font-size:18px}
+.ach .ad{font-size:15px;color:var(--muted);line-height:1.3}
+.ach.locked .ai{filter:grayscale(1) brightness(.5)}
+.ach.locked .an{color:var(--muted)}
+.ach.got{background:#2f3a28}
+
+/* cheat sheet */
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#f3ead2;color:#2a2418;border:4px solid var(--line);padding:14px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.card h3{color:#5a3d12}
+.card .f{font-size:21px;margin:4px 0}
+.card table{border-collapse:collapse;width:100%;font-size:16px}
+.card td{border:2px solid #b9a77a;padding:2px 6px}
+
+/* toast */
+#toasts{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:10px;z-index:50;pointer-events:none}
+.toast{background:#212126;border:4px solid var(--line);box-shadow:0 0 0 3px #6d6d78;padding:10px 14px;display:flex;gap:12px;align-items:center;min-width:260px;max-width:340px;animation:tin .4s both}
+.toast .ti{font-size:30px}
+.toast .tt{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gold);line-height:1.6}
+.toast .tn{font-weight:700}
+.toast.out{animation:tout .4s both}
+@keyframes tin{from{transform:translateX(120%)}to{transform:none}}
+@keyframes tout{to{transform:translateX(130%)}}
+.confetti{position:fixed;top:-20px;width:12px;height:12px;z-index:40;pointer-events:none;border:2px solid rgba(0,0,0,.5);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+.calc{max-width:420px}
+.cdisp{background:#a9b89c;color:#14180f;border:6px solid #1c1c1f;border-radius:6px;box-shadow:inset 3px 3px 0 rgba(0,0,0,.22);padding:8px 12px;min-height:76px;font-size:30px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;margin-bottom:12px;word-break:break-all;display:flex;flex-direction:column;justify-content:space-between}
+.cdisp .cline{text-align:left;min-height:1.2em;letter-spacing:.5px}
+.cdisp .ce{font-size:.78em;margin:0 1px}
+.cdisp .cneg{font-size:.8em;position:relative;top:-.12em;margin-right:1px}
+.cdisp .cunit{text-align:right;font-size:.55em;color:#3b4630}
+.cdisp .cur{display:inline-block;width:.5em;height:.95em;margin-left:2px;background:#2a3320;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.calc .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#141416;border:4px solid var(--line);border-radius:10px;padding:12px}
+.ck{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:24px;font-weight:600;height:54px;color:#fff;background:#2a2a2e;border:none;border-radius:9px;box-shadow:0 4px 0 #000,inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;touch-action:manipulation}
+.ck:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.ck.dg{background:#e9e9ec;color:#111}
+.ck.fn{background:#1f1f22;font-size:19px}
+.ck.w2{grid-column:span 2}
+.ck.op{background:#6f8796;font-size:24px}
+.cdisp .cres{text-align:right;font-size:.95em;min-height:1.1em}
+.cdisp .cop{margin:0 3px}
+.ck.ok{background:#6f8796;font-size:19px}
+.ck.op{background:#3a3d44;font-size:24px}
+.ck.go{background:var(--green);font-size:19px}
+.ck.wide{grid-column:span 2}
+.cdisp .cres{text-align:right;font-size:1em;min-height:1.15em;font-weight:700}
+.cdisp .cline{font-size:.8em;word-break:break-all}
+.ck:disabled{filter:grayscale(1) brightness(.7)}
+
+.curvebox{background:#1d1d23;border:3px solid var(--line);padding:6px;margin:8px 0;max-width:520px}
+.curvebox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.mrows{display:grid;gap:10px;margin-bottom:12px}
+.mrow{background:#1d1d23;border:3px solid var(--line);padding:8px 10px}
+.mrow.right{border-color:var(--green)}.mrow.wrong{border-color:var(--red)}
+.ml{font-size:18px;margin-bottom:6px}
+.mopts{display:flex;flex-wrap:wrap;gap:6px}
+.mo,.cw,.chip{font-family:inherit;font-size:16px;color:var(--text);background:#4a4a55;border:3px solid var(--line);padding:6px 10px;cursor:pointer;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.12);text-align:left}
+.mo.sel,.chip.sel{background:var(--blue)}
+.mo.corr{outline:3px solid var(--green);outline-offset:-3px}
+.mo:disabled,.cw:disabled{cursor:default}
+.cw:disabled{opacity:.35}
+.ctext{font-size:20px;line-height:2.1;background:#1d1d23;border:3px solid var(--line);padding:10px 12px;margin-bottom:12px}
+.slot{font-family:inherit;font-size:17px;min-width:110px;color:var(--text);background:#2b2b33;border:2px dashed #8a8a96;padding:2px 8px;margin:0 2px;cursor:pointer;vertical-align:middle}
+.slot.full{border-style:solid;background:#3b5e86}
+.slot.right{background:var(--green-d);border-color:var(--green)}.slot.wrong{background:#8a3328;border-color:var(--red)}
+.cpool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip.right{background:var(--green)}.chip.wrong{background:var(--red)}.chip.miss{outline:3px dashed var(--gold);outline-offset:-5px}
+.wt{width:100%;min-height:130px;font-family:inherit;font-size:18px;background:#111;color:var(--text);border:3px solid var(--line);padding:10px}
+.checkbox-panel{background:#1d1d23;border:3px solid var(--line);padding:12px;margin-top:12px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:17px;padding:5px 0;cursor:pointer}
+label.chk input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.prog span{display:flex;align-items:center;justify-content:center;font-size:13px;height:24px;line-height:1}
+.prog span.ok,.prog span.bad{background:#2b2b33}
+textarea.code{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px;background:#111;color:var(--text);border:3px solid var(--line);padding:8px}
+.inline-confirm{margin-top:10px;background:#4a1f1a;border:3px solid var(--line);padding:10px}
+@media (max-width:560px){body{font-size:17px}.q{font-size:19px}h1{font-size:14px}}
+
+.quelle{background:#2a2620;border-left:5px solid #b5873f;padding:10px 12px;margin:10px 0;border-radius:4px}
+.quelle .qt{font-style:italic;line-height:1.5}
+.quelle .qh{font-size:14px;color:#c9b28a;margin-top:6px}
+.ore i{position:absolute;display:block}
+</style>
+</head>
+<body>
+<div class="ores" id="ores"></div>
+<header class="top">
+  <div class="hrow">
+    <div class="brand"><a href="../" class="btn small" id="hublink" style="text-decoration:none">◀ Hub</a><div class="logo">🗄</div><h1>Geschichtsarchiv</h1></div>
+    <div class="player">
+      <div class="rank" id="rank"></div>
+      <div class="xpbar"><div id="xpfill" style="width:0"></div><div class="xptxt" id="xptxt"></div></div>
+      <div class="streak" id="streak"></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="btn small" data-nav="map">🗺 Karte</button>
+    <button class="btn small" data-nav="ach" id="navach">🏆 Erfolge</button>
+    <button class="btn small" data-nav="sheet">📜 Lernzettel</button>
+    <button class="btn small" data-nav="save">💾 Spielstand</button>
+  </nav>
+</header>
+<main class="wrap" id="view"></main>
+<div id="toasts"></div>
+
+<script src="../shared/profil.js"></script>
+<script>
+"use strict";
+/* ============ Daten ============ */
+const KEY='geschNS_v1';
+const A={H:1,C:12,N:14,O:16,Na:23,Mg:24,Al:27,S:32,Cl:35.5,Ca:40,Fe:56,Cu:63.5,Zn:65};
+const EN={H:'Wasserstoff',C:'Kohlenstoff',N:'Stickstoff',O:'Sauerstoff',Na:'Natrium',Mg:'Magnesium',Al:'Aluminium',S:'Schwefel',Cl:'Chlor',Ca:'Calcium',Fe:'Eisen',Cu:'Kupfer',Zn:'Zink'};
+const NAMES={H2O:'Wasser',CO2:'Kohlenstoffdioxid',O2:'Sauerstoff',H2:'Wasserstoff',N2:'Stickstoff',Cl2:'Chlor',NaCl:'Natriumchlorid',CH4:'Methan',NH3:'Ammoniak',MgO:'Magnesiumoxid',FeS:'Eisensulfid',HCl:'Chlorwasserstoff',H2SO4:'Schwefelsäure',CaCO3:'Calciumcarbonat',Al2O3:'Aluminiumoxid',Fe2O3:'Eisenoxid',CuO:'Kupferoxid',C2H6O:'Ethanol',ZnCl2:'Zinkchlorid',Cu2S:'Kupfersulfid',C3H8:'Propan',AlCl3:'Aluminiumchlorid',FeCl3:'Eisenchlorid',MgCl2:'Magnesiumchlorid',NaOH:'Natriumhydroxid',CO:'Kohlenstoffmonooxid',Cu2O:'rotes Kupferoxid',Na2O:'Natriumoxid',CaCl2:'Calciumchlorid',Fe:'Eisen',Mg:'Magnesium',C:'Kohlenstoff',Cu:'Kupfer',Al:'Aluminium',S:'Schwefel',Zn:'Zink',Na:'Natrium'};
+const ECOL={H:'#f4f4f4',O:'#e0473a',C:'#3a3a3a',N:'#3f7be0',Cl:'#56c24a',Na:'#9b59d0',Mg:'#c9c9d6',Al:'#a9b4bf',S:'#f2d23c',Ca:'#e8e2c8',Fe:'#b8693a',Cu:'#d9813f',Zn:'#7f97a8'};
+const NA=6.022e23, U=1.66e-24;
+
+/* ============ Helfer ============ */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pickN=(a,n)=>shuffle(a).slice(0,n);
+const r2=x=>Math.round(x*100)/100;
+function fmt(x,d=2){const p=Math.pow(10,d);return (Math.round(x*p)/p).toLocaleString('de-DE',{maximumFractionDigits:d});}
+function sci(x){let e=Math.floor(Math.log10(Math.abs(x)));let m=x/Math.pow(10,e);m=Math.round(m*100)/100;if(m>=10){m=m/10;e++;}return fmt(m,2)+' · 10<sup>'+e+'</sup>';}
+const fx=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
+const nm=f=>NAMES[f]||f;
+function parseF(f){const c={};f.replace(/([A-Z][a-z]?)(\d*)/g,(_,e,n)=>{c[e]=(c[e]||0)+(n?+n:1);return '';});return c;}
+function molar(f){const c=parseF(f);let s=0;for(const e in c)s+=A[e]*c[e];return Math.round(s*10)/10;}
+function breakdown(f){const c=parseF(f);return Object.keys(c).map(e=>(c[e]>1?c[e]+' · ':'')+fmt(A[e],1)+' u').join(' + ');}
+function coefHtml(c,f){return (c>1?c+' ':'')+fx(f);}
+function eqHtml(sp,nr){const l=sp.slice(0,nr).map(s=>coefHtml(s[1],s[0])).join(' + ');const r=sp.slice(nr).map(s=>coefHtml(s[1],s[0])).join(' + ');return l+' → '+r;}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+
+/* ============ Aufgaben-Bausteine ============ */
+function num(q,ans,unit,sol,hint,o){return Object.assign({kind:'num',q,ans,unit,sol,hint},o||{});}
+function sciT(q,ans,unit,sol,hint,o){return Object.assign({kind:'sci',q,ans,unit,sol,hint},o||{});}
+function mc(q,choices,e,o){const idx=shuffle(choices.map((_,i)=>i));return Object.assign({kind:'mc',q,choices:idx.map(i=>choices[i]),correct:idx.indexOf(0),sol:e},o||{});}
+const poolMC=p=>mc(p.q,p.c,p.e);
+
+/* ============ Geschichte Kl. 9: Nationalsozialismus 1933–1939 (KA-Themen) ============ */
+const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+function tfT(q,a,e){return {kind:'tf',q:`<b>Wahr oder falsch?</b><br>${q}`,ans:a,sol:e};}
+function matchT(q,rows,opts,sol,o){return Object.assign({kind:'match',q,rows,opts,sol},o||{});}
+function sortT(q,pool,n,opts,sol){const rows=pickN(pool,n).map(([l,a])=>({l,a}));return matchT(q,rows,opts,sol);}
+function pairT(q,pairs,n,sol){const sel=pickN(pairs,n);const opts=shuffle(sel.map(p=>p[1]));return matchT(q,sel.map(p=>({l:p[0],a:opts.indexOf(p[1])})),opts,sol);}
+function clozeT(q,text,distract,sol,o){const ans=[];text.replace(/\[([^\]]+)\]/g,(_,w)=>{ans.push(w);return '';});return Object.assign({kind:'cloze',q,text,ans,pool:shuffle(ans.concat(distract)),sol},o||{});}
+function orderT(q,steps,sol){return {kind:'order',q,steps,sol:sol||'<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'};}
+function writeT(q,keys,model,hint,need){return {kind:'write',q,keys,model,hint,need:need||Math.ceil(keys.length*0.6),sol:''};}
+function multiT(q,opts,ans,sol){const idx=shuffle(opts.map((_,i)=>i));return {kind:'multi',q,opts:idx.map(i=>opts[i]),ans:ans.map(a=>idx.indexOf(a)),sol};}
+const CL_HINT='Tippe auf ein Wort, es wandert in die nächste freie Lücke. Tippe auf eine Lücke, um sie wieder zu leeren.';
+const de=(x,d)=>fmt(x,d===undefined?2:d);
+const DIAG={};
+/* Zeitleiste: zufällige Auswahl in richtiger Reihenfolge */
+function timelineT(q,events,n,sol){const sel=pickN(events.map((e,i)=>[i,e]),n).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return orderT(q,sel.map(e=>e[1]),'<ol>'+sel.map(e=>`<li><b>${e[0]}:</b> ${e[1]}</li>`).join('')+'</ol>');}
+function quelle(text,herkunft){return `<div class="quelle"><div class="qt">${text}</div><div class="qh">${herkunft}</div></div>`;}
+
+/* ---------- Statistiken (Statistisches Jahrbuch für das Deutsche Reich; Reichstagswahlen) ---------- */
+const ALO=[[1928,1.39],[1929,1.90],[1930,3.08],[1931,4.52],[1932,5.58],[1933,4.80],[1934,2.72],[1935,2.15],[1936,1.59],[1937,0.91],[1938,0.43]];
+const NSWAHL=[['Mai 1928',2.6],['Sep. 1930',18.3],['Juli 1932',37.3],['Nov. 1932',33.1],['März 1933',43.9]];
+const HJ=[['1932',0.1],['1933',2.3],['1934',3.6],['1936',5.4],['1939',8.7]];
+function barSvg(title,data,unit,maxV,src){const n=data.length,w=300/n,h=150;let r='';
+  data.forEach(([l,v],i)=>{const bh=v/maxV*h,x=30+i*w;r+=`<rect x="${x+w*0.15}" y="${30+h-bh}" width="${w*0.7}" height="${bh}" fill="#b5873f"/><text x="${x+w/2}" y="${26+h-bh}" font-size="10" text-anchor="middle" fill="#f0f0f0">${fmt(v,2)}</text><text x="${x+w/2}" y="${196}" font-size="${n>8?8.5:10}" text-anchor="middle" fill="#bbb">${l}</text>`;});
+  return `<svg viewBox="0 0 340 230" class="diag" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="230" fill="#1d1d23"/><text x="170" y="16" font-size="12" font-weight="700" text-anchor="middle" fill="#f0f0f0">${title}</text><line x1="28" y1="180" x2="332" y2="180" stroke="#888"/>${r}<text x="6" y="40" font-size="10" fill="#bbb">${unit}</text><text x="332" y="222" font-size="9" text-anchor="end" fill="#999">${src}</text></svg>`;}
+const aloSvg=()=>barSvg('Arbeitslose im Deutschen Reich (Jahresdurchschnitt)',ALO.map(([y,v])=>[String(y).slice(2).padStart(3,"'"),v]),'Mio.',6,'Quelle: Statistisches Jahrbuch f. d. Deutsche Reich');
+const wahlSvg=()=>barSvg('NSDAP bei Reichstagswahlen (Stimmenanteil)',NSWAHL,'%',50,'Quelle: amtliche Wahlergebnisse');
+const hjSvg=()=>barSvg('Mitglieder der Hitlerjugend (inkl. BDM)',HJ,'Mio.',10,'Quelle: nach DHM / USHMM, gerundet');
+
+/* ---------- Akte 1: Machtergreifung 1933/34 ---------- */
+const TL_MACHT=[['30.01.1933','Hindenburg ernennt Hitler zum Reichskanzler'],['28.02.1933','Reichstagsbrandverordnung setzt die Grundrechte außer Kraft'],['05.03.1933','Reichstagswahl: NSDAP erhält 43,9 %, keine absolute Mehrheit'],['23.03.1933','Ermächtigungsgesetz: Die Regierung darf Gesetze ohne den Reichstag erlassen'],['02.05.1933','Gewerkschaften werden zerschlagen, an ihre Stelle tritt die Deutsche Arbeitsfront (DAF)'],['14.07.1933','Gesetz gegen die Neubildung von Parteien: Die NSDAP ist einzige Partei'],['30.06.1934','„Röhm-Putsch“: Die SA-Führung und andere Gegner werden ermordet'],['02.08.1934','Hindenburg stirbt, Hitler wird „Führer und Reichskanzler“, die Reichswehr schwört auf ihn']];
+const gTlMacht=()=>timelineT('Bring die Schritte der <b>Machtergreifung</b> in die richtige zeitliche Reihenfolge.',TL_MACHT,5);
+const BEG_MACHT=[['Reichstagsbrandverordnung','Notverordnung vom 28.2.1933: Grundrechte wie Meinungs-, Presse- und Versammlungsfreiheit werden aufgehoben'],['Ermächtigungsgesetz','Gesetz vom 23.3.1933: Die Regierung darf Gesetze ohne den Reichstag beschließen, auch gegen die Verfassung'],['Gleichschaltung','Alle Länder, Verbände, Medien und Vereine werden der NS-Herrschaft unterworfen und auf Linie gebracht'],['Führerstaat','Alle Macht liegt bei einer Person, dem „Führer“; es gibt keine Gewaltenteilung mehr'],['Einparteienstaat','Alle anderen Parteien sind verboten oder haben sich aufgelöst'],['Röhm-Putsch','Mordaktion 1934 gegen die SA-Führung, mit der Hitler seine Macht sicherte']];
+const gBegMacht=()=>pairT('Ordne die Begriffe zur Machtergreifung richtig zu.',BEG_MACHT,4,BEG_MACHT.map(b=>`<b>${b[0]}:</b> ${b[1]}`).join('<br>'));
+const CL_MACHT=()=>clozeT(CL_HINT,'Am 30. Januar 1933 ernannte Reichspräsident [Hindenburg] Hitler zum Reichskanzler. Nach dem Reichstagsbrand wurden mit einer Notverordnung die [Grundrechte] außer Kraft gesetzt. Mit dem [Ermächtigungsgesetz] entmachtete sich der Reichstag selbst. Nur die [SPD] stimmte dagegen, die Abgeordneten der [KPD] waren bereits verhaftet oder geflohen. Durch die [Gleichschaltung] wurden Länder, Verbände und Medien auf NS-Linie gebracht.',['Ebert','Zentrum'],'');
+const MC_MACHT=[
+ {q:'Warum spricht man bei der „Machtergreifung“ oft lieber von „Machtübertragung“?',c:['Hitler wurde legal von Reichspräsident Hindenburg zum Reichskanzler ernannt, konservative Politiker halfen ihm an die Macht','Hitler hat die Macht mit einem Putsch erobert','Hitler wurde direkt vom Volk zum Kanzler gewählt','Die Alliierten setzten Hitler ein'],e:'Hitler kam 1933 <b>formal legal</b> ins Amt. Konservative wie von Papen glaubten, sie könnten ihn „einrahmen“ und kontrollieren. Das war ein schwerer Irrtum.'},
+ {q:'Was regelte das <b>Ermächtigungsgesetz</b> vom 23. März 1933?',c:['Die Regierung durfte Gesetze ohne Zustimmung des Reichstags erlassen, auch wenn sie von der Verfassung abwichen','Hitler wurde Reichspräsident','Die Länder bekamen mehr Rechte','Alle Parteien wurden verboten'],e:'Damit war die <b>Gewaltenteilung</b> aufgehoben: Die Regierung war zugleich Gesetzgeber.'},
+ {q:'Welche Partei stimmte als einzige im Reichstag <b>gegen</b> das Ermächtigungsgesetz?',c:['SPD','Zentrum','DNVP','KPD'],e:'Otto Wels hielt für die SPD die letzte freie Rede im Reichstag. Die KPD-Abgeordneten konnten nicht abstimmen: Sie waren verhaftet, geflohen oder untergetaucht.'},
+ {q:'Was geschah beim sogenannten <b>„Röhm-Putsch“</b> 1934 wirklich?',c:['Hitler ließ die SA-Führung um Ernst Röhm und weitere Gegner ermorden, um seine Macht zu sichern und die Reichswehr zu gewinnen','Die SA stürzte Hitler','Röhm wurde Reichskanzler','Die SPD versuchte einen Aufstand'],e:'Einen Putsch gab es nicht, das war Propaganda. Die Morde wurden nachträglich per Gesetz für „rechtens“ erklärt.'},
+ {q:'Was geschah nach dem Tod Hindenburgs am 2. August 1934?',c:['Hitler vereinigte die Ämter von Reichspräsident und Reichskanzler und nannte sich „Führer und Reichskanzler“','Es gab eine Neuwahl des Reichspräsidenten','Göring wurde Reichspräsident','Der Reichstag wählte einen Nachfolger'],e:'Zusätzlich musste die Reichswehr einen Eid auf Hitler <b>persönlich</b> schwören. Damit war der Führerstaat vollendet.'},
+ {q:'Was bedeutet <b>Gleichschaltung</b>?',c:['Alle Bereiche von Staat und Gesellschaft werden der NS-Herrschaft unterworfen (Länder, Gewerkschaften, Presse, Vereine, Parteien)','Alle Menschen bekommen gleiche Rechte','Strom wird gleichmäßig verteilt','Alle Bundesländer werden gleich groß'],e:'Beispiele: Länderparlamente aufgelöst, Gewerkschaften zerschlagen (2.5.1933), Parteien verboten, Presse zensiert, Bücherverbrennung (10.5.1933).'}];
+const SRC_MACHT=[
+ [quelle('„Artikel 1: Reichsgesetze können außer in dem in der Reichsverfassung vorgesehenen Verfahren auch durch die Reichsregierung beschlossen werden. […] Artikel 2: Die von der Reichsregierung beschlossenen Reichsgesetze können von der Reichsverfassung abweichen […]“','Gesetz zur Behebung der Not von Volk und Reich, 24. März 1933 (Auszug)'),'Welche Folge hatte dieses Gesetz für die Weimarer Demokratie?',['Der Reichstag verlor seine Macht als Gesetzgeber, die Gewaltenteilung war aufgehoben','Der Reichstag wurde gestärkt','Die Grundrechte wurden erweitert','Der Reichspräsident bekam mehr Macht als vorher'],'Es ist das <b>Ermächtigungsgesetz</b>: Die Regierung Hitler konnte nun allein Gesetze machen, sogar verfassungswidrige.'],
+ [quelle('„Die Artikel 114, 115, 117, 118, 123, 124 und 153 der Verfassung des Deutschen Reichs werden bis auf weiteres außer Kraft gesetzt. Es sind daher Beschränkungen der persönlichen Freiheit, des Rechts der freien Meinungsäußerung, einschließlich der Pressefreiheit, des Vereins- und Versammlungsrechts […] zulässig.“','Verordnung des Reichspräsidenten zum Schutz von Volk und Staat, 28. Februar 1933 (Auszug)'),'Um welche Quelle handelt es sich und was bewirkte sie?',['Reichstagsbrandverordnung: Sie hob die Grundrechte auf und ermöglichte die Verfolgung politischer Gegner','Ermächtigungsgesetz: Es übertrug die Gesetzgebung an die Regierung','Nürnberger Gesetze: Sie entrechteten die Juden','Weimarer Verfassung: Sie garantierte die Grundrechte'],'Die <b>Reichstagsbrandverordnung</b> blieb bis 1945 in Kraft: Ohne Gerichtsverfahren konnte jeder in „Schutzhaft“ genommen werden.']];
+const gSrcMacht=()=>{const [q,f,c,e]=pick(SRC_MACHT);return mc(q+f,c,e);};
+const wrMACHT=()=>writeT('<b>Erläutere</b>, wie die Nationalsozialisten 1933/34 die parlamentarische Demokratie in einen Führerstaat umwandelten. Nenne mindestens vier Schritte.',
+ [['30.1.1933 Hitler Reichskanzler (Hindenburg)',['reichskanzler','30.1','hindenburg']],['Reichstagsbrandverordnung: Grundrechte außer Kraft',['reichstagsbrand','grundrecht','notverordnung']],['Ermächtigungsgesetz: Gesetze ohne Reichstag',['ermaechtigung']],['Gleichschaltung (Länder, Gewerkschaften, Presse)',['gleichschalt','gewerkschaft','laender','presse']],['Parteienverbot / Einparteienstaat',['partei','verbot','einpartei']],['Röhm-Putsch: SA-Führung ermordet',['roehm','sa']],['Tod Hindenburgs: Führer und Reichskanzler, Eid der Reichswehr',['fuehrer und reichskanzler','eid','reichswehr','tod hindenburg']]],
+ 'Am <b>30. Januar 1933</b> wurde Hitler von Hindenburg legal zum <b>Reichskanzler</b> ernannt. Nach dem Reichstagsbrand setzte die <b>Reichstagsbrandverordnung</b> (28.2.1933) die Grundrechte außer Kraft, politische Gegner wurden verhaftet. Mit dem <b>Ermächtigungsgesetz</b> (23.3.1933) durfte die Regierung Gesetze ohne den Reichstag erlassen, die Gewaltenteilung war aufgehoben. Durch die <b>Gleichschaltung</b> wurden Länder, Gewerkschaften (2.5.1933), Presse und Vereine der NSDAP unterworfen. Im Juli 1933 waren alle anderen <b>Parteien verboten</b>. Beim „<b>Röhm-Putsch</b>“ 1934 ließ Hitler die SA-Führung ermorden. Nach dem Tod Hindenburgs am 2.8.1934 wurde er „<b>Führer und Reichskanzler</b>“, die Reichswehr schwor ihm persönlich die Treue. In nur 18 Monaten war aus der Demokratie ein Führerstaat geworden.',
+ 'Chronologisch vorgehen: Ernennung, Grundrechte, Gesetzgebung, Gleichschaltung, Parteien, Röhm, Hindenburgs Tod.',4);
+
+/* ---------- Akte 2: NS-Ideologie ---------- */
+const IDEO=[['Rassenlehre','Menschen werden in angeblich höher- und minderwertige „Rassen“ eingeteilt, die „arische Rasse“ gilt als überlegen'],['Antisemitismus','Hass auf Juden, die als „Feinde“ und an allem Unglück schuld dargestellt werden'],['Volksgemeinschaft','Alle „Volksgenossen“ sollen eine Einheit bilden; wer nicht dazugehört (Juden, Sinti und Roma, politische Gegner), wird ausgegrenzt'],['Führerprinzip','Der „Führer“ entscheidet allein, alle anderen müssen gehorchen, keine Wahlen und keine Kritik'],['Lebensraum im Osten','Eroberung von Gebieten in Osteuropa für das deutsche Volk, Unterwerfung der dortigen Bevölkerung'],['Sozialdarwinismus','Das Leben sei ein ewiger Kampf, in dem der Stärkere siegt und der Schwächere untergehen darf'],['Antikommunismus','Kommunismus („Bolschewismus“) gilt als Todfeind, Kommunisten werden verfolgt'],['Antiparlamentarismus','Ablehnung von Demokratie, Parteien und Parlament als „schwach“ und „zerstritten“']];
+const gIdeo=()=>pairT('Ordne die Elemente der <b>NS-Ideologie</b> der passenden Erklärung zu.',IDEO,4,IDEO.map(b=>`<b>${b[0]}:</b> ${b[1]}`).join('<br>'));
+const GG=[['Der Führer entscheidet allein',0],['Die Gesellschaft wird in „Volksgenossen“ und „Gemeinschaftsfremde“ geteilt',0],['Menschen werden nach „Rasse“ bewertet',0],['Krieg und Eroberung gelten als natürlich',0],['Eine einzige Partei bestimmt alles',0],['Die Würde des Menschen ist unantastbar (Art. 1 GG)',1],['Alle Menschen sind vor dem Gesetz gleich (Art. 3 GG)',1],['Gewaltenteilung: Parlament, Regierung und Gerichte kontrollieren sich',1],['Freie Wahlen mit mehreren Parteien',1],['Meinungs- und Pressefreiheit (Art. 5 GG)',1]];
+const gGG=()=>sortT('Gehört das zur <b>NS-Ideologie</b> oder zu unserem <b>Grundgesetz</b>?',GG,5,['NS-Ideologie','Grundgesetz'],'Das Grundgesetz von 1949 ist eine bewusste Antwort auf die NS-Diktatur: Menschenwürde, Gleichheit, Gewaltenteilung und Grundrechte sollen so etwas nie wieder möglich machen.');
+const MC_IDEO=[
+ {q:'Was meinten die Nationalsozialisten mit „<b>Volksgemeinschaft</b>“?',c:['Eine Gemeinschaft aller „arischen“ Deutschen ohne Klassengegensätze, aus der andere (z. B. Juden) ausgeschlossen wurden','Eine Gemeinschaft aller Menschen in Deutschland','Einen Verein für Volksmusik','Ein demokratisches Parlament'],e:'Die Volksgemeinschaft versprach <b>Zugehörigkeit</b>, war aber immer mit <b>Ausgrenzung</b> verbunden.'},
+ {q:'Welches Ziel steckte hinter der Idee vom „<b>Lebensraum im Osten</b>“?',c:['Krieg gegen Polen und die Sowjetunion, um dort Land für Deutsche zu erobern','Mehr Urlaub an der Ostsee','Bessere Beziehungen zu Osteuropa','Den Bau neuer Städte in Ostpreußen ohne Krieg'],e:'Dieses Ziel bedeutete von Anfang an <b>Krieg</b> und die Unterdrückung bzw. Vernichtung der Bevölkerung.'},
+ {q:'Wie lässt sich die NS-Ideologie insgesamt <b>bewerten</b>?',c:['Sie war menschenverachtend: Sie sprach Menschen ihre Würde und Rechte ab und führte zu Krieg und Völkermord','Sie hatte gute und schlechte Seiten, die sich ausglichen','Sie war eine normale politische Meinung','Sie war vor allem gegen die Weltwirtschaftskrise gerichtet'],e:'Rassismus und Antisemitismus waren der <b>Kern</b>, nicht ein Nebenaspekt. Sie führten direkt zu Verfolgung, Krieg und Holocaust.'},
+ {q:'Welche Gruppe gehörte nach NS-Ideologie <b>nicht</b> zur „Volksgemeinschaft“?',c:['Juden, Sinti und Roma, politische Gegner, Menschen mit Behinderung','Alle Arbeiter','Alle Bauern','Alle Beamten'],e:'Diese Menschen wurden ausgegrenzt, verfolgt und viele von ihnen ermordet.'}];
+const CL_IDEO=()=>clozeT(CL_HINT,'Im Zentrum der NS-Ideologie stand die [Rassenlehre]: Die angeblich überlegene „arische Rasse“ sollte herrschen. Besonders Juden wurden zu Feinden erklärt, diesen Judenhass nennt man [Antisemitismus]. Nach dem [Führerprinzip] sollte einer allein bestimmen. Mit dem Ziel „[Lebensraum] im Osten“ war ein Eroberungskrieg schon geplant.',['Demokratie','Gewaltenteilung'],'');
+const wrIDEO=()=>writeT('<b>Erläutere</b> zwei Elemente der NS-Ideologie und <b>bewerte</b> sie aus heutiger Sicht.',
+ [['Element 1 erklärt (z. B. Rassenlehre/Antisemitismus)',['rasse','antisemit','juden']],['Element 2 erklärt (z. B. Volksgemeinschaft, Führerprinzip, Lebensraum)',['volksgemeinschaft','fuehrer','lebensraum','sozialdarwin']],['Folgen genannt (Ausgrenzung, Verfolgung, Krieg)',['ausgrenz','verfolg','krieg','mord','holocaust']],['Bewertung mit Bezug zu Menschenwürde/Grundrechten',['wuerde','menschenrecht','grundrecht','grundgesetz','menschenverachtend','gleich']]],
+ 'Die <b>Rassenlehre</b> teilte Menschen in angeblich wertvolle und minderwertige „Rassen“ ein. Besonders die Juden wurden zu Feinden erklärt (<b>Antisemitismus</b>). Die <b>Volksgemeinschaft</b> versprach allen „Volksgenossen“ Zusammenhalt, schloss aber Juden, Sinti und Roma oder politische Gegner aus. Beide Ideen führten zu <b>Ausgrenzung, Verfolgung und schließlich zum Völkermord</b>. Aus heutiger Sicht sind sie <b>menschenverachtend</b>: Sie verstoßen gegen die <b>Menschenwürde</b> und den Grundsatz, dass alle Menschen gleich sind (Art. 1 und 3 GG).',
+ 'Erläutern = erklären mit Beispiel. Bewerten = eigenes, begründetes Urteil mit Maßstab (z. B. Menschenwürde).',3);
+
+/* ---------- Akte 3: Warum folgten so viele? ---------- */
+const GRUND=[['Goebbels’ Propaganda in Radio, Zeitung und Film',0],['Billige Volksempfänger brachten Hitlers Reden in jede Wohnung',0],['Massenaufmärsche und Reichsparteitage',0],['Gestapo und Spitzel überwachten die Menschen',1],['Gegner kamen ohne Prozess ins Konzentrationslager',1],['Angst vor Denunziation durch Nachbarn',1],['Die Arbeitslosigkeit sank stark',2],['Außenpolitische Erfolge wie Rheinlandbesetzung und „Anschluss“ Österreichs',2],['Hoffnung auf ein Ende des „Schandfriedens“ von Versailles',2],['Urlaubsreisen mit „Kraft durch Freude“ (KdF)',3],['Gefühl, zur „Volksgemeinschaft“ zu gehören',3],['Karriere und Vorteile durch Mitgliedschaft in der NSDAP',3]];
+const gGrund=()=>sortT('Warum folgten so viele Deutsche Hitler? Ordne die Gründe zu.',GRUND,6,['Propaganda','Terror und Angst','Erfolge und Hoffnungen','Gemeinschaft und Vorteile'],'Meist wirkten <b>Verführung</b> (Propaganda, Gemeinschaft, Erfolge) und <b>Zwang</b> (Terror) zusammen. Viele passten sich auch einfach an.');
+function gAlo(){const v=Math.random();
+  if(v<.35)return num(`Lies die Statistik ab: Um wie viele <b>Millionen</b> sank die Zahl der Arbeitslosen von <b>1932</b> bis <b>1936</b>?<br>${aloSvg()}`,5.58-1.59,'Mio.',`5,58 Mio. − 1,59 Mio. = <b>3,99 Mio.</b> (also rund 4 Millionen weniger)`,'Wert 1932 minus Wert 1936.',{tol:0.02});
+  if(v<.7)return mc(`Welche Aussage zur Statistik ist <b>richtig</b>?<br>${aloSvg()}`,['Die Arbeitslosigkeit erreichte 1932 ihren Höhepunkt und sank ab 1933 stark','Die Arbeitslosigkeit stieg nach 1933 weiter an','1928 gab es mehr Arbeitslose als 1932','Die Arbeitslosigkeit blieb 1930–1938 gleich'],'1932: 5,6 Mio. (Höhepunkt der Weltwirtschaftskrise), 1938: nur noch 0,4 Mio.');
+  return multiT(`Die NS-Propaganda feierte den Rückgang der Arbeitslosigkeit. Welche Gründe <b>erklären</b> ihn außerdem und relativieren die Erfolgszahlen? Tippe alle passenden an.<br>${aloSvg()}`,['Aufrüstung schuf Arbeitsplätze in der Rüstungsindustrie','Wehrpflicht (ab 1935) und Reichsarbeitsdienst holten junge Männer aus der Statistik','Frauen wurden aus dem Beruf gedrängt und nicht mehr gezählt','Die Weltwirtschaft erholte sich ohnehin wieder','Die Löhne stiegen stark an','Deutschland bekam viel Geld aus dem Ausland geschenkt'],[0,1,2,3],'Die Erfolge beruhten auf <b>Aufrüstung auf Pump</b>, Statistik-Tricks und der allgemeinen Erholung. Die Löhne blieben niedrig, es gab keine Geschenke aus dem Ausland.');}
+const MC_FOLG=[
+ {q:'Welche Rolle spielte <b>Joseph Goebbels</b>?',c:['Er war Reichsminister für Volksaufklärung und Propaganda und lenkte Presse, Radio und Film','Er war Oberbefehlshaber der Wehrmacht','Er war Reichspräsident','Er leitete den Widerstand'],e:'Goebbels inszenierte den <b>Führerkult</b> und kontrollierte alle Medien.'},
+ {q:'Was war der <b>Volksempfänger</b>?',c:['Ein billiges Radio, mit dem die Propaganda in fast jeden Haushalt kam','Ein Briefkasten für Spenden','Ein Empfangsgebäude für Gäste','Ein Telefon für Parteimitglieder'],e:'Er kostete 76 Reichsmark, viel weniger als andere Radios. Auslandssender zu hören wurde im Krieg mit schweren Strafen bedroht.'},
+ {q:'Was war „<b>Kraft durch Freude</b>“ (KdF)?',c:['Eine NS-Organisation, die billige Urlaubsreisen, Ausflüge und Freizeit für Arbeiter anbot','Ein Sportverein','Eine Widerstandsgruppe','Ein Gesetz gegen Arbeitslosigkeit'],e:'KdF sollte die Arbeiter an das Regime binden und Zufriedenheit schaffen.'},
+ {q:'Warum waren viele Menschen 1933 bereit, Hitler eine Chance zu geben?',c:['Not durch die Weltwirtschaftskrise, Enttäuschung über die Weimarer Republik und Wut über den Versailler Vertrag','Weil Hitler schon lange erfolgreich regiert hatte','Weil alle Parteien Hitler unterstützten','Weil das Ausland es verlangte'],e:'Hitler versprach <b>Arbeit, Ordnung und nationale Größe</b>. Viele unterschätzten, wie radikal er war.'},
+ {q:'Wozu dienten die <b>Konzentrationslager</b> ab 1933?',c:['Politische Gegner und andere Verfolgte wurden ohne Gerichtsurteil eingesperrt, gequält und eingeschüchtert','Sie waren Arbeitslager für Freiwillige','Sie waren Gefängnisse für verurteilte Diebe','Sie waren Ausbildungslager der Wehrmacht'],e:'Schon im März 1933 entstand das KZ <b>Dachau</b>. Der Terror sollte alle abschrecken.'}];
+const wrFOLG=()=>writeT('<b>Erläutere</b>, weshalb so viele Deutsche Hitler folgten. Berücksichtige Verführung und Zwang.',
+ [['Weltwirtschaftskrise/Arbeitslosigkeit, Hoffnung auf Besserung',['krise','arbeitslos','not','hoffnung']],['Propaganda (Goebbels, Radio, Führerkult)',['propaganda','goebbels','radio','volksempfaenger','fuehrerkult']],['Erfolge (Arbeit, Außenpolitik, Versailles)',['erfolg','versailles','arbeit','aussenpolit']],['Volksgemeinschaft, KdF, Vorteile',['volksgemeinschaft','kdf','kraft durch freude','vorteil','karriere']],['Terror: Gestapo, KZ, Angst',['terror','gestapo','kz','konzentration','angst']],['Anpassung/Mitläufer',['anpass','mitlaeuf','wegschau']]],
+ 'Viele Deutsche folgten Hitler aus <b>Hoffnung</b>: Nach der Weltwirtschaftskrise versprach er Arbeit und nationale Größe. Die <b>Propaganda</b> von Goebbels mit Radio, Film und Massenveranstaltungen stellte Hitler als Retter dar (Führerkult). Tatsächlich sank die Arbeitslosigkeit, und <b>außenpolitische Erfolge</b> gegen den Versailler Vertrag begeisterten viele. Angebote wie <b>KdF</b> und das Gefühl der <b>Volksgemeinschaft</b> banden die Menschen an das Regime. Gleichzeitig herrschte <b>Terror</b>: Gestapo und Konzentrationslager machten Widerstand gefährlich, viele hatten Angst. Die meisten <b>passten sich an</b> und schauten weg.',
+ 'Mindestens drei Gründe der Verführung und einen des Zwangs erläutern.',4);
+
+/* ---------- Akte 4: Jugend und Frauen ---------- */
+const HJORG=[['Jungen, 10 bis 14 Jahre','Deutsches Jungvolk'],['Jungen, 14 bis 18 Jahre','Hitlerjugend (HJ)'],['Mädchen, 10 bis 14 Jahre','Jungmädelbund'],['Mädchen, 14 bis 18 Jahre','Bund Deutscher Mädel (BDM)']];
+const gHJorg=()=>{const opts=shuffle(HJORG.map(h=>h[1]));return matchT('Wie war die <b>Hitlerjugend</b> aufgebaut? Ordne zu.',HJORG.map(h=>({l:h[0],a:opts.indexOf(h[1])})),opts,HJORG.map(h=>`${h[0]}: <b>${h[1]}</b>`).join('<br>'));};
+function gHJstat(){if(Math.random()<.5)return mc(`Wie lässt sich die Entwicklung erklären?<br>${hjSvg()}`,['Ab 1933 wurden andere Jugendverbände verboten oder eingegliedert, 1936 wurde die HJ Staatsjugend, 1939 kam die Jugenddienstpflicht','Die Jugendlichen wurden immer zahlreicher geboren','Die HJ war nur für Erwachsene','Die Mitgliedschaft war von Anfang an verboten'],'Begeisterung, Gruppendruck und schließlich <b>Zwang</b> (HJ-Gesetz 1936, Jugenddienstpflicht 1939) ließen die Zahlen steigen.');
+  return num(`Um wie viele <b>Millionen</b> stieg die Mitgliederzahl der Hitlerjugend von 1933 bis 1939?<br>${hjSvg()}`,8.7-2.3,'Mio.',`8,7 Mio. − 2,3 Mio. = <b>6,4 Mio.</b>`,'Wert 1939 minus Wert 1933.',{tol:0.02});}
+const FRAU=[['Ehestandsdarlehen: Kredit für Paare, wenn die Frau ihren Beruf aufgibt; pro Kind wird ein Viertel erlassen',0],['Mutterkreuz für Frauen mit vier und mehr Kindern',0],['Frauen waren von politischen Ämtern und dem Richterberuf ausgeschlossen',0],['Leitbild: Ehefrau und Mutter, Hausfrau',0],['Männer und Frauen sind gleichberechtigt (Art. 3 GG)',1],['Freie Berufswahl, Frauen sind Ministerin, Richterin, Bundeskanzlerin',1],['Elterngeld und Elternzeit auch für Väter',1],['Jeder entscheidet selbst, ob und wie viele Kinder er will',1]];
+const gFrau=()=>sortT('<b>Frauen</b> im Nationalsozialismus oder heute?',FRAU,5,['im Nationalsozialismus','heute'],'Die NS-Zeit drängte Frauen auf die <b>Mutterrolle</b> zurück. Heute garantiert das Grundgesetz <b>Gleichberechtigung</b> und freie Lebensentscheidung. (Im Krieg wurden Frauen dann doch als Arbeitskräfte gebraucht.)');
+const JUG=[['Pflichtmitgliedschaft in der Staatsjugend (ab 1939)',0],['Erziehung zu Gehorsam, Körperertüchtigung und Wehrbereitschaft',0],['„Rassenkunde“ als Schulfach',0],['Jungen sollten Soldaten, Mädchen Mütter werden',0],['Freie Wahl, ob und in welchem Verein man ist',1],['Meinungsfreiheit auch in der Schule',1],['Schule erzieht zu Demokratie und Toleranz',1],['Jugendliche können sich politisch frei engagieren, z. B. in Jugendparlamenten',1]];
+const gJug=()=>sortT('<b>Jugend</b> im Nationalsozialismus oder heute?',JUG,5,['im Nationalsozialismus','heute'],'Die NS-Jugend sollte <b>vollständig erfasst und geformt</b> werden. Heute gilt Freiheit statt Zwang.');
+const MC_JF=[
+ {q:'Welches Ziel verfolgte die NS-Erziehung bei <b>Mädchen</b> im BDM?',c:['Vorbereitung auf die Rolle als Ehefrau und Mutter, gesund und „rassebewusst“','Ausbildung zur Soldatin','Vorbereitung auf ein Studium','Freie Entfaltung der Persönlichkeit'],e:'Die Frau sollte vor allem dem „Volk“ <b>Kinder schenken</b>.'},
+ {q:'Was war das <b>Mutterkreuz</b>?',c:['Eine Auszeichnung für Mütter mit vielen Kindern (ab vier Kindern)','Ein Orden für Krankenschwestern','Ein Kreuz in Kirchen','Ein Abzeichen des BDM'],e:'Bronze ab 4, Silber ab 6, Gold ab 8 Kindern. Damit sollte die Geburtenzahl steigen.'},
+ {q:'Wie reagierten manche Jugendliche, die sich der HJ entziehen wollten?',c:['Sie bildeten eigene Gruppen wie die Swing-Jugend oder die Edelweißpiraten','Es gab keinen einzigen Jugendlichen, der sich widersetzte','Sie wanderten alle aus','Sie gründeten eine Partei'],e:'Auch die Studenten der <b>Weißen Rose</b> (Geschwister Scholl) leisteten Widerstand und wurden 1943 hingerichtet.'},
+ {q:'Was regelte das <b>Gesetz über die Hitlerjugend</b> 1936?',c:['Die HJ wurde Staatsjugend: Neben Elternhaus und Schule sollte sie die gesamte Jugend erziehen','Die HJ wurde verboten','Die HJ durfte nur noch freiwillige Mitglieder haben','Die HJ wurde der Kirche unterstellt'],e:'1939 folgte die <b>Jugenddienstpflicht</b>: Mitgliedschaft war Pflicht.'}];
+const wrJF=()=>writeT('<b>Beschreibe</b> die Situation der Jugend <b>oder</b> der Frauen im Nationalsozialismus und <b>vergleiche</b> sie mit heute.',
+ [['HJ/BDM bzw. Mutterrolle beschrieben',['hj','hitlerjugend','bdm','mutter','hausfrau']],['Zwang/Pflicht bzw. Ausschluss aus Berufen/Ämtern',['pflicht','zwang','ausgeschlossen','beruf','aemter']],['Ziel: Soldaten/Mütter, NS-Ideologie verbreiten',['soldat','ideologie','gehorsam','kinder']],['Vergleich mit heute: Freiheit, Gleichberechtigung, Grundgesetz',['heute','gleichberecht','frei','grundgesetz','art. 3']]],
+ '<b>Jugend:</b> Ab 1933 sollte die ganze Jugend in der <b>Hitlerjugend</b> erfasst werden (Jungvolk, HJ, Jungmädel, BDM), ab 1939 war das <b>Pflicht</b>. Jungen wurden zu <b>Soldaten</b>, Mädchen zu <b>Müttern</b> erzogen, Gehorsam und NS-Ideologie standen im Mittelpunkt. Heute kann jeder <b>frei</b> wählen, ob und wo er sich engagiert, und die Schule erzieht zu Demokratie.<br><b>Frauen:</b> Die NS-Zeit drängte Frauen auf die <b>Mutterrolle</b> zurück (Ehestandsdarlehen, Mutterkreuz), sie waren von politischen Ämtern <b>ausgeschlossen</b>. Heute sind Männer und Frauen laut Grundgesetz <b>gleichberechtigt</b> (Art. 3).',
+ 'Damals: Was? Wozu? Heute: Was ist anders?',3);
+
+/* ---------- Akte 5: Etappen der Judenverfolgung ---------- */
+const TL_JUD=[['01.04.1933','Boykott jüdischer Geschäfte, Arztpraxen und Kanzleien'],['07.04.1933','„Gesetz zur Wiederherstellung des Berufsbeamtentums“: Jüdische Beamte werden entlassen'],['15.09.1935','Nürnberger Gesetze: Juden verlieren das Bürgerrecht, Ehen mit Nichtjuden werden verboten'],['09./10.11.1938','Novemberpogrome: Synagogen brennen, Geschäfte werden zerstört, rund 30.000 jüdische Männer kommen in KZ'],['ab Nov. 1938','Juden werden aus Wirtschaft, Schulen und öffentlichem Leben ausgeschlossen'],['ab Sept. 1941','Pflicht zum Tragen des „Judensterns“'],['ab Okt. 1941','Deportationen aus Deutschland in Ghettos und Lager im Osten'],['20.01.1942','Wannseekonferenz: Organisation der Ermordung der europäischen Juden'],['1941–1945','Holocaust (Shoah): Etwa sechs Millionen Juden werden ermordet, vor allem in Vernichtungslagern wie Auschwitz-Birkenau']];
+const gTlJud=()=>timelineT('Bring die <b>Etappen der Judenverfolgung</b> in die richtige Reihenfolge.',TL_JUD,5);
+const ETAP=[['Boykott jüdischer Geschäfte',0],['Entlassung jüdischer Beamter',0],['Nürnberger Gesetze',1],['Verlust des Reichsbürgerrechts',1],['Novemberpogrome',2],['Ausschluss aus Schulen und Wirtschaft nach 1938',2],['Deportationen in den Osten',3],['Vernichtungslager wie Auschwitz-Birkenau',3]];
+const gEtap=()=>sortT('Ordne den Etappen zu: Ausgrenzung, Entrechtung, Gewalt, Vernichtung.',ETAP,5,['1933: Ausgrenzung und Boykott','1935: Entrechtung','1938: offene Gewalt','ab 1941: Deportation und Völkermord'],'Die Verfolgung steigerte sich <b>Schritt für Schritt</b>: von Ausgrenzung über Entrechtung und offene Gewalt bis zum systematischen Mord.');
+const MC_JUD=[
+ {q:'Was legten die <b>Nürnberger Gesetze</b> von 1935 fest?',c:['Juden wurden zu Staatsangehörigen ohne politische Rechte, Ehen und Beziehungen mit Nichtjuden wurden verboten','Juden mussten Deutschland sofort verlassen','Alle Synagogen wurden geschlossen','Juden durften nicht mehr Radio hören'],e:'„Reichsbürgergesetz“ und „Blutschutzgesetz“ machten Juden zu <b>Bürgern zweiter Klasse</b>. Wer „Jude“ war, bestimmten die Nazis nach der Religion der Großeltern.'},
+ {q:'Was geschah in den <b>Novemberpogromen</b> 1938?',c:['SA, SS und Mitläufer zerstörten Synagogen, Geschäfte und Wohnungen, viele Juden wurden ermordet, etwa 30.000 Männer kamen in KZ','Juden wurden in Deutschland endlich gleichberechtigt','Es gab einen Streik gegen die Regierung','Die Wehrmacht marschierte in Österreich ein'],e:'Die Nazis nannten es verharmlosend „Reichskristallnacht“. Danach mussten die Juden sogar eine „Sühneleistung“ von einer Milliarde Reichsmark zahlen.'},
+ {q:'Was wurde auf der <b>Wannseekonferenz</b> 1942 besprochen?',c:['Die Organisation und Durchführung der Ermordung aller europäischen Juden („Endlösung“)','Ein Friedensvertrag','Die Olympischen Spiele','Der Bau der Autobahnen'],e:'Hohe Beamte und SS-Führer koordinierten den <b>Völkermord</b>. Die Massenmorde hatten im Osten schon begonnen.'},
+ {q:'Wofür stehen die Begriffe <b>Holocaust</b> und <b>Shoah</b>?',c:['Für den Völkermord an etwa sechs Millionen europäischen Juden durch die Nationalsozialisten','Für die Bücherverbrennung 1933','Für die Novemberpogrome allein','Für den Zweiten Weltkrieg insgesamt'],e:'„Shoah“ ist das hebräische Wort für „Katastrophe“. Ermordet wurden auch Sinti und Roma (Porajmos), Menschen mit Behinderung und viele andere.'},
+ {q:'Warum spricht man von „<b>Etappen</b>“ der Judenverfolgung?',c:['Die Verfolgung wurde schrittweise verschärft: Ausgrenzung, Entrechtung, Gewalt, Deportation, Vernichtung','Weil sie in verschiedenen Städten stattfand','Weil sie nur 1933 stattfand','Weil sie nach dem Krieg begann'],e:'Jede Stufe machte die nächste leichter, weil viele Menschen sich daran gewöhnten und schwiegen.'}];
+const SRC_JUD=()=>mc(quelle('„§ 1 (1) Eheschließungen zwischen Juden und Staatsangehörigen deutschen oder artverwandten Blutes sind verboten. […] § 4 (1) Juden ist das Hissen der Reichs- und Nationalflagge und das Zeigen der Reichsfarben verboten.“','Gesetz zum Schutze des deutschen Blutes und der deutschen Ehre, 15. September 1935 (Auszug)')+'Zu welcher Etappe der Judenverfolgung gehört diese Quelle?',['Entrechtung durch Gesetze (Nürnberger Gesetze 1935)','Boykott 1933','Novemberpogrome 1938','Deportation ab 1941'],'Das „Blutschutzgesetz“ ist eines der beiden <b>Nürnberger Gesetze</b>. Die Verfolgung bekam einen scheinbar „legalen“ Rahmen.');
+const wrJUD=()=>writeT('<b>Beschreibe</b> die Etappen der Judenverfolgung von 1933 bis zum Holocaust.',
+ [['1933 Boykott / Entlassung jüdischer Beamter',['boykott','beamt','1933']],['1935 Nürnberger Gesetze, Entrechtung',['nuernberg','1935','buerger','ehe']],['1938 Novemberpogrome',['pogrom','1938','synagoge']],['Ausschluss aus Wirtschaft/Schule, Judenstern',['ausschluss','stern','schule','wirtschaft']],['Deportation, Wannseekonferenz',['deport','wannsee']],['Holocaust: sechs Millionen ermordet, Vernichtungslager',['holocaust','shoah','vernichtung','auschwitz','sechs millionen','6 millionen']]],
+ 'Schon am <b>1. April 1933</b> riefen die Nazis zum <b>Boykott</b> jüdischer Geschäfte auf, kurz darauf wurden jüdische <b>Beamte entlassen</b>. Mit den <b>Nürnberger Gesetzen</b> 1935 verloren Juden ihre Bürgerrechte, Ehen mit Nichtjuden wurden verboten. In den <b>Novemberpogromen</b> 1938 wurden Synagogen angezündet, Geschäfte zerstört, Menschen ermordet und rund 30.000 Männer in KZ verschleppt. Danach wurden Juden ganz aus <b>Wirtschaft und Schulen ausgeschlossen</b>, ab 1941 mussten sie den <b>Judenstern</b> tragen. Ab Oktober 1941 wurden sie in den Osten <b>deportiert</b>. Auf der <b>Wannseekonferenz</b> 1942 wurde der Völkermord organisiert. Im <b>Holocaust</b> wurden etwa <b>sechs Millionen</b> Juden ermordet, vor allem in Vernichtungslagern wie Auschwitz-Birkenau.',
+ 'Zeitlich geordnet: Ausgrenzung → Entrechtung → Gewalt → Deportation → Vernichtung.',4);
+
+/* ---------- Akte 6: Wirtschaftspolitik ---------- */
+const WMASS=[['Bau der Reichsautobahnen','Arbeitsbeschaffung, Propaganda, Truppentransport'],['Reichsarbeitsdienst (ab 1935 Pflicht)','junge Menschen arbeiten für den Staat und verschwinden aus der Arbeitslosenstatistik'],['Allgemeine Wehrpflicht 1935','Aufbau der Wehrmacht, weniger Arbeitslose'],['Mefo-Wechsel','geheime Finanzierung der Aufrüstung auf Pump'],['Vierjahresplan 1936','Wirtschaft und Armee sollen in vier Jahren kriegsfähig sein'],['Autarkie','Unabhängigkeit von Importen, z. B. künstliches Benzin und Gummi (Buna)'],['Zerschlagung der Gewerkschaften / DAF','keine Streiks, niedrige Löhne, Kontrolle der Arbeiter']];
+const gWmass=()=>pairT('Ordne den Maßnahmen der <b>NS-Wirtschaftspolitik</b> ihr Ziel bzw. ihre Wirkung zu.',WMASS,4,WMASS.map(b=>`<b>${b[0]}:</b> ${b[1]}`).join('<br>'));
+const MC_WI=[
+ {q:'Was war das eigentliche Hauptziel der NS-Wirtschaftspolitik?',c:['Deutschland für einen Krieg aufzurüsten (Kriegswirtschaft)','Den Wohlstand aller dauerhaft zu steigern','Die Staatsschulden abzubauen','Möglichst viel zu exportieren'],e:'Laut Hitlers geheimer Denkschrift zum <b>Vierjahresplan</b> (1936) sollten Armee und Wirtschaft in vier Jahren „kriegsfähig“ sein.'},
+ {q:'Wie wurde die Aufrüstung finanziert?',c:['Auf Pump: mit riesigen Staatsschulden, unter anderem über die geheimen Mefo-Wechsel','Mit Steuergeschenken an alle','Mit Geld aus dem Völkerbund','Durch Exportüberschüsse'],e:'Die Schulden sollten später durch <b>Eroberung und Ausplünderung</b> anderer Länder bezahlt werden.'},
+ {q:'Warum spricht man von einem „<b>Scheinaufschwung</b>“?',c:['Der Aufschwung beruhte auf Rüstung und Schulden, die Löhne blieben niedrig und Konsumgüter knapp','Weil es gar keinen Rückgang der Arbeitslosigkeit gab','Weil die Fabriken nur aus Pappe waren','Weil alle Arbeiter reich wurden'],e:'Es wurden Panzer statt Konsumgüter produziert. Das System war auf <b>Krieg</b> angewiesen.'},
+ {q:'Was geschah mit den Geldern der <b>KdF-Wagen-Sparer</b> (Volkswagen)?',c:['Rund 340.000 Sparer zahlten ein, doch bis Kriegsende bekam kein privater Sparer ein Auto, das Werk baute Militärfahrzeuge','Jeder Sparer bekam sein Auto 1939','Das Geld wurde zurückgezahlt','Es gab keine Sparer'],e:'Ein Beispiel für <b>Propaganda-Versprechen</b>, die nicht eingelöst wurden.'},
+ {q:'Wie lässt sich die NS-Wirtschaftspolitik <b>bewerten</b>?',c:['Kurzfristig sank die Arbeitslosigkeit, aber die Politik diente der Kriegsvorbereitung, beruhte auf Schulden und Zwang und war nur durch Krieg fortzuführen','Sie war rundum erfolgreich und vorbildlich','Sie hatte mit Krieg nichts zu tun','Sie führte zu dauerhaftem Wohlstand'],e:'Eine gute Bewertung nennt <b>beide Seiten</b> und kommt zu einem begründeten Urteil.'}];
+const wrWI=()=>writeT('<b>Erläutere</b> die NS-Wirtschaftspolitik und <b>bewerte</b> sie.',
+ [['Arbeitsbeschaffung (Autobahnen, RAD)',['autobahn','arbeitsdienst','rad','arbeitsbeschaff']],['Aufrüstung / Wehrpflicht',['ruest','wehrpflicht','wehrmacht']],['Finanzierung auf Pump (Schulden, Mefo)',['schulden','pump','mefo','kredit']],['Vierjahresplan / Autarkie / Kriegsvorbereitung',['vierjahresplan','autarkie','krieg']],['Statistik-Tricks / Scheinaufschwung',['statistik','schein','frauen','trick']],['Begründetes Urteil',['insgesamt','meiner meinung','urteil','deshalb','daher']]],
+ 'Um die Arbeitslosigkeit zu senken, ließen die Nationalsozialisten <b>Autobahnen</b> bauen und führten den <b>Reichsarbeitsdienst</b> ein. Vor allem aber wurde massiv <b>aufgerüstet</b>, 1935 kam die Wehrpflicht. Bezahlt wurde das <b>auf Pump</b> (Mefo-Wechsel, Staatsschulden). Mit dem <b>Vierjahresplan</b> 1936 sollte Deutschland unabhängig von Importen (Autarkie) und in vier Jahren <b>kriegsfähig</b> sein. Die Arbeitslosenzahlen sanken stark, teilweise aber durch <b>Statistik-Tricks</b> (Frauen, Wehrdienst). <b>Insgesamt</b> war es ein <b>Scheinaufschwung</b>: Er beruhte auf Schulden und Zwang, die Löhne blieben niedrig, und das ganze System zielte auf einen Eroberungskrieg.',
+ 'Maßnahmen + Ziel + Finanzierung, dann Vorteile und Nachteile abwägen und ein Urteil fällen.',4);
+
+/* ---------- Akte 7: Außenpolitik bis 1939 ---------- */
+const TL_AUS=[['Okt. 1933','Austritt aus dem Völkerbund'],['Jan. 1934','Nichtangriffspakt mit Polen'],['Jan. 1935','Saarabstimmung: Das Saargebiet kehrt zum Reich zurück'],['März 1935','Einführung der allgemeinen Wehrpflicht (Bruch des Versailler Vertrags)'],['Juni 1935','Deutsch-britisches Flottenabkommen'],['März 1936','Einmarsch ins entmilitarisierte Rheinland'],['März 1938','„Anschluss“ Österreichs'],['Sept. 1938','Münchner Abkommen: Deutschland erhält das Sudetenland'],['März 1939','Einmarsch in die „Rest-Tschechei“ (Prag)'],['23.08.1939','Hitler-Stalin-Pakt mit geheimem Zusatzprotokoll'],['01.09.1939','Überfall auf Polen: Beginn des Zweiten Weltkriegs']];
+const gTlAus=()=>timelineT('Bring die Ereignisse der <b>NS-Außenpolitik</b> in die richtige Reihenfolge.',TL_AUS,5);
+const AUSB=[['Appeasement','britisch-französische Beschwichtigungspolitik: Zugeständnisse an Hitler, um Krieg zu vermeiden'],['Münchner Abkommen','1938: Großbritannien, Frankreich und Italien stimmen der Abtretung des Sudetenlandes zu'],['Hitler-Stalin-Pakt','1939: Nichtangriffspakt mit der Sowjetunion, geheime Aufteilung Polens'],['Rheinlandbesetzung','1936: Wehrmacht marschiert in die entmilitarisierte Zone ein, ein Bruch des Versailler Vertrags'],['„Anschluss“','1938: Österreich wird ins Deutsche Reich eingegliedert'],['Doppelstrategie','öffentlich vom Frieden reden, heimlich den Krieg vorbereiten']];
+const gAusb=()=>pairT('Ordne die Begriffe der <b>Außenpolitik</b> richtig zu.',AUSB,4,AUSB.map(b=>`<b>${b[0]}:</b> ${b[1]}`).join('<br>'));
+const MC_AU=[
+ {q:'Was versteht man unter der <b>Appeasement-Politik</b>?',c:['Großbritannien und Frankreich machten Hitler Zugeständnisse, weil sie einen neuen Krieg vermeiden wollten','Hitler machte dem Ausland Zugeständnisse','Die USA traten in den Krieg ein','Deutschland zahlte Reparationen zurück'],e:'Höhepunkt war das <b>Münchner Abkommen</b> 1938 (Chamberlain: „Frieden für unsere Zeit“). Hitler sah darin Schwäche.'},
+ {q:'Warum endete das Appeasement im März 1939?',c:['Hitler besetzte die „Rest-Tschechei“; damit war klar, dass es ihm nicht nur um deutschsprachige Gebiete ging','Weil Hitler alle Gebiete zurückgab','Weil Großbritannien mit Deutschland verbündet war','Weil Polen Deutschland angriff'],e:'Danach gaben Großbritannien und Frankreich <b>Polen eine Garantie</b>.'},
+ {q:'Was regelte das <b>geheime Zusatzprotokoll</b> des Hitler-Stalin-Pakts?',c:['Die Aufteilung Polens und Osteuropas in deutsche und sowjetische Interessengebiete','Einen gemeinsamen Krieg gegen Großbritannien','Den Austausch von Wissenschaftlern','Die Rückgabe Österreichs'],e:'So konnte Hitler Polen angreifen, ohne einen Zweifrontenkrieg zu fürchten.'},
+ {q:'Wie lässt sich Hitlers Außenpolitik 1933–1939 <b>bewerten</b>?',c:['Er täuschte mit Friedensbeteuerungen und nutzte die Schwäche der anderen, während er von Anfang an den Krieg um Lebensraum plante','Er wollte immer nur den Versailler Vertrag friedlich ändern','Er wurde vom Ausland in den Krieg gezwungen','Er hatte keine außenpolitischen Ziele'],e:'Schon am 3. Februar 1933 sprach Hitler vor Generälen von der „Eroberung neuen Lebensraums im Osten“. Das ist die <b>Doppelstrategie</b>.'},
+ {q:'Warum waren viele Deutsche von der Außenpolitik bis 1938 begeistert?',c:['Hitler revidierte scheinbar ohne Krieg den Versailler Vertrag (Wehrpflicht, Rheinland, Anschluss)','Weil Deutschland viele Kriege gewann','Weil Deutschland dem Völkerbund beitrat','Weil die Reparationen erhöht wurden'],e:'Diese „<b>Erfolge</b>“ steigerten Hitlers Ansehen enorm.'}];
+const wrAU=()=>writeT('<b>Erläutere</b> die NS-Außenpolitik bis 1939 und <b>bewerte</b> sie.',
+ [['Revision von Versailles: Völkerbund-Austritt, Wehrpflicht, Rheinland',['voelkerbund','wehrpflicht','rheinland','versailles']],['Expansion: Anschluss Österreich, Sudetenland, Tschechei',['oesterreich','anschluss','sudeten','tschech']],['Appeasement / Münchner Abkommen',['appeasement','muench','chamberlain']],['Hitler-Stalin-Pakt / Überfall auf Polen',['stalin','polen','1.9']],['Doppelstrategie / Ziel Lebensraum / Krieg geplant',['doppel','lebensraum','krieg','taeusch']],['Begründetes Urteil',['insgesamt','urteil','deshalb','meiner meinung']]],
+ 'Zunächst <b>revidierte</b> Hitler den Versailler Vertrag: Austritt aus dem <b>Völkerbund</b> (1933), <b>Wehrpflicht</b> (1935), Besetzung des <b>Rheinlands</b> (1936). Dann folgte die <b>Expansion</b>: „<b>Anschluss</b>“ Österreichs und das <b>Sudetenland</b> (1938), im März 1939 die Besetzung der „Rest-Tschechei“. Großbritannien und Frankreich reagierten mit <b>Appeasement</b>, etwa im Münchner Abkommen. Mit dem <b>Hitler-Stalin-Pakt</b> sicherte sich Hitler ab und überfiel am 1. September 1939 <b>Polen</b>. <b>Insgesamt</b> war es eine <b>Doppelstrategie</b>: Öffentlich redete Hitler vom Frieden, tatsächlich plante er von Anfang an einen Krieg um <b>Lebensraum</b> im Osten. Er nutzte die Kriegsangst der anderen gezielt aus.',
+ 'Revision → Expansion → Krieg, dann Urteil (Doppelstrategie, Lebensraum).',4);
+
+/* ---------- Akte 8: Quellen-Werkstatt (Statistik, Karikatur, Textquelle) ---------- */
+const M_STAT=['Thema, Zeitraum, Einheit und Quelle der Statistik nennen','Die Entwicklung beschreiben (Höchst- und Tiefstwerte, Anstieg, Rückgang)','Die Entwicklung mit dem historischen Zusammenhang erklären','Aussagekraft und Grenzen der Statistik bewerten'];
+const M_KARI=['Die Karikatur einordnen: Zeichner, Zeit, Anlass','Beschreiben: Was ist zu sehen (Personen, Gegenstände, Text)?','Deuten: Was bedeuten die Symbole und Anspielungen?','Bewerten: Welche Absicht hat der Zeichner, wie überzeugend ist die Aussage?'];
+const M_TEXT=['Die Quelle einordnen: Autor, Zeit, Textart, Adressat','Den Inhalt mit eigenen Worten zusammenfassen','Absicht und Sprache untersuchen','Die Quelle bewerten (Glaubwürdigkeit, Bedeutung)'];
+const gMeth=()=>{const m=pick([['einer <b>Statistik</b>',M_STAT],['einer <b>Karikatur</b>',M_KARI],['einer <b>Textquelle</b>',M_TEXT]]);return orderT(`Bring die Arbeitsschritte zur Analyse ${m[0]} in die richtige Reihenfolge.`,m[1]);};
+const KARI=[
+ ['Eine britische Karikatur von David Low (Evening Standard, 20.9.1939) zeigt Hitler und Stalin, die sich über einem am Boden liegenden Soldaten höflich begrüßen und die Hüte ziehen. Hitler sagt: „Der Abschaum der Erde, nehme ich an?“ Stalin antwortet: „Der blutige Mörder der Arbeiter, vermute ich?“','Was will der Zeichner ausdrücken?',['Das Bündnis zwischen den Todfeinden Hitler und Stalin ist heuchlerisch, beide haben gemeinsam Polen überfallen','Hitler und Stalin sind echte Freunde','Polen hat den Krieg begonnen','Großbritannien steht auf der Seite Hitlers'],'Die Höflichkeit steht im Gegensatz zu den Beschimpfungen: Die beiden Ideologien verachteten sich, verbündeten sich aber im <b>Hitler-Stalin-Pakt</b>. Der Tote steht für <b>Polen</b>.'],
+ ['Eine Fotomontage von John Heartfield (1932) trägt den Titel „Der Sinn des Hitlergrußes“. Hitler hebt die Hand zum Gruß nach hinten, ein viel größerer, wohlhabender Mann hinter ihm legt ihm Geldscheine in die Hand. Untertitel: „Millionen stehen hinter mir“.','Welche Aussage hat die Montage?',['Hitler werde von Großindustriellen finanziert und diene deren Interessen, nicht dem „kleinen Mann“','Hitler sei bei Millionen Wählern beliebt','Hitler sei arm','Der Hitlergruß sei ein Sportgruß'],'Heartfield spielt mit dem Doppelsinn von „Millionen“: nicht Millionen Menschen, sondern <b>Millionen Mark</b> stehen hinter Hitler. Er war ein kommunistischer Künstler, man muss also seine <b>Absicht</b> mitbedenken.'],
+ ['Eine Karikatur von David Low (Evening Standard, Oktober 1938) zeigt Hitler, Mussolini, den britischen Premierminister Chamberlain und den französischen Ministerpräsidenten Daladier, die um einen Tisch sitzen; an der Wand hängt eine Landkarte Europas. Daneben steht Stalin, für den kein Stuhl da ist, und fragt: „Was, kein Stuhl für mich?“','Auf welches Ereignis spielt die Karikatur an, und was kritisiert sie?',['Auf das Münchner Abkommen 1938: Über Europa wurde ohne die Sowjetunion (und ohne die Tschechoslowakei) entschieden','Auf den Völkerbund-Austritt 1933','Auf die Olympischen Spiele 1936','Auf den Überfall auf Polen 1939'],'In München entschieden vier Mächte über das <b>Sudetenland</b>. Die Sowjetunion fühlte sich übergangen und misstraute den Westmächten. Das ist eine Vorgeschichte des <b>Hitler-Stalin-Pakts</b> 1939.']];
+const gKari=()=>{const [b,q,c,e]=pick(KARI);return mc(`<div class="quelle"><div class="qt">🖼️ <b>Karikatur (beschrieben):</b> ${b}</div></div>${q}`,c,e);};
+function gWahl(){const v=Math.random();
+  if(v<.4)return mc(`Welche Aussage zur Statistik ist <b>richtig</b>?<br>${wahlSvg()}`,['Die NSDAP hatte nie eine absolute Mehrheit, selbst im März 1933 (unter Terror) nur 43,9 %','Die NSDAP gewann 1932 die absolute Mehrheit','Die NSDAP verlor zwischen 1928 und 1932 Stimmen','Im November 1932 erreichte die NSDAP ihr bestes Ergebnis'],'Höchstwert in freier Wahl: Juli 1932 mit 37,3 %. Im November 1932 verlor sie wieder Stimmen. Auch 1933 brauchte sie die DNVP als Koalitionspartner.');
+  if(v<.7)return num(`Um wie viele <b>Prozentpunkte</b> wuchs der Stimmenanteil der NSDAP von Mai 1928 bis Juli 1932?<br>${wahlSvg()}`,37.3-2.6,'Prozentpunkte',`37,3 − 2,6 = <b>34,7 Prozentpunkte</b>`,'Später minus früher.',{tol:0.01});
+  return mc(`Wie lässt sich der starke Anstieg 1930–1932 vor allem <b>erklären</b>?<br>${wahlSvg()}`,['Weltwirtschaftskrise mit Massenarbeitslosigkeit und Enttäuschung über die Weimarer Republik','Hitlers Erfolge als Reichskanzler','Der Zweite Weltkrieg','Das Ermächtigungsgesetz'],'Vergleiche mit der Arbeitslosenstatistik: Beide Kurven steigen ab 1930 parallel an.');}
+const MC_QU=[
+ {q:'Was ist der Unterschied zwischen einer <b>Quelle</b> und einer <b>Darstellung</b>?',c:['Eine Quelle stammt aus der damaligen Zeit, eine Darstellung wurde später (z. B. von Historikern) geschrieben','Quellen sind immer Bilder, Darstellungen immer Texte','Es gibt keinen Unterschied','Eine Darstellung ist immer wahr, eine Quelle nie'],e:'Ein Gesetz von 1935 ist eine <b>Quelle</b>, dein Schulbuchtext ist eine <b>Darstellung</b>.'},
+ {q:'Warum muss man NS-Propaganda-Quellen besonders kritisch lesen?',c:['Sie sollten beeinflussen und verschleiern, sie stellen nicht die Wahrheit dar','Weil sie schlecht gedruckt sind','Weil sie zu kurz sind','Man muss sie nicht kritisch lesen'],e:'Immer fragen: <b>Wer</b> hat das <b>wann</b>, <b>für wen</b> und <b>mit welcher Absicht</b> verfasst?'},
+ {q:'Was ist eine <b>Grenze</b> der Arbeitslosenstatistik von 1933–1938?',c:['Sie zählt Frauen, Wehrpflichtige und Juden, die aus dem Arbeitsmarkt gedrängt wurden, nicht mit','Sie ist komplett erfunden','Sie zeigt nur ein einziges Jahr','Sie hat keine Einheit'],e:'Die Statistik sieht <b>besser</b> aus als die Wirklichkeit.'},
+ {q:'Was macht man im Schritt „<b>Deuten</b>“ bei einer Karikatur?',c:['Man erklärt die Bedeutung der Symbole und Figuren im historischen Zusammenhang','Man zählt die Personen','Man malt sie ab','Man gibt an, wie gut sie gezeichnet ist'],e:'Beschreiben = was man sieht, <b>Deuten</b> = was es bedeutet, Bewerten = Absicht und Urteil.'}];
+const wrQU=()=>writeT('<b>Analysiere</b> die Statistik der Arbeitslosen 1928–1938 nach den Schritten der Statistik-Analyse.',
+ [['Thema, Zeitraum, Einheit, Quelle',['thema','zeitraum','millionen','statistisches jahrbuch','quelle','1928']],['Entwicklung beschrieben: Anstieg bis 1932 (5,6 Mio.), dann Rückgang (1938: 0,4 Mio.)',['1932','5,6','anstieg','steigt','sinkt','rueckgang']],['Erklärung: Weltwirtschaftskrise; danach Aufrüstung, RAD, Wehrpflicht',['krise','ruest','arbeitsdienst','wehrpflicht','autobahn']],['Grenzen: Frauen/Juden nicht gezählt, Propaganda',['grenze','frauen','nicht gezaehlt','trick','propaganda']]],
+ 'Die Statistik zeigt die <b>Zahl der Arbeitslosen</b> im Deutschen Reich von <b>1928 bis 1938</b> im Jahresdurchschnitt in <b>Millionen</b> (Quelle: Statistisches Jahrbuch). Bis <b>1932</b> stieg die Zahl auf den Höchstwert von <b>5,6 Millionen</b>, danach <b>sank</b> sie bis 1938 auf 0,4 Millionen. Der Anstieg ist durch die <b>Weltwirtschaftskrise</b> zu erklären. Der Rückgang hat mit <b>Aufrüstung</b>, Autobahnbau, Reichsarbeitsdienst und Wehrpflicht zu tun. Die Statistik hat aber <b>Grenzen</b>: Frauen und Juden, die aus dem Beruf gedrängt wurden, wurden nicht mitgezählt, und das Regime nutzte die Zahlen für seine <b>Propaganda</b>.',
+ 'Einordnen → Beschreiben → Erklären → Bewerten (Grenzen).',3);
+
+/* ============ Welten ============ */
+const W=[
+ {id:'macht',name:'Machtergreifung 1933/34',icon:'🏛️',topic:'Vom Reichskanzler zum Führerstaat · Reichstagsbrandverordnung · Ermächtigungsgesetz · Gleichschaltung',build:()=>shuffle([gTlMacht(),gBegMacht(),CL_MACHT(),gSrcMacht(),poolMC(pick(MC_MACHT))]).concat([wrMACHT()])},
+ {id:'ideo',name:'NS-Ideologie',icon:'📕',topic:'Rassenlehre · Antisemitismus · Volksgemeinschaft · Führerprinzip · Lebensraum · Vergleich mit dem Grundgesetz',build:()=>shuffle([gIdeo(),gGG(),CL_IDEO(),poolMC(pick(MC_IDEO)),poolMC(pick(MC_IDEO))]).concat([wrIDEO()])},
+ {id:'folgen',name:'Warum folgten so viele?',icon:'📻',topic:'Propaganda · Terror · Erfolge · Volksgemeinschaft · Arbeitslosenstatistik',build:()=>shuffle([gGrund(),gAlo(),poolMC(pick(MC_FOLG)),poolMC(pick(MC_FOLG)),poolMC(pick(MC_FOLG))]).concat([wrFOLG()])},
+ {id:'jugend',name:'Jugend und Frauen',icon:'👥',topic:'Hitlerjugend und BDM · Frauenbild · Vergleich mit heute',build:()=>shuffle([gHJorg(),gHJstat(),pick([gFrau,gJug])(),pick([gFrau,gJug])(),poolMC(pick(MC_JF))]).concat([wrJF()])},
+ {id:'verfolgung',name:'Judenverfolgung',icon:'🕯️',topic:'Etappen: Boykott · Nürnberger Gesetze · Novemberpogrome · Deportation · Holocaust',build:()=>shuffle([gTlJud(),gEtap(),SRC_JUD(),poolMC(pick(MC_JUD)),poolMC(pick(MC_JUD))]).concat([wrJUD()])},
+ {id:'wirtschaft',name:'Wirtschaftspolitik',icon:'🏭',topic:'Arbeitsbeschaffung · Aufrüstung auf Pump · Vierjahresplan · Scheinaufschwung',build:()=>shuffle([gWmass(),gAlo(),poolMC(pick(MC_WI)),poolMC(pick(MC_WI)),poolMC(pick(MC_WI))]).concat([wrWI()])},
+ {id:'aussen',name:'Außenpolitik bis 1939',icon:'🗺️',topic:'Revision von Versailles · Expansion · Appeasement · Hitler-Stalin-Pakt · Kriegsbeginn',build:()=>shuffle([gTlAus(),gAusb(),poolMC(pick(MC_AU)),poolMC(pick(MC_AU)),gKari()]).concat([wrAU()])},
+ {id:'quellen',name:'Quellen-Werkstatt',icon:'🔍',topic:'Statistiken · Karikaturen · Textquellen auswerten',build:()=>shuffle([gMeth(),gWahl(),gKari(),pick([gAlo,gHJstat])(),poolMC(pick(MC_QU))]).concat([wrQU()])}
+];
+function bossBuild(){
+  const g=[[gTlMacht,'macht'],[gSrcMacht,'macht'],[gIdeo,'ideo'],[gGG,'ideo'],[gGrund,'folgen'],[gAlo,'folgen'],[gHJorg,'jugend'],[gFrau,'jugend'],[gTlJud,'verfolgung'],[()=>poolMC(pick(MC_JUD)),'verfolgung'],[gWmass,'wirtschaft'],[gTlAus,'aussen'],[gKari,'quellen'],[gWahl,'quellen']];
+  return shuffle(g.map(([fn,w])=>Object.assign(fn(),{w})));
+}
+
+/* ============ Ränge & Erfolge ============ */
+const H=window.LernHub, APP='gesch-ns';
+/* Rang gilt nur in dieser App – jede Lern-App startet wieder bei Holz */
+const RANKS=[['Praktikant',0,'#a0703c'],['Archivhelfer',250,'#8a8a8a'],['Rechercheur',600,'#d07a45'],['Quellenkenner',1200,'#d8d8d8'],['Historiker',2000,'#f2c94c'],['Archivleiter',3200,'#4ee6e0'],['Geschichtsprofi',4500,'#c9a26b']];
+function rankIdx(xp){let r=0;RANKS.forEach((k,i)=>{if(xp>=k[1])r=i;});return r;}
+const starsTotal=()=>W.reduce((s,w)=>s+(S.stars[w.id]||0),0);
+const worldsDone=()=>W.filter(w=>(S.stars[w.id]||0)>0).length;
+const K=k=>S.stats['k_'+k]||0;
+const ACH=[
+ ['first','📂','Erste Akte','Die erste Aufgabe richtig gelöst.',()=>S.stats.correct>=1],
+ ['macht','🏛️','Machtergreifung verstanden','Akte Machtergreifung mit 3 Sternen.',()=>(S.stars.macht||0)>=3],
+ ['ideo','📕','Ideologie durchschaut','Akte NS-Ideologie mit 3 Sternen.',()=>(S.stars.ideo||0)>=3],
+ ['folgen','📻','Propaganda erkannt','Akte „Warum folgten so viele?“ mit 3 Sternen.',()=>(S.stars.folgen||0)>=3],
+ ['jugend','👥','Damals und heute','Akte Jugend und Frauen mit 3 Sternen.',()=>(S.stars.jugend||0)>=3],
+ ['verfolgung','🕯️','Erinnern','Akte Judenverfolgung bearbeitet (mind. 1 Stern).',()=>(S.stars.verfolgung||0)>=1],
+ ['wirtschaft','🏭','Wirtschaft analysiert','Akte Wirtschaftspolitik mit 3 Sternen.',()=>(S.stars.wirtschaft||0)>=3],
+ ['aussen','🗺️','Außenpolitik erklärt','Akte Außenpolitik mit 3 Sternen.',()=>(S.stars.aussen||0)>=3],
+ ['quellen','🔍','Quellenprofi','Quellen-Werkstatt mit 3 Sternen.',()=>(S.stars.quellen||0)>=3],
+ ['order5','🗓️','Zeitleiste','5 Zeitleisten richtig geordnet.',()=>K('order')>=5],
+ ['order15','📅','Chronist','15 Zeitleisten richtig geordnet.',()=>K('order')>=15],
+ ['match10','🔗','Zuordnungs-Profi','10 Zuordnungsaufgaben richtig.',()=>K('match')>=10],
+ ['match30','🧩','Zusammenhänge','30 Zuordnungsaufgaben richtig.',()=>K('match')>=30],
+ ['write3','✍️','Schreibtalent','3 Schreibaufgaben geschafft.',()=>K('write')>=3],
+ ['write10','📝','Klassenarbeits-ready','10 Schreibaufgaben geschafft.',()=>K('write')>=10],
+ ['c5','🔥','Combo ×5','5 richtige Antworten hintereinander.',()=>S.stats.bestCombo>=5],
+ ['c10','⚡','Combo ×10','10 richtige Antworten hintereinander.',()=>S.stats.bestCombo>=10],
+ ['c20','🌟','Combo ×20','20 richtige Antworten hintereinander.',()=>S.stats.bestCombo>=20],
+ ['nohint','🧠','Ganz ohne Tipp','Eine Runde mit 3 Sternen und ohne Tipp.',()=>S.stats.nohint>=1],
+ ['s12','⭐','Sternensammler','12 Sterne gesammelt.',()=>starsTotal()>=12],
+ ['s24','🌟','Alle Sterne','Alle 24 Sterne gesammelt.',()=>starsTotal()>=24],
+ ['all','🧭','Alle Akten geöffnet','In jeder Akte mindestens 1 Stern.',()=>worldsDone()>=W.length],
+ ['r3','🎓','Quellenkenner','Rang Quellenkenner erreicht.',()=>rankIdx(S.xp)>=3],
+ ['r5','📚','Archivleiter','Rang Archivleiter erreicht.',()=>rankIdx(S.xp)>=5],
+ ['r6','🏆','Geschichtsprofi','Höchsten Rang erreicht.',()=>rankIdx(S.xp)>=6],
+ ['rep','🔁','Wiederholungstäter','Eine Akte 3-mal bearbeitet.',()=>Object.values(S.plays).some(v=>v>=3)],
+ ['cheat','📜','Gut vorbereitet','Den Lernzettel angeschaut.',()=>S.stats.cheat>=1],
+ ['boss','📋','Prüfung bestanden','Die Abschlussprüfung bestanden.',()=>S.stats.bossWins>=1],
+ ['bossp','👑','Mit Bestnote','Die Abschlussprüfung ohne Fehlversuch bestanden.',()=>S.stats.bossPerfect>=1]
+];
+
+/* ============ Spielstand ============ */
+function defState(){return {name:'',xp:0,stars:{},plays:{},ach:{},stats:{correct:0,byWorld:{},bestCombo:0,cheat:0,nohint:0,bossWins:0,bossPerfect:0},streak:{last:'',days:0}};}
+function merge(d,o){for(const k in o){if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&d[k]&&typeof d[k]==='object')merge(d[k],o[k]);else d[k]=o[k];}return d;}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return merge(defState(),JSON.parse(r));}catch(e){}return defState();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let S=load();
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function touchStreak(){H.touchStreak();}
+
+/* ============ UI-Grundgerüst ============ */
+const $=s=>document.querySelector(s);
+const view=$('#view');
+function oreStrip(){
+  let h='';for(let i=0;i<40;i++){const c=i%3===0?'#c9b28a':i%3===1?'#b39a72':'#8d7656';
+    h+=`<div class="ore" style="background:${c}"><i style="left:6px;top:12px;width:28px;height:2px;background:#6b5a42"></i><i style="left:6px;top:22px;width:22px;height:2px;background:#6b5a42"></i></div>`;}
+  $('#ores').innerHTML=h;
+}
+function updateHeader(){
+  const G=H.get(),r=rankIdx(S.xp),cur=RANKS[r],nxt=RANKS[r+1];
+  $('#rank').innerHTML=`<span class="rankblock" style="background:${cur[2]}"></span><span>${G.name?G.name+' · ':''}${cur[0]}</span>`;
+  const pct=nxt?((S.xp-cur[1])/(nxt[1]-cur[1]))*100:100;
+  $('#xpfill').style.width=Math.min(100,pct)+'%';
+  $('#xptxt').textContent=nxt?`${S.xp} / ${nxt[1]} XP → ${nxt[0]}`:`${S.xp} XP · Höchster Rang!`;
+  $('#streak').textContent=`🔥 ${G.streak.days||0} ${G.streak.days===1?'Tag':'Tage'}`;
+  $('#navach').textContent=`🏆 Erfolge ${H.countApp(APP)}/${ACH.length}`;
+}
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{P=null;go(b.dataset.nav);}));
+function go(v){window.scrollTo(0,0);({map:renderMap,ach:renderAch,sheet:renderSheet,save:renderSave})[v]();}
+
+/* Toasts & Konfetti */
+const tq=[];let tBusy=0;
+function toast(icon,title,name){tq.push([icon,title,name]);if(!tBusy)nextToast();}
+function nextToast(){const t=tq.shift();if(!t){tBusy=0;return;}tBusy=1;const el=document.createElement('div');el.className='toast';
+  el.innerHTML=`<div class="ti">${t[0]}</div><div><div class="tt">${t[1]}</div><div class="tn">${t[2]}</div></div>`;$('#toasts').appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();nextToast();},400);},2600);}
+function confetti(n){}
+function checkAch(){registerApp();let any=false;ACH.forEach(([id,ic,name,desc,fn])=>{if(!H.has(APP,id)&&fn()){H.unlock(APP,id,ic,name,desc);toast(ic,'Erfolg freigeschaltet!',name);any=true;}});if(any)confetti(30);updateHeader();}
+H.on(ev=>{if(ev.type==='ach'){toast(ev.ach.icon,'Meta-Erfolg freigeschaltet!',ev.ach.name);confetti(30);}});
+let lastRank=rankIdx(S.xp);
+function gainXP(n){S.xp+=n;const r=rankIdx(S.xp);if(r>lastRank){lastRank=r;toast('⬆️','Neuer Rang!',RANKS[r][0]);confetti(60);}H.addXP(APP,n);}
+function registerApp(){H.registerApp({id:APP,name:'Geschichtsarchiv',icon:'🗄️',fach:'Geschichte',klasse:9,achTotal:ACH.length,maxStars:24,stars:starsTotal()});}
+
+/* ============ Karte ============ */
+function starHtml(n){let h='';for(let i=0;i<3;i++)h+=i<n?'★':'<span class="off">★</span>';return h;}
+function renderMap(){
+  const unlocked=worldsDone()>=6;
+  let h='';
+  if(!H.get().name){
+    h+=`<div class="panel"><h2>Willkommen im Geschichtsarchiv!</h2><p>Wie heißt du?</p><div class="row"><input class="in" id="nm" maxlength="16" placeholder="Name" style="width:220px"><button class="btn green" id="nmok">Los geht's</button></div></div>`;
+  }
+  h+=`<div class="panel intro"><h2>Geschichte Kl. 9 · Nationalsozialismus 1933–1939</h2>
+  <p>Jede Akte ist ein Thema der Klassenarbeit am 15. Dezember. Du ordnest Zeitleisten, wertest Quellen, Statistiken und Karikaturen aus und schreibst zum Schluss jeder Runde eine Antwort wie in der KA (erläutern, beschreiben, bewerten).</p>
+  <p class="muted">Bei diesem Thema geht es um Verfolgung und Mord an Millionen Menschen. Deshalb ist diese App bewusst schlichter gestaltet als die anderen.</p>
+  <p class="muted">Wenn du in 6 Akten mindestens einen Stern hast, kannst du die Abschlussprüfung ablegen.</p></div>
+  <div class="worlds">`;
+  W.forEach((w,i)=>{const s=S.stars[w.id]||0;h+=`<button class="world" data-w="${w.id}"><div class="ic">${w.icon}</div><div><div class="num-badge">AKTE ${i+1}</div><div class="nm">${w.name}</div><div class="tp">${w.topic}</div>${w.note?`<div class="tag">${w.note}</div>`:''}<div class="stars">${starHtml(s)}</div></div></button>`;});
+  h+=`<button class="world boss ${unlocked?'':'locked'}" id="bossbtn"><div class="ic">📋</div><div><div class="num-badge">ABSCHLUSS</div><div class="nm">Die Abschlussprüfung</div><div class="tp">${unlocked?'14 gemischte Aufgaben aus allen Akten, du hast 3 Fehlversuche. Eine Generalprobe für die Klassenarbeit.':`🔒 Noch ${6-worldsDone()} Akte(n) mit mindestens 1 Stern nötig`}</div>${S.stats.bossWins?`<div class="stars">👑 ${S.stats.bossWins}× besiegt</div>`:''}</div></button></div>`;
+  view.innerHTML=h;
+  view.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>startWorld(b.dataset.w));
+  $('#bossbtn').onclick=()=>{if(unlocked)startBoss();};
+  const nmok=$('#nmok');if(nmok){const doIt=()=>{const v=$('#nm').value.trim();if(v){H.setName(v);updateHeader();renderMap();}};nmok.onclick=doIt;$('#nm').onkeydown=e=>{if(e.key==='Enter')doIt();};}
+}
+
+/* ============ Spiel ============ */
+let P=null;
+function startWorld(id){const w=W.find(x=>x.id===id);const tasks=w.build().map(t=>Object.assign({w:id},t));P={world:id,name:w.name,icon:w.icon,tasks,i:0,res:[],combo:(S.curCombo||0),hints:0,boss:false,secs:0};renderTask();}
+function startBoss(){P={world:'boss',name:'Die Abschlussprüfung',icon:'📋',tasks:bossBuild(),i:0,res:[],combo:(S.curCombo||0),hints:0,boss:true,hearts:3,secs:0};renderTask();}
+function bossSvg(hp){return `<div style="font-size:64px;line-height:1">${hp>0?'📋':'📑'}</div>`;}
+function renderTask(){
+  document.onkeydown=null;const t=P.tasks[P.i];P.answered=false;P.usedHint=false;P.taskT=Date.now();
+  let prog='';P.tasks.forEach((_,k)=>{prog+=`<span class="${k<P.res.length?(P.res[k]?'ok':'bad'):(k===P.i?'cur':'')}">${k<P.res.length?(P.res[k]?'✔':'✘'):'·'}</span>`;});
+  view.innerHTML=`<div class="playtop"><button class="btn small" id="quit">✕ Karte</button><div class="pix" style="font-size:11px">${P.icon} ${P.name}</div><div class="prog">${prog}</div>
+   ${P.boss?`<div class="hearts">${'🟩'.repeat(P.hearts)}${'⬛'.repeat(3-P.hearts)}</div>`:''}<div class="combo">${P.combo>=2?'COMBO ×'+P.combo:''}</div></div>
+   ${P.boss?`<div class="boss-art">${bossSvg(P.hearts)}</div>`:''}
+   <div class="panel"><div class="taskhead"><span class="pix">AUFGABE ${P.i+1} / ${P.tasks.length}</span>${t.hint?'<button class="btn small gold" id="hintb">💡 Tipp</button>':''}</div>
+   <div class="q">${t.q}</div><div id="inp"></div><div id="hintbox"></div><div class="fb" id="fb"></div></div>`;
+  $('#quit').onclick=()=>{document.onkeydown=null;logRound(false,null);P=null;renderMap();};
+  if(t.hint)$('#hintb').onclick=()=>{if(P.answered)return;P.usedHint=true;P.hints++;$('#hintbox').innerHTML=`<div class="hintbox">💡 ${t.hint}<br><span class="muted" style="font-size:14px">(Mit Tipp gibt es keinen XP-Bonus.)</span></div>`;$('#hintb').disabled=true;};
+  INPUT[t.kind](t,$('#inp'));
+}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(',','.');if(s===''||isNaN(+s))return null;return +s;}
+function numOk(v,t){if(v===null)return false;if(t.tol===0)return Math.abs(v-t.ans)<1e-9;const tol=t.tol||0.02;return Math.abs(v-t.ans)<=Math.max(Math.abs(t.ans)*tol,0.005);}
+/* Zehnerpotenz-Eingabe: getrennte Felder ODER alles in einem Feld (6,02*10^23, 6,02·10^23, 6,02x10^23, 6,02e23, 10^-24) */
+function parseSci(mStr,eStr,neg){
+  let s=String(mStr||'').trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00b7\u00d7\u22c5xX*]/g,'*');
+  let m=s.match(/^([-+]?\d*\.?\d+)\*?10\^\(?([-+]?\d+)\)?$/)||s.match(/^([-+]?\d*\.?\d+)[eE]([-+]?\d+)$/);
+  if(m)return (+m[1])*Math.pow(10,+m[2]);
+  m=s.match(/^10\^\(?([-+]?\d+)\)?$/);if(m)return Math.pow(10,+m[1]);
+  const mant=parseNum(s);if(mant===null)return null;
+  const e=String(eStr||'').trim().replace(/\s/g,'').replace(/[\u2212\u2013\u2014]/g,'-');
+  if(e===''||isNaN(+e))return null;
+  let ev=+e;if(neg&&ev>0)ev=-ev;
+  return mant*Math.pow(10,ev);
+}
+/* Taschenrechner wie der TI-30X Pro: + − × ÷, Klammern, EE, (–), delete, clear, enter (= ausrechnen), Prüfen */
+/* Taschenrechner wie der TI-30X Pro: Ziffern, Punkt, (–), EE, + − × ÷, Klammern, delete, clear, enter (= ausrechnen) */
+function calcEval(str){
+  // str: Zahlen mit Punkt, e für EE, ~ für Vorzeichen (–), Operatoren + - * /, Klammern
+  let i=0;const s=str;
+  function peek(){return s[i];}
+  function num(){const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e~?\d+)?/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0].replace('~','-'));}
+  function primary(){const c=peek();
+    if(c==='('){i++;const v=expr();if(peek()===')')i++;return v;}  // fehlende ")" am Ende wie beim TI ergänzen
+    return num();}
+  function factor(){if(peek()==='~'){i++;return -factor();}const b=primary();if(peek()==='^'){i++;return Math.pow(b,factor());}return b;}
+  function term(){let v=factor();while(peek()==='*'||peek()==='/'){const o=s[i++];const w=factor();v=o==='*'?v*w:v/w;}return v;}
+  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=s[i++];const w=term();v=o==='+'?v+w:v-w;}return v;}
+  try{const v=expr();if(i!==s.length||!isFinite(v))return null;return v;}catch(e){return null;}
+}
+function calcFmt(v){if(v===0)return '0';const a=Math.abs(v);
+  if(a>=1e10||a<1e-4){let e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=Math.round(m*1e6)/1e6;if(Math.abs(m)>=10){m/=10;e++;}return {m:String(m),e};}
+  return {m:String(Math.round(v*1e9)/1e9),e:null};}
+function calcPad(t,el,isSci,check){
+  let tok=[],ans=null,done=false;
+  const OP={'+':'+','-':'−','*':'×','/':'÷','^':'^'};
+  const ex=isSci?'<b>6.022 EE 23</b> → 6.022E23 · <b>2.66 EE (–) 23</b> → 2.66E-23':'z. B. <b>2 × 56 + 3 × 16</b>, dann <b>enter</b>';
+  const keys=[['del','delete','fn'],['ac','clear','fn'],['^','^','op'],['sq','x²','op'],['(','(','fn'],[')',')','fn'],['exp','EE','fn'],['/','÷','op'],['7','','dg'],['8','','dg'],['9','','dg'],['*','×','op'],['4','','dg'],['5','','dg'],['6','','dg'],['-','−','op'],['1','','dg'],['2','','dg'],['3','','dg'],['+','+','op'],['0','','dg'],['.','.','dg'],['neg','(–)','dg'],['enter','enter','ok']];
+  el.innerHTML=`<div class="calc"><div class="cdisp" id="cd"></div>
+    <div class="ckeys">${keys.map(([k,l,c])=>`<button type="button" class="ck ${c||''}" data-key="${k}">${l||k}</button>`).join('')}</div>
+    <button type="button" class="btn green" id="calcok" style="width:100%;margin-top:10px;font-size:20px">✔ Ergebnis prüfen</button>
+    <div class="muted" style="font-size:15px;margin-top:8px">Rechne wie auf deinem TI-30X Pro: ${ex}. Mit <b>enter</b> rechnest du aus, mit <b>Ergebnis prüfen</b> gibst du ab. Zehnerpotenzen mit <b>EE</b>, negative Zahlen mit <b>(–)</b>, Hochzahlen mit <b>^</b> (z. B. 2^15).</div>
+    <div id="scimsg" class="hintbox" style="display:none"></div></div>`;
+  const cd=$('#cd');
+  const isOp=x=>x in OP;
+  function toStr(){return tok.map(x=>x==='E'?'e':x==='neg'?'~':x).join('');}
+  function draw(){
+    const line=tok.map(x=>x==='E'?'<span class="ce">E</span>':x==='neg'?'<span class="cneg">-</span>':isOp(x)?`<span class="cop">${OP[x]}</span>`:x).join('');
+    let res='';if(done&&ans!==null){const f=calcFmt(ans);res=f.m.replace('-','<span class="cneg">-</span>')+(f.e!==null?`<span class="ce">E</span>${f.e<0?'<span class="cneg">-</span>':''}${Math.abs(f.e)}`:'');}
+    cd.innerHTML=`<div class="cline">${line}${done?'':'<span class="cur"></span>'}</div><div class="cres">${res}<span class="cunit">${t.unit}</span></div>`;
+  }
+  function compute(){const v=calcEval(toStr());if(v===null){msg('Die Rechnung ist so nicht vollständig, prüfe Klammern und Rechenzeichen.');return false;}ans=v;done=true;return true;}
+  function msg(m){const x=$('#scimsg');x.style.display='block';x.innerHTML=m;}
+  function press(k){
+    if(!P||P.answered||!document.getElementById('cd'))return;$('#scimsg').style.display='none';
+    if(done&&k!=='enter'&&k!=='del'&&k!=='ac'){
+      if(isOp(k)){const f=calcFmt(ans);tok=[...(f.m.startsWith('-')?['neg',...f.m.slice(1)]:f.m)];if(f.e!==null){tok.push('E');if(f.e<0)tok.push('neg');tok.push(...String(Math.abs(f.e)));}}
+      else tok=[];
+      done=false;
+    }
+    const last=tok[tok.length-1];
+    if(/^[0-9]$/.test(k)){if(last===')')tok.push('*');tok.push(k);}
+    else if(k==='.'){if(last===')')tok.push('*');tok.push('.');}
+    else if(k==='neg'){tok.push('neg');}
+    else if(k==='exp'){if(!last||isOp(last)||last==='('||last==='neg')tok.push('1');tok.push('E');}
+    else if(isOp(k)){if(!tok.length&&ans!==null){const f=calcFmt(ans);tok=[...(f.m.startsWith('-')?['neg',...f.m.slice(1)]:f.m)];if(f.e!==null){tok.push('E');if(f.e<0)tok.push('neg');tok.push(...String(Math.abs(f.e)));}}const l2=tok[tok.length-1];if(l2&&isOp(l2))tok[tok.length-1]=k;else if(tok.length)tok.push(k);}
+    else if(k==='sq'){if(last&&/[0-9.)]/.test(last)){tok.push('^','2');}}
+    else if(k==='('){if(last&&(/[0-9.)]/.test(last)))tok.push('*');tok.push('(');}
+    else if(k===')'){tok.push(')');}
+    else if(k==='del'){if(done){done=false;}else tok.pop();}
+    else if(k==='ac'){tok=[];done=false;ans=null;}
+    else if(k==='enter'){if(!tok.length)return;if(done){submit();return;}compute();}
+    draw();
+  }
+  function submit(){
+    if(!P||P.answered)return;
+    if(!done){if(!tok.length){msg('Bitte zuerst eine Zahl oder Rechnung eintippen.');return;}if(!compute())return;draw();}
+    document.onkeydown=null;el.querySelectorAll('.ck').forEach(b=>b.disabled=true);$('#calcok').disabled=true;
+    const [ok,extra]=check(ans);answer(ok,extra);
+  }
+  el.querySelectorAll('.ck').forEach(b=>b.onclick=()=>press(b.dataset.key));
+  $('#calcok').onclick=submit;
+  document.onkeydown=e=>{if(!P||P.answered)return;const k=e.key;let m=null;
+    if(/^[0-9]$/.test(k))m=k;else if(k===','||k==='.')m='.';else if(k==='+')m='+';else if(k==='*'||k==='x'||k==='X')m='*';else if(k==='/'||k===':')m='/';
+    else if(k==='-'){const last=tok[tok.length-1];m=(!tok.length&&!done)||isOp(last)||last==='('||last==='E'?'neg':'-';}
+    else if(k==='('||k===')')m=k;else if(k==='^')m='^';else if(k==='e'||k==='E')m='exp';
+    else if(k==='Backspace')m='del';else if(k==='Escape'||k==='Delete')m='ac';else if(k==='Enter')m='enter';
+    if(m){e.preventDefault();press(m);}};
+  draw();
+}
+const INPUT={
+  tap(t,el){const D=DIAG[t.diagram];el.innerHTML=`<div class="curvebox">${drawDiag(D.zones,D.deco,null)}</div><div class="muted" style="font-size:15px">Tippe auf den richtigen Bereich im Schaubild.</div>`;
+    el.querySelectorAll('[data-z]').forEach(z=>z.addEventListener('click',()=>{if(P.answered)return;const v=z.getAttribute('data-z');
+      el.querySelector('.curvebox').innerHTML=drawDiag(D.zones,D.deco,{sel:v,corr:t.zone},D.overlay);const nm=(D.zones.find(q=>q[0]===v)||[])[1];answer(v===t.zone,`Du hast „${nm}“ angetippt.`);}));},
+
+  match(t,el){const sel=t.rows.map(()=>-1);
+    el.innerHTML=`<div class="mrows">${t.rows.map((r,i)=>`<div class="mrow" data-r="${i}"><div class="ml">${r.l}</div><div class="mopts">${t.opts.map((o,j)=>`<button type="button" class="mo" data-r="${i}" data-o="${j}">${o}</button>`).join('')}</div></div>`).join('')}</div><button class="btn green" id="chk" disabled>Prüfen</button>`;
+    el.querySelectorAll('.mo').forEach(b=>b.onclick=()=>{if(P.answered)return;const r=+b.dataset.r,o=+b.dataset.o;sel[r]=o;el.querySelectorAll(`.mo[data-r="${r}"]`).forEach(x=>x.classList.toggle('sel',+x.dataset.o===o));$('#chk').disabled=sel.includes(-1);});
+    $('#chk').onclick=()=>{if(P.answered)return;let ok=true;t.rows.forEach((r,i)=>{const good=sel[i]===r.a;if(!good)ok=false;el.querySelector(`.mrow[data-r="${i}"]`).classList.add(good?'right':'wrong');
+      el.querySelectorAll(`.mo[data-r="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o===r.a)x.classList.add('corr');});});$('#chk').disabled=true;answer(ok,ok?'':'Grün umrandet = richtige Zuordnung.');};},
+  cloze(t,el){const fill=t.ans.map(()=>null);
+    function draw(){let k=0;const txt=t.text.replace(/\[[^\]]+\]/g,()=>{const i=k++;const v=fill[i];return `<button type="button" class="slot ${v!==null?'full':''}" data-s="${i}">${v!==null?t.pool[v]:'&nbsp;'}</button>`;});
+      el.innerHTML=`<div class="ctext">${txt}</div><div class="cpool">${t.pool.map((w,i)=>`<button type="button" class="cw" data-w="${i}" ${fill.includes(i)?'disabled':''}>${w}</button>`).join('')}</div><button class="btn green" id="chk" ${fill.includes(null)?'disabled':''}>Prüfen</button>`;
+      el.querySelectorAll('.cw').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=fill.indexOf(null);if(i<0)return;fill[i]=+b.dataset.w;draw();});
+      el.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{if(P.answered)return;fill[+b.dataset.s]=null;draw();});
+      $('#chk').onclick=()=>{if(P.answered)return;let ok=true;el.querySelectorAll('.slot').forEach(b=>{const i=+b.dataset.s;const good=t.pool[fill[i]]===t.ans[i];if(!good)ok=false;b.classList.add(good?'right':'wrong');b.disabled=true;});
+        el.querySelectorAll('.cw').forEach(b=>b.disabled=true);$('#chk').disabled=true;let k2=0;const full=t.text.replace(/\[([^\]]+)\]/g,(_,w)=>`<b>${w}</b>`);answer(ok,'');P.tasks[P.i].sol=(ok?'':'Richtig heißt es: ')+full;$('#fb .sol').innerHTML=(ok?'':'Richtig heißt es: ')+full;};}
+    draw();},
+  curve(t,el){el.innerHTML=`<div class="curvebox">${curveSvg(null,true)}</div><div class="muted" style="font-size:15px">Tippe auf den passenden Abschnitt der Kurve (die gestrichelten Bereiche).</div>`;
+    el.querySelectorAll('[data-z]').forEach(z=>z.addEventListener('click',()=>{if(P.answered)return;const v=z.getAttribute('data-z');el.querySelector('.curvebox').innerHTML=curveSvg({sel:v,corr:t.zone},false);answer(v===t.zone,`Du hast ${ZNAME[v]} angetippt.`);}));},
+  multi(t,el){const sel=new Set();
+    el.innerHTML=`<div class="chips">${t.opts.map((o,i)=>`<button type="button" class="chip" data-i="${i}">${o}</button>`).join('')}</div><button class="btn green" id="chk">Prüfen</button>`;
+    el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('sel');});
+    $('#chk').onclick=()=>{if(P.answered)return;const ok=sel.size===t.ans.length&&t.ans.every(a=>sel.has(a));
+      el.querySelectorAll('.chip').forEach(b=>{const i=+b.dataset.i,inA=t.ans.includes(i);b.classList.remove('sel');if(sel.has(i))b.classList.add(inA?'right':'wrong');else if(inA)b.classList.add('miss');b.disabled=true;});
+      $('#chk').disabled=true;answer(ok,ok?'':'Gelb gestrichelt = hat gefehlt, rot = passt nicht.');};},
+  write(t,el){el.innerHTML=`<textarea id="wt" class="wt" placeholder="Schreib deine Antwort hier – oder auf ein Blatt Papier, wie in der Klassenarbeit."></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn blue" id="show">Musterlösung zeigen</button></div><div id="wres"></div>`;
+    $('#show').onclick=()=>{if(P.answered)return;const txt=' '+norm($('#wt').value)+' ';$('#show').disabled=true;$('#wt').readOnly=true;
+      const hits=t.keys.map(([l,kws])=>kws.some(k=>txt.includes(norm(k))));
+      $('#wres').innerHTML=`<div class="sol" style="margin-top:12px"><b>Musterlösung:</b><br>${t.model}</div>
+        <div class="checkbox-panel"><b>Was hattest du?</b><div class="muted" style="font-size:15px;margin-bottom:6px">Hake ehrlich ab, was in deiner Antwort vorkommt${$('#wt').value.trim()?' (erkannte Begriffe sind schon angehakt, bitte prüfen)':''}. Ab <b>${t.need} von ${t.keys.length}</b> Punkten ist die Aufgabe geschafft.</div>
+        ${t.keys.map(([l],i)=>`<label class="chk"><input type="checkbox" data-wk="${i}" ${hits[i]?'checked':''}> ${l}</label>`).join('')}
+        <button class="btn green" id="eval" style="margin-top:10px">Auswerten</button></div>`;
+      $('#eval').onclick=()=>{if(P.answered)return;const n=[...el.querySelectorAll('input[data-wk]')].filter(x=>x.checked).length;el.querySelectorAll('input[data-wk]').forEach(x=>x.disabled=true);$('#eval').disabled=true;
+        t.sol=`Du hattest <b>${n} von ${t.keys.length}</b> Schlüsselpunkten.`+(n>=t.need?' Stark, so gibt es in der Klassenarbeit Punkte!':` Für „geschafft“ brauchst du ${t.need}. Lies die Musterlösung noch einmal und merk dir die fehlenden Punkte.`);
+        answer(n>=t.need,'');};};},
+
+  num(t,el){calcPad(t,el,false,v=>[numOk(v,t),`Richtig wäre: <b>${fmt(t.ans,3)} ${t.unit}</b>`]);},
+  sci(t,el){calcPad(t,el,true,v=>[Math.abs(v-t.ans)<=Math.abs(t.ans)*0.02,`Richtig wäre: <b>${sci(t.ans)} ${t.unit}</b>`]);},
+  mc(t,el){el.innerHTML=`<div class="choices">${t.choices.map((c,i)=>`<button class="btn" data-i="${i}">${c}</button>`).join('')}</div>`;
+    el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=+b.dataset.i;const ok=i===t.correct;
+      el.querySelectorAll('[data-i]').forEach(x=>{x.disabled=true;if(+x.dataset.i===t.correct)x.classList.add('right');});if(!ok)b.classList.add('wrong');answer(ok,'');});},
+  tf(t,el){el.innerHTML=`<div class="row"><button class="btn green" data-v="1" style="min-width:140px">✔ Wahr</button><button class="btn red" data-v="0" style="min-width:140px">✘ Falsch</button></div>`;
+    el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(P.answered)return;const v=b.dataset.v==='1';el.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);answer(v===t.ans,`Richtig ist: <b>${t.ans?'Wahr':'Falsch'}</b>`);});},
+  grid(t,el){const sel=new Set();
+    el.innerHTML=`<div class="elgrid">${t.items.map(s=>`<button class="el" data-s="${s}">${s}</button>`).join('')}</div><button class="btn green" id="chk">Prüfen</button>`;
+    el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(P.answered)return;const s=b.dataset.s;sel.has(s)?sel.delete(s):sel.add(s);b.classList.toggle('sel');});
+    $('#chk').onclick=()=>{if(P.answered)return;let ok=sel.size===t.ans.length&&t.ans.every(s=>sel.has(s));
+      el.querySelectorAll('[data-s]').forEach(b=>{const s=b.dataset.s,inA=t.ans.includes(s);b.classList.remove('sel');if(sel.has(s))b.classList.add(inA?'right':'wrong');else if(inA)b.classList.add('miss');b.disabled=true;});
+      $('#chk').disabled=true;answer(ok,ok?'':'Gelb gestrichelt = vergessen, rot = falsch ausgewählt.');};},
+  bal(t,el){const sp=t.r.concat(t.p);const co=sp.map(()=>1);const nr=t.r.length;
+    const elems=[];sp.forEach(f=>Object.keys(parseF(f)).forEach(e=>{if(!elems.includes(e))elems.push(e);}));
+    function counts(side){const c={};sp.forEach((f,k)=>{if((k<nr)!==(side==='L'))return;const p=parseF(f);for(const e in p)c[e]=(c[e]||0)+p[e]*co[k];});return c;}
+    function blocks(e,n){if(n>24)return `<span class="cnt">${n}</span>`;return `<span class="cnt">${n}</span>`+`<span class="blk" style="background:${ECOL[e]||'#888'}"></span>`.repeat(n);}
+    function draw(){
+      let h='<div class="bal">';sp.forEach((f,k)=>{if(k===nr)h+='<span class="op">→</span>';else if(k>0)h+='<span class="op">+</span>';
+        h+=`<div class="sp"><div class="st"><button data-k="${k}" data-d="1">▲</button><button data-k="${k}" data-d="-1">▼</button></div><span class="co">${co[k]}</span><span>${fx(f)}</span></div>`;});
+      h+='</div>';const L=counts('L'),R=counts('R');
+      h+=`<table class="atoms"><tr><th>Atom</th><th>links</th><th>rechts</th></tr>${elems.map(e=>{const ok=L[e]===R[e];const cls=t.noColor?'':(ok?'okc':'badc');return `<tr><td><b>${e}</b> <span class="muted">${EN[e]||''}</span></td><td class="${cls}">${blocks(e,L[e]||0)}</td><td class="${cls}">${blocks(e,R[e]||0)}</td></tr>`;}).join('')}</table>
+      <button class="btn green" id="chk">Prüfen</button>`;
+      el.innerHTML=h;
+      el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(P.answered)return;const k=+b.dataset.k;co[k]=Math.max(1,Math.min(9,co[k]+(+b.dataset.d)));draw();});
+      $('#chk').onclick=()=>{if(P.answered)return;const L=counts('L'),R=counts('R');const bal=elems.every(e=>L[e]===R[e]);const g=co.reduce((a,b)=>gcd(a,b));
+        el.querySelectorAll('[data-k]').forEach(b=>b.disabled=true);$('#chk').disabled=true;
+        answer(bal&&g===1,bal&&g!==1?'Ausgeglichen, aber nicht mit den <b>kleinstmöglichen</b> Zahlen. Alle Koeffizienten lassen sich noch kürzen!':(bal?'':'Noch nicht ausgeglichen. Vergleiche links und rechts in der Tabelle.'));};
+    }
+    draw();},
+  order(t,el){const pool=shuffle(t.steps.map((s,i)=>i));const chosen=[];
+    function draw(){el.innerHTML=`<div class="orderlist">${chosen.map((i,k)=>`<div class="item"><b>${k+1}.</b>${t.steps[i]}</div>`).join('')}</div>
+      <div class="orderpool">${pool.filter(i=>!chosen.includes(i)).map(i=>`<button class="btn" style="text-align:left;background:#4a4a55" data-i="${i}">${t.steps[i]}</button>`).join('')}</div>
+      <div class="row"><button class="btn small" id="rs">↺ Zurücksetzen</button>${chosen.length===t.steps.length?'<button class="btn green" id="chk">Prüfen</button>':''}</div>`;
+      el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(P.answered)return;chosen.push(+b.dataset.i);draw();});
+      $('#rs').onclick=()=>{if(P.answered)return;chosen.length=0;draw();};
+      const c=$('#chk');if(c)c.onclick=()=>{if(P.answered)return;const ok=chosen.every((v,k)=>v===k);c.disabled=true;$('#rs').disabled=true;answer(ok,'');};}
+    draw();}
+};
+function answer(ok,extra){
+  if(P.answered)return;P.answered=true;const t=P.tasks[P.i];let gain=0;
+  P.secs+=Math.min(Date.now()-(P.taskT||Date.now()),300000)/1000;
+  if(ok){P.combo++;S.curCombo=P.combo;S.stats.correct++;const w=t.w||P.world;S.stats.byWorld[w]=(S.stats.byWorld[w]||0)+1;
+    gain=10+(P.usedHint?0:5);if(P.combo%5===0)gain+=10;S.stats.bestCombo=Math.max(S.stats.bestCombo,P.combo);if(t.onOk)t.onOk();S.stats['k_'+t.kind]=(S.stats['k_'+t.kind]||0)+1;if(t.kind==='num'&&/curvebox/.test(t.q))S.stats.curveNum=(S.stats.curveNum||0)+1;}
+  else{P.combo=0;S.curCombo=0;if(P.boss)P.hearts--;}
+  P.res.push(ok);if(gain)gainXP(gain);
+  const last=P.i===P.tasks.length-1||(P.boss&&P.hearts<=0);
+  $('#fb').innerHTML=(ok?`<div class="ok">✔ Richtig! +${gain} XP${P.combo>=3?' · Combo ×'+P.combo:''}</div>`:`<div class="bad">✘ Leider falsch${P.boss?' · ein Fehlversuch weniger':''}</div>`)+
+    `<div class="sol">${!ok&&extra?extra+'<br>':''}${t.sol||''}</div><div class="row" style="margin-top:12px"><button class="btn ${ok?'green':'blue'}" id="next">${last?'Ergebnis ▶':'Weiter ▶'}</button></div>`;
+  const hb=$('#hintb');if(hb)hb.disabled=true;
+  save();checkAch();
+  const n=$('#next');n.onclick=()=>{if(last)finish();else{P.i++;renderTask();}};
+  setTimeout(()=>{n.scrollIntoView({behavior:'smooth',block:'center'});},60);
+  document.onkeydown=e=>{if(e.key==='Enter'&&document.activeElement.tagName!=='INPUT'&&$('#next')){e.preventDefault();$('#next').click();}};
+}
+function logRound(done,stars){if(!P||!P.res.length)return;H.logRound({app:APP,appName:'Geschichtsarchiv',world:P.world,worldName:P.name,boss:P.boss,won:P.boss?P.hearts>0:null,
+  right:P.res.filter(Boolean).length,total:P.res.length,planned:P.tasks.length,stars:stars,secs:Math.round(P.secs),hints:P.hints,done:done});}
+function finish(){
+  document.onkeydown=null;const total=P.tasks.length,right=P.res.filter(Boolean).length;
+  touchStreak();
+  let h='';
+  if(P.boss){
+    const won=P.hearts>0;
+    logRound(true,null);
+    if(won){S.stats.bossWins++;if(P.hearts===3)S.stats.bossPerfect++;gainXP(100);}
+    h=`<div class="panel result"><div class="boss-art">${bossSvg(won?0:3)}</div><h2>${won?'Abschlussprüfung bestanden!':'Diesmal nicht bestanden …'}</h2>
+     <p>${right} von ${P.res.length} richtig${won?' · <b style="color:var(--gold)">+100 XP</b>':''}</p>
+     <p class="muted">${won?'Gut vorbereitet! Das war Klassenarbeits-Niveau.':'Lies die Lösungen nochmal und wiederhole die Akten, in denen es gehakt hat. Dann nochmal!'}</p>
+     <div class="row" style="justify-content:center"><button class="btn green" id="again">Nochmal versuchen</button><button class="btn" id="tomap">Zur Karte</button></div></div>`;
+    if(won)confetti(90);
+  }else{
+    const st=right===total?3:right>=total-1?2:right>=Math.ceil(total*0.6)?1:0;
+    const prev=S.stars[P.world]||0;
+    S.stars[P.world]=Math.max(prev,st);S.plays[P.world]=(S.plays[P.world]||0)+1;
+    logRound(true,st);
+    if(st===3&&P.hints===0)S.stats.nohint++;
+    if(st)gainXP(st*10);
+    h=`<div class="panel result"><h2>${P.icon} ${P.name}: Runde beendet</h2><div class="bigstars">${[0,1,2].map(i=>i<st?'<span>★</span>':'<span class="off">★</span>').join('')}</div>
+     <p>${right} von ${total} richtig${st?` · <b style="color:var(--gold)">+${st*10} XP</b> Sternbonus`:''}${st>prev&&prev>0?' · neuer Rekord!':''}</p>
+     <p class="muted">${st===3?'Perfekt! Diese Akte hast du im Griff.':st===2?'Fast perfekt. Noch eine Runde für den dritten Stern?':st===1?'Geschafft! Mit etwas Übung holst du mehr Sterne.':'Für einen Stern brauchst du '+Math.ceil(total*0.6)+' richtige. Versuch es gleich nochmal, die Aufgaben sind jedes Mal neu.'}</p>
+     <div class="row" style="justify-content:center"><button class="btn green" id="again">Neue Runde</button><button class="btn" id="tomap">Zur Karte</button></div></div>`;
+    if(st===3)confetti(70);
+  }
+  const wid=P.world;save();checkAch();view.innerHTML=h;window.scrollTo(0,0);
+  $('#again').onclick=()=>{wid==='boss'?startBoss():startWorld(wid);};$('#tomap').onclick=()=>{P=null;renderMap();};
+}
+
+/* ============ Erfolge ============ */
+function renderAch(){
+  const got=H.countApp(APP),G=H.get();
+  view.innerHTML=`<div class="panel"><h2>🏆 Erfolge: ${got} / ${ACH.length}</h2><p class="muted">Sterne gesamt: ${starsTotal()} / 24 · Beste Combo: ${S.stats.bestCombo} · Richtige Antworten: ${S.stats.correct}</p></div>
+  <div class="achs">${ACH.map(([id,ic,n,d])=>{const g=H.has(APP,id);return `<div class="ach ${g?'got':'locked'}"><div class="ai">${g?ic:'🔒'}</div><div><div class="an">${n}</div><div class="ad">${d}</div></div></div>`;}).join('')}</div>
+  <div class="panel" style="margin-top:22px"><h2>🌍 Meta-Erfolge (über alle Lern-Apps)</h2><p class="muted">Jede Lern-App hat ihren eigenen Rang und eigene Erfolge. Diese Meta-Erfolge sammelst du über alle Apps hinweg, im Lern-Hub steht deine ganze Trophäen-Vitrine.</p></div>
+  <div class="achs">${H.globalList().map(([id,ic,n,d,,hid])=>{const g=!!G.ach['hub:'+id];if(hid&&!g){ic='❓';n='???';d='Versteckter Erfolg. Wird später enthüllt …';}return `<div class="ach ${g?'got':'locked'}"><div class="ai">${g?ic:(hid?'❓':'🔒')}</div><div><div class="an">${n}</div><div class="ad">${d}</div></div></div>`;}).join('')}</div>`;
+}
+
+/* ============ Spickzettel ============ */
+function renderSheet(){
+  if(!S.stats.cheat){S.stats.cheat=1;save();checkAch();}
+  view.innerHTML=`<div class="panel"><h2>📜 Lernzettel NS-Zeit</h2><p>Die wichtigsten Daten, Begriffe und Zusammenhänge für die KA am 15.12.</p></div>
+  <div class="sheet">
+   <div class="card"><h3>Machtergreifung 1933/34</h3><p><b>30.1.1933</b> Hitler Reichskanzler · <b>28.2.</b> Reichstagsbrandverordnung (Grundrechte weg) · <b>5.3.</b> Wahl 43,9 % · <b>23.3.</b> Ermächtigungsgesetz (nur SPD dagegen) · <b>2.5.</b> Gewerkschaften zerschlagen · <b>14.7.</b> Einparteienstaat · Gleichschaltung · <b>30.6.1934</b> „Röhm-Putsch“ · <b>2.8.1934</b> „Führer und Reichskanzler“, Eid der Reichswehr.</p></div>
+   <div class="card"><h3>NS-Ideologie</h3><p>Rassenlehre und Antisemitismus · Volksgemeinschaft (mit Ausgrenzung) · Führerprinzip · Lebensraum im Osten · Sozialdarwinismus · Antikommunismus · Antiparlamentarismus. <b>Bewertung:</b> menschenverachtend, Gegensatz zu Art. 1, 3 und 5 GG.</p></div>
+   <div class="card"><h3>Warum folgten so viele?</h3><p><b>Verführung:</b> Propaganda (Goebbels, Volksempfänger, Führerkult), Erfolge (Arbeit, Außenpolitik), Volksgemeinschaft, KdF, Karriere. <b>Zwang:</b> Terror (Gestapo, KZ, Denunziation). Dazu Anpassung und Wegschauen.</p></div>
+   <div class="card"><h3>Jugend und Frauen</h3><p>Jungvolk/HJ (Jungen), Jungmädel/BDM (Mädchen); 1936 HJ-Gesetz, 1939 Pflicht. Ziel: Soldaten und Mütter. Frauen: Mutterrolle, Ehestandsdarlehen, Mutterkreuz, aus Ämtern verdrängt. <b>Heute:</b> Gleichberechtigung (Art. 3 GG), Freiheit statt Zwang.</p></div>
+   <div class="card"><h3>Judenverfolgung</h3><p><b>1.4.1933</b> Boykott · <b>7.4.1933</b> Beamte entlassen · <b>15.9.1935</b> Nürnberger Gesetze · <b>9./10.11.1938</b> Novemberpogrome · Ausschluss aus Wirtschaft und Schule · <b>1941</b> Judenstern, Deportationen · <b>20.1.1942</b> Wannseekonferenz · Holocaust: ca. 6 Millionen ermordete Juden.</p></div>
+   <div class="card"><h3>Wirtschaftspolitik</h3><p>Autobahnen, Reichsarbeitsdienst, Wehrpflicht, <b>Aufrüstung auf Pump</b> (Mefo-Wechsel), <b>Vierjahresplan 1936</b> (Autarkie, kriegsfähig in 4 Jahren), Gewerkschaften verboten, niedrige Löhne. Bewertung: Scheinaufschwung zur Kriegsvorbereitung.</p></div>
+   <div class="card"><h3>Außenpolitik bis 1939</h3><p>1933 Völkerbund-Austritt · 1934 Pakt mit Polen · 1935 Saar, Wehrpflicht, Flottenabkommen · 1936 Rheinland · 1938 „Anschluss“ Österreichs, Münchner Abkommen (Sudetenland, <b>Appeasement</b>) · März 1939 Prag · 23.8.1939 Hitler-Stalin-Pakt · <b>1.9.1939</b> Überfall auf Polen. Doppelstrategie: Frieden reden, Krieg planen.</p></div>
+   <div class="card"><h3>Quellenarbeit</h3><p><b>Statistik:</b> Thema/Zeitraum/Einheit → beschreiben → erklären → Grenzen. <b>Karikatur:</b> einordnen → beschreiben → deuten → bewerten. <b>Textquelle:</b> Autor, Zeit, Adressat, Absicht → Inhalt → Sprache → Urteil.</p></div>
+  </div>`;
+}
+
+/* ============ Spielstand ============ */
+function renderSave(){
+  let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify({v:2,app:APP,state:S,profil:H.exportData()}))));}catch(e){}
+  view.innerHTML=`<div class="panel"><h2>💾 Spielstand</h2>
+   <p>Name: <input class="in" id="nm2" maxlength="16" value="${(H.get().name||'').replace(/"/g,'&quot;')}" style="width:220px"> <button class="btn small green" id="nmsave">Speichern</button></p>
+   <p class="muted">Dein Fortschritt wird automatisch auf diesem Gerät gespeichert. Der Speichercode enthält diese App <b>und</b> dein Hub-Profil (Name, Serie, Trophäen-Vitrine, Meta-Erfolge). Für ein anderes Gerät oder zur Sicherheit kopierst du ihn und fügst ihn dort unter „Laden“ ein.</p>
+   <h3>Speichercode</h3><textarea class="code" id="code" readonly>${code}</textarea>
+   <div class="row" style="margin-top:8px"><button class="btn blue small" id="copy">📋 Kopieren</button><span id="copymsg" class="muted"></span></div>
+   <h3 style="margin-top:20px">Laden</h3><textarea class="code" id="imp" placeholder="Speichercode hier einfügen"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn green small" id="load">Laden</button><span id="loadmsg"></span></div>
+   <h3 style="margin-top:20px">Neu anfangen</h3><button class="btn red small" id="reset">Diese App zurücksetzen</button><div id="rsbox"></div></div>`;
+  $('#nmsave').onclick=()=>{H.setName($('#nm2').value.trim());updateHeader();};
+  $('#copy').onclick=()=>{const ta=$('#code');try{navigator.clipboard.writeText(ta.value).then(()=>$('#copymsg').textContent='Kopiert!',()=>{ta.select();$('#copymsg').textContent='Markiert, jetzt mit Strg+C kopieren.';});}catch(e){ta.select();$('#copymsg').textContent='Markiert, jetzt mit Strg+C kopieren.';}};
+  $('#load').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(o.v===2){H.importData(o.profil);S=merge(defState(),o.state);lastRank=rankIdx(S.xp);}else if(typeof o.xp==='number'){S=merge(defState(),o);migrate(true);}else throw 0;save();updateHeader();$('#loadmsg').textContent=' ✔ Geladen!';}catch(e){$('#loadmsg').textContent=' ✘ Der Code ist ungültig.';}};
+  $('#reset').onclick=()=>{$('#rsbox').innerHTML=`<div class="inline-confirm">Rang, Sterne und Erfolge dieser App löschen? (Meta-Erfolge im Hub bleiben erhalten.) <button class="btn red small" id="rsyes">Ja, löschen</button> <button class="btn small" id="rsno">Abbrechen</button></div>`;
+    $('#rsyes').onclick=()=>{S=defState();const G=H.get();Object.keys(G.ach).forEach(k=>{if(k.indexOf(APP+':')===0)delete G.ach[k];});H.importData(G);lastRank=0;save();registerApp();updateHeader();renderMap();};$('#rsno').onclick=()=>{$('#rsbox').innerHTML='';};};
+}
+
+/* ============ Start ============ */
+/* Alten Spielstand (vor dem gemeinsamen Profil) einmalig übernehmen */
+function migrate(force){const G=H.get();if(!force&&(S.migrated||!(S.xp>0)))return;
+  if(force||!G.xpByApp[APP]){G.xp+=S.xp;G.xpByApp[APP]=(G.xpByApp[APP]||0)+S.xp;}
+  if(S.name&&!G.name)G.name=S.name;
+  if(S.streak&&S.streak.days>(G.streak.days||0))G.streak=S.streak;
+  if(S.ach)ACH.forEach(([id,ic,n,d])=>{if(S.ach[id]&&!G.ach[APP+':'+id])G.ach[APP+':'+id]={t:S.ach[id],app:APP,icon:ic,name:n,desc:d};});
+  H.importData(G);S.migrated=true;save();}
+migrate(false);
+oreStrip();updateHeader();renderMap();checkAch();H.checkGlobal();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});});}
+</script>
+</body>
+</html>
