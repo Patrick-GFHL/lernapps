@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redstone-Musikmaschine – Musik Klasse 9</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lern-Hub">
+<meta name="theme-color" content="#17171c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17171c; --panel:#2b2b33; --panel2:#35353f; --line:#0b0b0e;
+  --text:#f1efe6; --muted:#a9a7a0; --green:#5fbf3a; --green-d:#3c8a20;
+  --gold:#f2c94c; --red:#e05a47; --blue:#4fa3e0; --dia:#4ee6e0; --stone:#7d7d7d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:'Atkinson Hyperlegible',ui-monospace,Menlo,Consolas,monospace;font-size:19px;line-height:1.45;
+  background-image:linear-gradient(rgba(255,255,255,.025) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.025) 2px,transparent 2px);
+  background-size:32px 32px;min-height:100vh}
+h1,h2,h3,.pix{font-family:'Press Start 2P',ui-monospace,monospace;font-weight:400;letter-spacing:.5px}
+h1{font-size:18px;margin:0;line-height:1.5}
+h2{font-size:15px;margin:0 0 14px;line-height:1.6}
+h3{font-size:12px;margin:0 0 8px;line-height:1.6}
+sub,sup{font-size:.7em;line-height:0}
+button{font-family:inherit;font-size:18px;color:var(--text);cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 14px 60px}
+
+/* ore strip */
+.ores{display:flex;overflow:hidden;height:44px;border-bottom:4px solid var(--line)}
+.ore{flex:0 0 44px;height:44px;position:relative;background:#6f6f6f;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:10px;color:rgba(0,0,0,.55)}
+.ore i{position:absolute;width:8px;height:8px}
+/* header */
+header.top{background:#202027;border-bottom:4px solid var(--line)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:12px 14px;max-width:980px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;background:var(--green);box-shadow:inset -4px -4px 0 var(--green-d),inset 4px 4px 0 rgba(255,255,255,.3);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.player{display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
+.rank{display:flex;align-items:center;gap:8px;font-weight:700}
+.rankblock{width:22px;height:22px;border:3px solid var(--line);box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.35)}
+.xpbar{flex:1;min-width:120px;height:18px;background:#111;border:3px solid var(--line);position:relative}
+.xpbar>div{height:100%;background:linear-gradient(#8ff05a,#5fbf3a);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:width .5s}
+.xptxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-shadow:1px 1px 0 #000}
+.streak{font-weight:700;white-space:nowrap}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 12px;max-width:980px;margin:0 auto}
+
+/* buttons */
+.btn{background:#6d6d78;border:3px solid var(--line);padding:9px 16px;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.22);text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+.btn:hover{filter:brightness(1.12)}
+.btn:active{box-shadow:inset 4px 4px 0 rgba(0,0,0,.35)}
+.btn:disabled{filter:grayscale(1) brightness(.7);cursor:default}
+.btn.green{background:var(--green)}
+.btn.gold{background:#c99a1e}
+.btn.red{background:#b6412f}
+.btn.blue{background:#3b7fb8}
+.btn.small{font-size:16px;padding:6px 12px}
+.btn.on{background:var(--green)}
+
+/* panels */
+.panel{background:var(--panel);border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.07);padding:18px;margin:16px 0}
+.muted{color:var(--muted)}
+.intro p{margin:6px 0}
+
+/* world map */
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.world{background:var(--panel2);border:4px solid var(--line);padding:14px;text-align:left;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.08);transition:transform .1s}
+.world:hover{transform:translateY(-3px)}
+.world .ic{font-size:36px;line-height:1;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#1d1d23;border:3px solid var(--line);flex:0 0 52px}
+.world .nm{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6;margin-bottom:4px}
+.world .tp{font-size:15px;color:var(--muted);line-height:1.3}
+.stars{color:var(--gold);font-size:20px;letter-spacing:2px;margin-top:6px}
+.stars .off{color:#55545c}
+.world.boss{grid-column:1/-1;background:#3a2346}
+.world.locked{filter:grayscale(.8);opacity:.75}
+.num-badge{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--muted)}
+.tag{display:inline-block;font-size:13px;background:#5a4a1e;border:2px solid var(--line);padding:0 6px;margin-top:4px}
+
+/* play */
+.playtop{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.prog{flex:1;display:flex;gap:4px;min-width:180px}
+.prog span{flex:1;height:16px;background:#111;border:3px solid var(--line)}
+.prog span.ok{background:var(--green)}
+.prog span.bad{background:var(--red)}
+.prog span.cur{background:#777}
+.hearts{font-size:22px;letter-spacing:2px}
+.combo{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--gold)}
+.q{font-size:21px;margin:6px 0 16px}
+.q .eq{display:inline-block;background:#1d1d23;border:3px solid var(--line);padding:6px 12px;margin:8px 0;font-size:22px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input.in{font-family:inherit;font-size:22px;width:170px;padding:8px 10px;background:#111;color:var(--text);border:3px solid var(--line);box-shadow:inset 3px 3px 0 rgba(0,0,0,.6)}
+input.in.exp{width:80px}
+input.in:focus{outline:3px solid var(--blue)}
+.unit{font-size:21px}
+.choices{display:grid;gap:10px}
+.choices .btn{text-align:left;font-size:18px;padding:12px 14px;background:#4a4a55}
+.choices .btn.right{background:var(--green)}
+.choices .btn.wrong{background:var(--red)}
+.fb{margin-top:16px}
+.fb .ok,.fb .bad{font-family:'Press Start 2P',monospace;font-size:12px;padding:10px 12px;border:3px solid var(--line);margin-bottom:10px;line-height:1.6}
+.fb .ok{background:var(--green-d)}
+.fb .bad{background:#8a3328}
+.sol{background:#1d1d23;border:3px solid var(--line);padding:12px 14px;font-size:18px}
+.sol ol{margin:4px 0;padding-left:22px}
+.hintbox{margin-top:12px;background:#4a3f1c;border:3px solid var(--line);padding:10px 12px;font-size:17px}
+.taskhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.taskhead .pix{font-size:10px;color:var(--muted)}
+
+/* element grid */
+.elgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:14px}
+.el{height:64px;font-family:'Press Start 2P',monospace;font-size:15px;background:#5b5b66;border:3px solid var(--line);
+  box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.2)}
+.el.sel{background:var(--blue)}
+.el.right{background:var(--green)}
+.el.wrong{background:var(--red)}
+.el.miss{outline:4px dashed var(--gold);outline-offset:-8px}
+
+/* balance */
+.bal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:24px;margin:6px 0 14px}
+.sp{display:flex;align-items:center;gap:6px;background:#1d1d23;border:3px solid var(--line);padding:6px 8px}
+.sp .co{font-family:'Press Start 2P',monospace;font-size:16px;min-width:26px;text-align:center;color:var(--gold)}
+.sp .st{display:flex;flex-direction:column;gap:3px}
+.sp .st button{width:34px;height:26px;padding:0;font-size:16px;line-height:1;background:#5b5b66;border:2px solid var(--line)}
+.op{font-size:26px;color:var(--muted)}
+table.atoms{border-collapse:collapse;width:100%;font-size:17px;margin-bottom:12px}
+table.atoms td,table.atoms th{border:3px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+table.atoms th{background:#1d1d23;font-weight:600}
+.blk{display:inline-block;width:13px;height:13px;margin:1px;border:2px solid rgba(0,0,0,.6)}
+.cnt{font-weight:700;margin-right:6px}
+td.okc{background:rgba(95,191,58,.25)} td.badc{background:rgba(224,90,71,.25)}
+
+/* order */
+.orderpool,.orderlist{display:grid;gap:8px;margin-bottom:12px}
+.orderlist .item{background:#1d1d23;border:3px solid var(--line);padding:8px 10px}
+.orderlist .item b{color:var(--gold);margin-right:8px}
+
+/* result */
+.result{text-align:center}
+.bigstars{font-size:58px;color:var(--gold);letter-spacing:6px;margin:10px 0}
+.bigstars .off{color:#4d4c55}
+.bigstars span{display:inline-block;animation:pop .45s both}
+.bigstars span:nth-child(2){animation-delay:.25s}.bigstars span:nth-child(3){animation-delay:.5s}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.boss-art{display:flex;justify-content:center;margin:6px 0 4px}
+
+/* achievements */
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ach{display:flex;gap:12px;align-items:center;background:var(--panel2);border:4px solid var(--line);padding:10px 12px}
+.ach .ai{font-size:30px;width:50px;height:50px;flex:0 0 50px;display:flex;align-items:center;justify-content:center;background:#1d1d23;border:3px solid var(--line)}
+.ach .an{font-weight:700;font-size:18px}
+.ach .ad{font-size:15px;color:var(--muted);line-height:1.3}
+.ach.locked .ai{filter:grayscale(1) brightness(.5)}
+.ach.locked .an{color:var(--muted)}
+.ach.got{background:#2f3a28}
+
+/* cheat sheet */
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:#f3ead2;color:#2a2418;border:4px solid var(--line);padding:14px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.card h3{color:#5a3d12}
+.card .f{font-size:21px;margin:4px 0}
+.card table{border-collapse:collapse;width:100%;font-size:16px}
+.card td{border:2px solid #b9a77a;padding:2px 6px}
+
+/* toast */
+#toasts{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:10px;z-index:50;pointer-events:none}
+.toast{background:#212126;border:4px solid var(--line);box-shadow:0 0 0 3px #6d6d78;padding:10px 14px;display:flex;gap:12px;align-items:center;min-width:260px;max-width:340px;animation:tin .4s both}
+.toast .ti{font-size:30px}
+.toast .tt{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gold);line-height:1.6}
+.toast .tn{font-weight:700}
+.toast.out{animation:tout .4s both}
+@keyframes tin{from{transform:translateX(120%)}to{transform:none}}
+@keyframes tout{to{transform:translateX(130%)}}
+.confetti{position:fixed;top:-20px;width:12px;height:12px;z-index:40;pointer-events:none;border:2px solid rgba(0,0,0,.5);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+.calc{max-width:420px}
+.cdisp{background:#a9b89c;color:#14180f;border:6px solid #1c1c1f;border-radius:6px;box-shadow:inset 3px 3px 0 rgba(0,0,0,.22);padding:8px 12px;min-height:76px;font-size:30px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;margin-bottom:12px;word-break:break-all;display:flex;flex-direction:column;justify-content:space-between}
+.cdisp .cline{text-align:left;min-height:1.2em;letter-spacing:.5px}
+.cdisp .ce{font-size:.78em;margin:0 1px}
+.cdisp .cneg{font-size:.8em;position:relative;top:-.12em;margin-right:1px}
+.cdisp .cunit{text-align:right;font-size:.55em;color:#3b4630}
+.cdisp .cur{display:inline-block;width:.5em;height:.95em;margin-left:2px;background:#2a3320;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.calc .ckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;background:#141416;border:4px solid var(--line);border-radius:10px;padding:12px}
+.ck{font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:24px;font-weight:600;height:54px;color:#fff;background:#2a2a2e;border:none;border-radius:9px;box-shadow:0 4px 0 #000,inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;touch-action:manipulation}
+.ck:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.ck.dg{background:#e9e9ec;color:#111}
+.ck.fn{background:#1f1f22;font-size:19px}
+.ck.w2{grid-column:span 2}
+.ck.op{background:#6f8796;font-size:24px}
+.cdisp .cres{text-align:right;font-size:.95em;min-height:1.1em}
+.cdisp .cop{margin:0 3px}
+.ck.ok{background:#6f8796;font-size:19px}
+.ck.op{background:#3a3d44;font-size:24px}
+.ck.go{background:var(--green);font-size:19px}
+.ck.wide{grid-column:span 2}
+.cdisp .cres{text-align:right;font-size:1em;min-height:1.15em;font-weight:700}
+.cdisp .cline{font-size:.8em;word-break:break-all}
+.ck:disabled{filter:grayscale(1) brightness(.7)}
+
+.curvebox{background:#1d1d23;border:3px solid var(--line);padding:6px;margin:8px 0;max-width:520px}
+.curvebox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.mrows{display:grid;gap:10px;margin-bottom:12px}
+.mrow{background:#1d1d23;border:3px solid var(--line);padding:8px 10px}
+.mrow.right{border-color:var(--green)}.mrow.wrong{border-color:var(--red)}
+.ml{font-size:18px;margin-bottom:6px}
+.mopts{display:flex;flex-wrap:wrap;gap:6px}
+.mo,.cw,.chip{font-family:inherit;font-size:16px;color:var(--text);background:#4a4a55;border:3px solid var(--line);padding:6px 10px;cursor:pointer;box-shadow:inset -3px -3px 0 rgba(0,0,0,.3),inset 3px 3px 0 rgba(255,255,255,.12);text-align:left}
+.mo.sel,.chip.sel{background:var(--blue)}
+.mo.corr{outline:3px solid var(--green);outline-offset:-3px}
+.mo:disabled,.cw:disabled{cursor:default}
+.cw:disabled{opacity:.35}
+.ctext{font-size:20px;line-height:2.1;background:#1d1d23;border:3px solid var(--line);padding:10px 12px;margin-bottom:12px}
+.slot{font-family:inherit;font-size:17px;min-width:110px;color:var(--text);background:#2b2b33;border:2px dashed #8a8a96;padding:2px 8px;margin:0 2px;cursor:pointer;vertical-align:middle}
+.slot.full{border-style:solid;background:#3b5e86}
+.slot.right{background:var(--green-d);border-color:var(--green)}.slot.wrong{background:#8a3328;border-color:var(--red)}
+.cpool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip.right{background:var(--green)}.chip.wrong{background:var(--red)}.chip.miss{outline:3px dashed var(--gold);outline-offset:-5px}
+.wt{width:100%;min-height:130px;font-family:inherit;font-size:18px;background:#111;color:var(--text);border:3px solid var(--line);padding:10px}
+.checkbox-panel{background:#1d1d23;border:3px solid var(--line);padding:12px;margin-top:12px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:17px;padding:5px 0;cursor:pointer}
+label.chk input{width:22px;height:22px;flex:0 0 22px;margin-top:2px}
+.prog span{display:flex;align-items:center;justify-content:center;font-size:13px;height:24px;line-height:1}
+.prog span.ok,.prog span.bad{background:#2b2b33}
+textarea.code{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px;background:#111;color:var(--text);border:3px solid var(--line);padding:8px}
+.inline-confirm{margin-top:10px;background:#4a1f1a;border:3px solid var(--line);padding:10px}
+@media (max-width:560px){body{font-size:17px}.q{font-size:19px}h1{font-size:14px}}
+.multb{font-size:13px;font-weight:700;padding:2px 8px;border-radius:8px;background:rgba(242,201,76,.18);border:1px solid rgba(242,201,76,.6);white-space:nowrap}.multb.low{background:rgba(150,150,150,.15);border-color:rgba(150,150,150,.5)}
+.staff{max-width:420px;background:#f4efe2}.play{margin:8px 6px 4px 0}
+</style>
+</head>
+<body>
+<div class="ores" id="ores"></div>
+<header class="top">
+  <div class="hrow">
+    <div class="brand"><a href="../" class="btn small" id="hublink" style="text-decoration:none">◀ Hub</a><div class="logo">🎵</div><h1>Redstone-Musikmaschine</h1></div>
+    <div class="player">
+      <div class="rank" id="rank"></div>
+      <div class="xpbar"><div id="xpfill" style="width:0"></div><div class="xptxt" id="xptxt"></div></div>
+      <div class="streak" id="streak"></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="btn small" data-nav="map">🗺 Karte</button>
+    <button class="btn small" data-nav="ach" id="navach">🏆 Erfolge</button>
+    <button class="btn small" data-nav="sheet">📜 Lernzettel</button>
+    <button class="btn small" data-nav="save">💾 Spielstand</button>
+  </nav>
+</header>
+<main class="wrap" id="view"></main>
+<div id="toasts"></div>
+
+<script src="../shared/profil.js"></script>
+<script>
+"use strict";
+/* ============ Daten ============ */
+const KEY='musikKlassik_v1';
+const A={H:1,C:12,N:14,O:16,Na:23,Mg:24,Al:27,S:32,Cl:35.5,Ca:40,Fe:56,Cu:63.5,Zn:65};
+const EN={H:'Wasserstoff',C:'Kohlenstoff',N:'Stickstoff',O:'Sauerstoff',Na:'Natrium',Mg:'Magnesium',Al:'Aluminium',S:'Schwefel',Cl:'Chlor',Ca:'Calcium',Fe:'Eisen',Cu:'Kupfer',Zn:'Zink'};
+const NAMES={H2O:'Wasser',CO2:'Kohlenstoffdioxid',O2:'Sauerstoff',H2:'Wasserstoff',N2:'Stickstoff',Cl2:'Chlor',NaCl:'Natriumchlorid',CH4:'Methan',NH3:'Ammoniak',MgO:'Magnesiumoxid',FeS:'Eisensulfid',HCl:'Chlorwasserstoff',H2SO4:'Schwefelsäure',CaCO3:'Calciumcarbonat',Al2O3:'Aluminiumoxid',Fe2O3:'Eisenoxid',CuO:'Kupferoxid',C2H6O:'Ethanol',ZnCl2:'Zinkchlorid',Cu2S:'Kupfersulfid',C3H8:'Propan',AlCl3:'Aluminiumchlorid',FeCl3:'Eisenchlorid',MgCl2:'Magnesiumchlorid',NaOH:'Natriumhydroxid',CO:'Kohlenstoffmonooxid',Cu2O:'rotes Kupferoxid',Na2O:'Natriumoxid',CaCl2:'Calciumchlorid',Fe:'Eisen',Mg:'Magnesium',C:'Kohlenstoff',Cu:'Kupfer',Al:'Aluminium',S:'Schwefel',Zn:'Zink',Na:'Natrium'};
+const ECOL={H:'#f4f4f4',O:'#e0473a',C:'#3a3a3a',N:'#3f7be0',Cl:'#56c24a',Na:'#9b59d0',Mg:'#c9c9d6',Al:'#a9b4bf',S:'#f2d23c',Ca:'#e8e2c8',Fe:'#b8693a',Cu:'#d9813f',Zn:'#7f97a8'};
+const NA=6.022e23, U=1.66e-24;
+
+/* ============ Helfer ============ */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pickN=(a,n)=>shuffle(a).slice(0,n);
+const r2=x=>Math.round(x*100)/100;
+function fmt(x,d=2){const p=Math.pow(10,d);return (Math.round(x*p)/p).toLocaleString('de-DE',{maximumFractionDigits:d});}
+function sci(x){let e=Math.floor(Math.log10(Math.abs(x)));let m=x/Math.pow(10,e);m=Math.round(m*100)/100;if(m>=10){m=m/10;e++;}return fmt(m,2)+' · 10<sup>'+e+'</sup>';}
+const fx=f=>f.replace(/(\d+)/g,'<sub>$1</sub>');
+const nm=f=>NAMES[f]||f;
+function parseF(f){const c={};f.replace(/([A-Z][a-z]?)(\d*)/g,(_,e,n)=>{c[e]=(c[e]||0)+(n?+n:1);return '';});return c;}
+function molar(f){const c=parseF(f);let s=0;for(const e in c)s+=A[e]*c[e];return Math.round(s*10)/10;}
+function breakdown(f){const c=parseF(f);return Object.keys(c).map(e=>(c[e]>1?c[e]+' · ':'')+fmt(A[e],1)+' u').join(' + ');}
+function coefHtml(c,f){return (c>1?c+' ':'')+fx(f);}
+function eqHtml(sp,nr){const l=sp.slice(0,nr).map(s=>coefHtml(s[1],s[0])).join(' + ');const r=sp.slice(nr).map(s=>coefHtml(s[1],s[0])).join(' + ');return l+' → '+r;}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+
+/* ============ Aufgaben-Bausteine ============ */
+function num(q,ans,unit,sol,hint,o){return Object.assign({kind:'num',q,ans,unit,sol,hint},o||{});}
+function sciT(q,ans,unit,sol,hint,o){return Object.assign({kind:'sci',q,ans,unit,sol,hint},o||{});}
+function mc(q,choices,e,o){const idx=shuffle(choices.map((_,i)=>i));return Object.assign({kind:'mc',q,choices:idx.map(i=>choices[i]),correct:idx.indexOf(0),sol:e},o||{});}
+const poolMC=p=>mc(p.q,p.c,p.e);
+
+/* ============ NWT-Inhalte: Statik (KA-Themen von der Tafel) ============ */
+const norm=s=>String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+function tfT(q,a,e){return {kind:'tf',q:`<b>Wahr oder falsch?</b><br>${q}`,ans:a,sol:e};}
+function matchT(q,rows,opts,sol,o){return Object.assign({kind:'match',q,rows,opts,sol},o||{});}
+function sortT(q,pool,n,opts,sol){const rows=pickN(pool,n).map(([l,a])=>({l,a}));return matchT(q,rows,opts,sol);}
+function pairT(q,pairs,n,sol){const sel=pickN(pairs,n);const opts=shuffle(sel.map(p=>p[1]));return matchT(q,sel.map(p=>({l:p[0],a:opts.indexOf(p[1])})),opts,sol);}
+function clozeT(q,text,distract,sol,o){const ans=[];text.replace(/\[([^\]]+)\]/g,(_,w)=>{ans.push(w);return '';});return Object.assign({kind:'cloze',q,text,ans,pool:shuffle(ans.concat(distract)),sol},o||{});}
+function orderT(q,steps,sol){return {kind:'order',q,steps,sol:sol||'<ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'};}
+function writeT(q,keys,model,hint,need){return {kind:'write',q,keys,model,hint,need:need||Math.ceil(keys.length*0.6),sol:''};}
+function multiT(q,opts,ans,sol){const idx=shuffle(opts.map((_,i)=>i));return {kind:'multi',q,opts:idx.map(i=>opts[i]),ans:ans.map(a=>idx.indexOf(a)),sol};}
+const CL_HINT='Tippe auf ein Wort, es wandert in die nächste freie Lücke. Tippe auf eine Lücke, um sie wieder zu leeren.';
+const de=(x,d)=>fmt(x,d===undefined?2:d);
+const DIAG={};function drawDiag(){return '';}
+
+/* ---------- Klang (Web Audio, Notenblock-Sound) ---------- */
+let AC=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();}if(AC.state==='suspended')AC.resume();return AC;}
+function tone(midi,t0,dur){const a=ac();if(!a)return;const f=440*Math.pow(2,(midi-69)/12);const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain();
+  o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;const g2=a.createGain();g2.gain.value=0.25;
+  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(a.destination);const t=a.currentTime+t0;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.start(t);o2.start(t);o.stop(t+dur+0.05);o2.stop(t+dur+0.05);}
+function playSeq(seq){/* seq: [[notes...],dauer] */let t=0;seq.forEach(([ns,d])=>{ns.forEach(n=>tone(n,t,d*1.1));t+=d;});}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.play');if(!b)return;e.preventDefault();try{playSeq(JSON.parse(b.dataset.seq));}catch(_){}});
+const playBtn=(seq,label)=>`<button class="btn blue play" type="button" data-seq='${JSON.stringify(seq)}'>▶ ${label||'Anhören'}</button>`;
+const chordSeq=(ns)=>ns.map(n=>[[n],0.45]).concat([[ns,1.4]]);
+
+/* ---------- Notensystem zeichnen ---------- */
+const LET=['c','d','e','f','g','a','h'];
+const CLEF={violin:{name:'Violinschlüssel',start:2,glyph:'𝄞',fs:58,gy:100},bass:{name:'Bassschlüssel',start:4,glyph:'𝄢',fs:40,gy:79},alt:{name:'Altschlüssel',start:3,glyph:'𝄡',fs:46,gy:88}};
+const noteName=(clef,p)=>LET[((CLEF[clef].start+p)%7+7)%7];
+const PY=p=>88-p*6;
+function staff(clef,notesGroups,o){o=o||{};const w=o.w||320;let s=`<svg viewBox="0 0 ${w} 150" class="diag staff" xmlns="http://www.w3.org/2000/svg"><rect width="${w}" height="150" fill="#f4efe2" rx="6"/>`;
+  for(let i=0;i<5;i++)s+=`<line x1="8" x2="${w-8}" y1="${40+i*12}" y2="${40+i*12}" stroke="#222" stroke-width="1.2"/>`;
+  const c=CLEF[clef];s+=`<text x="12" y="${c.gy}" font-size="${c.fs}" font-family="'Noto Music','Apple Symbols','Bravura Text',serif" fill="#111">${c.glyph}</text>`;
+  s+=`<text x="${w-10}" y="142" font-size="11" text-anchor="end" fill="#555">${c.name}</text>`;
+  let x0=62;
+  if(o.key){const k=o.key;const SP=[8,5,9,6,3,7,4],FP=[4,7,3,6,2,5,1];const n=Math.abs(k);for(let i=0;i<n;i++){const p=k>0?SP[i]:FP[i];s+=`<text x="${x0+i*10}" y="${PY(p)+(k>0?5:3)}" font-size="${k>0?20:22}" fill="#111">${k>0?'♯':'♭'}</text>`;}x0+=n*10+8;}
+  if(o.time){s+=`<text x="${x0+6}" y="62" font-size="22" font-weight="700" text-anchor="middle" fill="#111">${o.time[0]}</text><text x="${x0+6}" y="86" font-size="22" font-weight="700" text-anchor="middle" fill="#111">${o.time[1]}</text>`;x0+=26;}
+  const gap=notesGroups.length?Math.min(70,(w-x0-30)/notesGroups.length):0;
+  notesGroups.forEach((grp,gi)=>{const x=x0+20+gi*gap;grp.forEach(p=>{const y=PY(p);
+      if(p<=-2)for(let q=-2;q>=p;q-=2)s+=`<line x1="${x-11}" x2="${x+11}" y1="${PY(q)}" y2="${PY(q)}" stroke="#222" stroke-width="1.2"/>`;
+      if(p>=10)for(let q=10;q<=p;q+=2)s+=`<line x1="${x-11}" x2="${x+11}" y1="${PY(q)}" y2="${PY(q)}" stroke="#222" stroke-width="1.2"/>`;
+      s+=`<ellipse cx="${x}" cy="${y}" rx="7.2" ry="5.2" transform="rotate(-20 ${x} ${y})" fill="${o.open?'none':'#111'}" stroke="#111" stroke-width="2"/>`;});
+    if(o.labels&&o.labels[gi])s+=`<text x="${x}" y="128" font-size="12" text-anchor="middle" fill="#a33">${o.labels[gi]}</text>`;});
+  return s+'</svg>';}
+
+/* ---------- Station 1: Notenblock-Lager (Notenschlüssel, Notennamen, Partitur) ---------- */
+function gNote(){const clef=pick(['violin','violin','bass','alt']);const p=Math.floor(Math.random()*13)-2;const n=noteName(clef,p);
+  const wrong=shuffle(LET.filter(x=>x!==n)).slice(0,3);
+  return mc(`Wie heißt die Note im <b>${CLEF[clef].name}</b>?<br>${staff(clef,[[p]],{open:true})}`,[n].concat(wrong),`Im ${CLEF[clef].name} liegt auf der untersten Linie das <b>${noteName(clef,0)}</b>${clef==='alt'?', auf der Mittellinie das <b>c</b> (daher „C-Schlüssel“)':clef==='violin'?', auf der zweiten Linie das <b>g</b> (der Schlüssel umkreist die g-Linie)':', auf der vierten Linie das <b>f</b> (die Punkte umrahmen die f-Linie)'}. Von dort zählst du Linie, Zwischenraum, Linie … weiter. Die Note heißt <b>${n}</b>.<br>Achtung: Im Deutschen heißt die Note zwischen a und c <b>h</b>.`);}
+function gNoteRow(){const clef=pick(['violin','bass']);const ps=[];for(let i=0;i<4;i++)ps.push(Math.floor(Math.random()*11)-1);const names=ps.map(p=>noteName(clef,p));
+  const right=names.join(' – ');const opts=new Set([right]);while(opts.size<4){const sh=ps.map(p=>noteName(clef,p+pick([-1,1,0,2,-2])));opts.add(sh.join(' – '));}
+  return mc(`Lies die vier Noten im <b>${CLEF[clef].name}</b> von links nach rechts.<br>${staff(clef,ps.map(p=>[p]),{open:true})}`,[...opts],`Richtig: <b>${right}</b>.`);}
+const gWortNoten=()=>{const W2=[['FEE',[1,7,7]],['HEFE',[4,7,8,7]],['CAFE',[5,3,1,0]],['DACH',[6,3,5,4]],['ACHE',[3,5,4,7]]];const [w,ps]=pick(W2);
+  return mc(`Welches Wort ergeben diese Noten im Violinschlüssel?<br>${staff('violin',ps.map(p=>[p]),{open:true})}`,[w].concat(shuffle(['FEE','HEFE','CAFE','DACH','ACHE','GAGE','ECHO','HAGEL'].filter(x=>x!==w)).slice(0,3)),`Die Noten heißen <b>${ps.map(p=>noteName('violin',p)).join(' – ')}</b> → ${w}.`);};
+const PART=[['Trompete','Violinschlüssel'],['Horn','Violinschlüssel'],['Oboe','Violinschlüssel'],['Violine (Geige)','Violinschlüssel'],['Viola (Bratsche)','Altschlüssel'],['Pauke','Bassschlüssel'],['Fagott','Bassschlüssel'],['Violoncello und Kontrabass','Bassschlüssel']];
+const gPart=()=>{const opts=['Violinschlüssel','Bassschlüssel','Altschlüssel'];const sel=pickN(PART,5);return matchT('Händel, Menuett aus der „Feuerwerksmusik“: In welchem <b>Notenschlüssel</b> stehen die Instrumente in der Partitur?',sel.map(([l,a])=>({l,a:opts.indexOf(a)})),opts,'Hohe Instrumente stehen im Violinschlüssel, tiefe im Bassschlüssel. Die <b>Bratsche (Viola)</b> liegt dazwischen und hat den <b>Altschlüssel</b>, einen C-Schlüssel.');};
+const MC_NOTEN=[
+ {q:'Was bedeuten die <b>zwei Kreuze</b> (♯♯) am Anfang des Händel-Menuetts?',c:['Das Stück steht in D-Dur: Alle f und c werden zu fis und cis','Das Stück steht in C-Dur','Man spielt doppelt so schnell','Alle Noten werden tiefer gespielt'],e:'Zwei Kreuze = <b>D-Dur</b> (oder h-Moll). Die Vorzeichen gelten für das ganze Stück.'},
+ {q:'Das Händel-Menuett steht im <b>3/4-Takt</b>. Was heißt das?',c:['Jeder Takt hat drei Viertelschläge, typisch für den Tanz Menuett','Es gibt drei Spieler','Das Stück dauert drei Minuten','Nur jede dritte Note wird gespielt'],e:'Das <b>Menuett</b> ist ein Tanz im ruhigen Dreiertakt.'},
+ {q:'Was ist eine <b>Partitur</b>?',c:['Ein Notenbild, in dem alle Stimmen eines Stücks untereinander stehen','Eine einzelne Stimme für ein Instrument','Ein Konzertsaal','Ein Taktstock'],e:'Der Dirigent liest die Partitur und sieht so alle Instrumente gleichzeitig.'},
+ {q:'Wie heißt im Deutschen der Ton zwischen <b>a</b> und <b>c</b>?',c:['h','b','d','g'],e:'Im Deutschen: c d e f g a <b>h</b> c. Das „b“ ist das um einen Halbton erniedrigte h.'},
+ {q:'Warum hat die Bratsche (Viola) einen eigenen Notenschlüssel?',c:['Ihr Tonumfang liegt zwischen Violin- und Bassschlüssel; im Altschlüssel braucht man weniger Hilfslinien','Weil sie am lautesten ist','Weil sie nur einen Ton spielen kann','Das hat keinen Grund'],e:'Beim <b>Altschlüssel</b> liegt das c\' auf der Mittellinie.'},
+ {q:'Was zeigt der Violinschlüssel an?',c:['Er legt fest, dass auf der 2. Linie (von unten) das g\' liegt','Dass das Stück für Geige ist','Die Lautstärke','Das Tempo'],e:'Darum heißt er auch <b>G-Schlüssel</b>. Der Bassschlüssel ist ein F-Schlüssel, der Altschlüssel ein C-Schlüssel.'}];
+
+/* ---------- Station 2: Dreiklang-Werkstatt ---------- */
+const TYP=[['Dur',[0,4,7],'große Terz + kleine Terz'],['Moll',[0,3,7],'kleine Terz + große Terz'],['vermindert',[0,3,6],'kleine Terz + kleine Terz'],['übermäßig',[0,4,8],'große Terz + große Terz']];
+const gTerz=()=>pairT('Wie ist der Dreiklang aus <b>Terzen</b> aufgebaut? (unten → oben)',TYP.map(t=>[t[0]+'-Dreiklang',t[2]]),4,TYP.map(t=>`<b>${t[0]}:</b> ${t[2]}`).join('<br>')+'<br>Große Terz = 4 Halbtöne, kleine Terz = 3 Halbtöne.');
+const DREI=[['c – e – g',0],['f – a – c',0],['g – h – d',0],['d – fis – a',0],['a – c – e',1],['d – f – a',1],['e – g – h',1],['c – es – g',1],['h – d – f',2],['c – es – ges',2],['c – e – gis',3],['f – a – cis',3]];
+const gDrei=()=>sortT('Welcher <b>Dreiklang</b> ist das?',DREI,5,['Dur','Moll','vermindert','übermäßig'],'Zähle die Halbtöne: Dur 4+3, Moll 3+4, vermindert 3+3, übermäßig 4+4. Die Quinte ist bei Dur und Moll <b>rein</b> (7 Halbtöne), bei vermindert kleiner (6), bei übermäßig größer (8).');
+const MC_DREI=[
+ {q:'Was ist ein <b>Dreiklang</b>?',c:['Drei Töne, die im Terzabstand übereinandergeschichtet sind (Grundton, Terz, Quinte)','Drei beliebige Töne','Ein Stück für drei Instrumente','Drei Takte'],e:'Grundton, Terz und Quinte. Beispiel C-Dur: c – e – g.'},
+ {q:'Wodurch unterscheiden sich <b>Dur</b>- und <b>Moll</b>-Dreiklang?',c:['Durch die Terz: Dur hat unten eine große, Moll eine kleine Terz','Durch den Grundton','Durch die Lautstärke','Durch die Anzahl der Töne'],e:'C-Dur c-e-g, c-Moll c-<b>es</b>-g: nur die Terz ist anders.'},
+ {q:'Wie klingt ein Moll-Dreiklang meistens im Vergleich zu Dur?',c:['Eher traurig, dunkel, weich','Eher fröhlich und hell','Genau gleich','Immer lauter'],e:'Das ist eine typische Wirkung, keine feste Regel.'},
+ {q:'Welcher Dreiklang klingt besonders <b>gespannt und unaufgelöst</b> und besteht aus zwei großen Terzen?',c:['übermäßig','Dur','Moll','Grundstellung'],e:'Übermäßig = 4 + 4 Halbtöne. Vermindert = 3 + 3 klingt ebenfalls spannungsvoll, aber enger.'}];
+function gHoerDrei(){const t=pick(TYP),root=48+Math.floor(Math.random()*13);const ns=t[1].map(i=>root+i);
+  return mc(`🎧 <b>Höraufgabe:</b> Welcher Dreiklang erklingt? (Zuerst einzeln, dann zusammen.)<br>${playBtn(chordSeq(ns))}`,[t[0]].concat(TYP.filter(x=>x!==t).map(x=>x[0])),`Es war <b>${t[0]}</b> (${t[2]}).<br>Tipp: Dur klingt hell, Moll dunkler, vermindert eng und „schief“, übermäßig schwebend und unaufgelöst. Hör ruhig mehrmals.`);}
+
+/* ---------- Station 3: Umkehr-Repeater (Umkehrungen) ---------- */
+const UMK=[['Grundstellung','Der Grundton liegt unten (1-3-5)'],['1. Umkehrung (Sextakkord)','Die Terz liegt unten (3-5-1)'],['2. Umkehrung (Quartsextakkord)','Die Quinte liegt unten (5-1-3)']];
+function gUmk(){const chords=[['C-Dur',[-2,0,2]],['F-Dur',[1,3,5]],['G-Dur',[2,4,6]],['a-Moll',[3,5,7]],['d-Moll',[-1,1,3]]];const [nm,base]=pick(chords);const k=Math.floor(Math.random()*3);
+  let ps=base.slice();for(let i=0;i<k;i++){ps=ps.slice(1).concat([ps[0]+7]);}
+  return mc(`Der <b>${nm}</b>-Dreiklang steht hier in welcher Lage?<br>${staff('violin',[ps],{open:true})}`,[UMK[k][0]].concat(UMK.filter((_,i)=>i!==k).map(u=>u[0])),`Töne von unten: <b>${ps.map(p=>noteName('violin',p)).join(' – ')}</b>. ${UMK[k][1]}.<br>Grundstellung: Terzen übereinander. Sextakkord: zwischen unterstem und oberstem Ton eine Sexte. Quartsextakkord: unten Quarte, oben Sexte.`);}
+const UMK_N=[['c – e – g',0],['e – g – c',1],['g – c – e',2],['f – a – c',0],['a – c – f',1],['c – f – a',2],['g – h – d',0],['h – d – g',1],['d – g – h',2]];
+const gUmkN=()=>sortT('In welcher Lage stehen die Dreiklänge? (Töne von unten nach oben)',UMK_N,5,UMK.map(u=>u[0]),UMK.map(u=>`<b>${u[0]}:</b> ${u[1]}`).join('<br>'));
+const MC_UMK=[
+ {q:'Was passiert bei einer <b>Umkehrung</b>?',c:['Der unterste Ton wird eine Oktave nach oben gelegt, die Töne bleiben dieselben','Es kommen neue Töne dazu','Der Akkord wird zu Moll','Man spielt rückwärts'],e:'Aus c-e-g wird e-g-c (Sextakkord) und g-c-e (Quartsextakkord).'},
+ {q:'Warum heißt die 1. Umkehrung <b>Sextakkord</b>?',c:['Zwischen dem untersten und dem obersten Ton liegt eine Sexte','Weil sie sechs Töne hat','Weil sie in der 6. Stufe steht','Weil man sie sechsmal spielt'],e:'e → c\' ist eine Sexte.'},
+ {q:'Warum heißt die 2. Umkehrung <b>Quartsextakkord</b>?',c:['Vom Basston aus liegen eine Quarte und eine Sexte darüber','Weil sie vier und sechs Töne hat','Weil sie im 4/6-Takt steht','Weil sie nur in Moll vorkommt'],e:'g → c\' ist eine Quarte, g → e\' eine Sexte.'},
+ {q:'Wozu setzt man Umkehrungen in der Musik ein?',c:['Ihr Klang unterscheidet sich leicht von der Grundstellung, und die Stimmen können sich kürzer und glatter bewegen','Damit es mehr Töne gibt','Weil Grundstellungen verboten sind','Um das Tempo zu ändern'],e:'Der Charakter ändert sich leicht, deshalb werden sie in manchen Stilen bewusst eingesetzt.'}];
+
+/* ---------- Station 4: Quintenzirkel-Kompass (Tonarten, Hauptdreiklänge) ---------- */
+const KEYS=[['C-Dur',0,'a-Moll',['C','c – e – g'],['F','f – a – c'],['G','g – h – d']],['G-Dur',1,'e-Moll',['G','g – h – d'],['C','c – e – g'],['D','d – fis – a']],['D-Dur',2,'h-Moll',['D','d – fis – a'],['G','g – h – d'],['A','a – cis – e']],['A-Dur',3,'fis-Moll',['A','a – cis – e'],['D','d – fis – a'],['E','e – gis – h']],['E-Dur',4,'cis-Moll',['E','e – gis – h'],['A','a – cis – e'],['H','h – dis – fis']],['F-Dur',-1,'d-Moll',['F','f – a – c'],['B','b – d – f'],['C','c – e – g']],['B-Dur',-2,'g-Moll',['B','b – d – f'],['Es','es – g – b'],['F','f – a – c']],['Es-Dur',-3,'c-Moll',['Es','es – g – b'],['As','as – c – es'],['B','b – d – f']]];
+function gKey(){const k=pick(KEYS);const n=Math.abs(k[1]);
+  return mc(`Welche <b>Dur-Tonart</b> hat diese Vorzeichen?<br>${staff('violin',[],{key:k[1]})}`,[k[0]].concat(shuffle(KEYS.filter(x=>x!==k).map(x=>x[0])).slice(0,3)),`${n===0?'Keine Vorzeichen':n+' '+(k[1]>0?'Kreuz'+(n>1?'e':''):'b'+(n>1?'s':''))} = <b>${k[0]}</b> (Paralleltonart: ${k[2]}).<br>Merksatz Kreuze: <b>G</b>eh <b>D</b>u <b>A</b>lter <b>E</b>sel, <b>H</b>ole <b>Fis</b>che. Merksatz b: <b>F</b>rische <b>B</b>rötchen <b>Es</b>sen <b>As</b>se.`);}
+function gHaupt(){const k=pick(KEYS);const f=pick([['Tonika',3],['Subdominante',4],['Dominante',5]]);const right=k[f[1]];
+  const all=[...new Set(KEYS.flatMap(x=>[x[3][0],x[4][0],x[5][0]]))].filter(x=>x!==right[0]);
+  return mc(`Wie heißt die <b>${f[0]}</b> in <b>${k[0]}</b>?`,[right[0]+'-Dur ('+right[1]+')'].concat(shuffle(all).slice(0,3).map(x=>{const kk=KEYS.find(y=>y[3][0]===x)||KEYS.find(y=>y[4][0]===x)||KEYS.find(y=>y[5][0]===x);const tr=[kk[3],kk[4],kk[5]].find(t=>t[0]===x);return x+'-Dur ('+tr[1]+')';})),`Hauptdreiklänge in ${k[0]}: <b>T</b> = ${k[3][0]}-Dur (I. Stufe), <b>S</b> = ${k[4][0]}-Dur (IV. Stufe), <b>D</b> = ${k[5][0]}-Dur (V. Stufe).<br>Im Quintenzirkel: Die Subdominante liegt <b>links</b>, die Dominante <b>rechts</b> neben der Tonika.`);}
+const gHauptMatch=()=>{const k=pick(KEYS.slice(0,7));const opts=shuffle([k[3][0]+'-Dur',k[4][0]+'-Dur',k[5][0]+'-Dur']);return matchT(`Ordne in <b>${k[0]}</b> die Hauptdreiklänge den Funktionen zu.`,[{l:'Tonika (I. Stufe)',a:opts.indexOf(k[3][0]+'-Dur')},{l:'Subdominante (IV. Stufe)',a:opts.indexOf(k[4][0]+'-Dur')},{l:'Dominante (V. Stufe)',a:opts.indexOf(k[5][0]+'-Dur')}],opts,`T = ${k[3][0]}, S = ${k[4][0]}, D = ${k[5][0]}. Achtung beim Arbeitsblatt: In <b>G-Dur</b> ist die Tonika <b>G-Dur</b>, nicht C-Dur. C-Dur ist dort die Subdominante.`);};
+const QZ_ORDER=['C','G','D','A','E','H'];
+const gQZ=()=>orderT('Bring die Dur-Tonarten in die Reihenfolge des <b>Quintenzirkels</b> (im Uhrzeigersinn, ab C).',QZ_ORDER.map(x=>x+'-Dur'),'C → G → D → A → E → H: Jeder Schritt im Uhrzeigersinn ist eine <b>Quinte aufwärts</b> und bringt ein Kreuz mehr.');
+const PAR=[['C-Dur','a-Moll'],['G-Dur','e-Moll'],['D-Dur','h-Moll'],['A-Dur','fis-Moll'],['F-Dur','d-Moll'],['B-Dur','g-Moll'],['Es-Dur','c-Moll']];
+const gPar=()=>pairT('Ordne jeder Dur-Tonart ihre <b>Paralleltonart</b> zu (Innenkreis des Quintenzirkels).',PAR,4,'Die Moll-Parallele liegt eine kleine Terz (3 Halbtöne) tiefer und hat dieselben Vorzeichen.');
+
+/* ---------- Station 5: Kadenz-Schaltkreis ---------- */
+const FUNK=[['Tonika (T)','das tonale Zentrum; viele Stücke beginnen und enden mit ihr'],['Dominante (D)','liegt rechts von der Tonika, baut durch den Leitton (7. Stufe) starke Spannung auf und strebt zur Tonika'],['Subdominante (S)','liegt links von der Tonika, ihre Spannung zur Tonika ist deutlich geringer'],['Kadenz','die Folge T – S – D – T, die Spannung aufbaut und mit der Tonika löst']];
+const gFunk=()=>pairT('Ordne die Begriffe der <b>Kadenz</b> zu.',FUNK,4,FUNK.map(f=>`<b>${f[0]}:</b> ${f[1]}`).join('<br>'));
+const gKadOrd=()=>orderT('Bring die Funktionen einer <b>Kadenz</b> in die richtige Reihenfolge.',['Tonika','Subdominante','Dominante','Tonika'].map((x,i)=>x+(i===0?' (Anfang)':i===3?' (Schluss)':'')),'<b>T – S – D – T</b>: Mit der Tonika am Ende löst sich die Spannung, wie ein Punkt am Ende eines Satzes.');
+function gKadKey(){const k=pick(KEYS);return mc(`Welche Akkordfolge ist eine <b>Kadenz in ${k[0]}</b>?`,[`${k[3][0]} – ${k[4][0]} – ${k[5][0]} – ${k[3][0]}`,`${k[3][0]} – ${k[5][0]} – ${k[4][0]} – ${k[5][0]}`,`${k[4][0]} – ${k[3][0]} – ${k[5][0]} – ${k[4][0]}`,`${k[5][0]} – ${k[4][0]} – ${k[3][0]} – ${k[5][0]}`],`T = ${k[3][0]}, S = ${k[4][0]}, D = ${k[5][0]} → <b>${k[3][0]} – ${k[4][0]} – ${k[5][0]} – ${k[3][0]}</b>.`);}
+const MC_KAD=[
+ {q:'Wo findet man die drei Akkorde einer Kadenz im <b>Quintenzirkel</b>?',c:['Sie liegen immer nebeneinander auf dem Außenkreis (Dur-Akkorde), die Tonika in der Mitte','Gegenüber auf dem Kreis','Nur im Innenkreis','Zufällig verteilt'],e:'Beispiel Kadenz in C: F (links) – <b>C</b> (Mitte) – G (rechts).'},
+ {q:'Was ist der <b>Leitton</b>?',c:['Die 7. Stufe der Tonleiter, die einen Halbton unter dem Grundton liegt und zur Tonika strebt','Der lauteste Ton','Der erste Ton eines Stücks','Ein Ton der Subdominante'],e:'In C-Dur ist das <b>h</b>. Er steckt in der Dominante G-Dur (g-<b>h</b>-d).'},
+ {q:'Was bedeutet das lateinische Wort <b>cadere</b>, von dem „Kadenz“ kommt?',c:['fallen (bezogen auf den fallenden Bass)','singen','schließen','tanzen'],e:'Am Schluss fällt der Bass oft von der Dominante zur Tonika.'},
+ {q:'Was ist <b>tonale Musik</b>?',c:['Musik, die sich nach Kadenzen auf ein tonales Zentrum (die Tonika) ausrichtet','Musik ohne Töne','Musik nur mit Schlagzeug','Jede laute Musik'],e:'Ungefähr ab 1600 bis heute ist Dur-/Moll-tonale Musik vorherrschend.'},
+ {q:'Was war die <b>12-Ton-Musik</b>?',c:['Ein Weg zur atonalen Musik: Alle 12 Töne sind gleichberechtigt, herkömmliche harmonische Beziehungen sollten überwunden werden','Musik mit genau 12 Takten','Musik für 12 Instrumente','Ein mittelalterlicher Kirchengesang'],e:'Seit Ende des 19. Jahrhunderts gab es Versuche, die Tonalität zu erweitern oder zu überwinden.'},
+ {q:'Woran orientierte sich die mittelalterlich-abendländische Musik noch weitgehend?',c:['An Kirchentonarten (kirchentonalen Skalen)','An der 12-Ton-Technik','An Dur und Moll','An Popmusik'],e:'Seit der Renaissance setzte sich die Dur-/Moll-Tonalität immer stärker durch.'}];
+function gHoerKad(){const end=Math.random()<.5;const T=[48,52,55,60],S=[48,53,57,60],D=[47,50,55,62],T2=[48,52,55,64];const seq=end?[[T,0.9],[S,0.9],[D,0.9],[T2,1.6]]:[[T,0.9],[S,0.9],[T,0.9],[D,1.6]];
+  return mc(`🎧 <b>Höraufgabe:</b> Klingt das Ende <b>geschlossen</b> (Schluss auf der Tonika) oder <b>offen</b> (bleibt auf der Dominante stehen)?<br>${playBtn(seq)}`,[end?'geschlossen (T – S – D – T)':'offen (endet auf der Dominante)',end?'offen (endet auf der Dominante)':'geschlossen (T – S – D – T)'],end?'Die Kadenz endet auf der <b>Tonika</b>: Die Spannung ist gelöst. Das nennt man <b>Ganzschluss</b>.':'Die Folge endet auf der <b>Dominante</b>: Es klingt wie eine Frage, die auf Antwort wartet. Das nennt man <b>Halbschluss</b>.');}
+
+/* ---------- Station 6: Perioden-Taktgeber (Periode, Kontrast, Mozart) ---------- */
+const PER=[['Phrase','2 Takte'],['Halbsatz (Vordersatz oder Nachsatz)','2 Phrasen = 4 Takte'],['Periode (Satz)','2 Halbsätze = meist 8 Takte'],['Vordersatz','erster Halbsatz, endet offen (wie eine Frage)'],['Nachsatz','zweiter Halbsatz, oft ähnlich gebaut, endet geschlossen (wie eine Antwort)']];
+const gPer=()=>pairT('Ordne die Begriffe zur <b>Periode</b> zu.',PER,4,PER.map(p=>`<b>${p[0]}:</b> ${p[1]}`).join('<br>'));
+const gPerOrd=()=>orderT('Bring die Bausteine nach ihrer Größe in die richtige Reihenfolge (klein → groß).',['Takt','Phrase (2 Takte)','Halbsatz: Vordersatz bzw. Nachsatz (4 Takte)','Periode (8 Takte)']);
+function gPerNum(){const v=pick([['Wie viele Takte hat eine Phrase?',2],['Wie viele Takte hat ein Vordersatz?',4],['Wie viele Takte hat eine typische Periode?',8],['Aus wie vielen Phrasen besteht eine Periode?',4]]);return num(v[0],v[1],'',`Phrase = 2 Takte, Halbsatz = 2 Phrasen = 4 Takte, Periode = 2 Halbsätze = 8 Takte. Gesucht: <b>${v[1]}</b>.`,'Zwei Takte → Phrase, zwei Phrasen → Halbsatz, zwei Halbsätze → Periode.');}
+const MC_PER=[
+ {q:'Was bedeutet das griechische Wort <b>Periode</b>?',c:['„Herumgehen“, „Kreislauf“','„Anfang“','„Lautstärke“','„Tanz“'],e:'Eine Periode ist ein <b>in sich geschlossener</b>, meist achttaktiger Abschnitt.'},
+ {q:'Wo war die achttaktige Periode schon lange üblich, bevor sie in der Wiener Klassik zum Formprinzip aller Instrumentalgattungen wurde?',c:['In Tänzen und liedartigen Stücken','In der 12-Ton-Musik','In der Rockmusik','In mittelalterlichen Kirchengesängen'],e:'In der Wiener Klassik (Haydn, Mozart, Beethoven) wurde sie zum grundlegenden Formungsprinzip.'},
+ {q:'Wie wirkt das Thema von Mozarts <b>Sinfonie g-Moll</b> (1. Satz, Molto allegro) durch seinen Aufbau?',c:['Symmetrisch und klar: Vordersatz und Nachsatz sind ähnlich gebaut, wie Frage und Antwort','Chaotisch und ungeordnet','Ganz ohne Wiederholung','Wie ein 12-Ton-Stück'],e:'<b>Symmetrie und Klarheit</b> sind typische Gestaltungsmittel der Klassik.'},
+ {q:'Welche zwei <b>formalen Gestaltungsmittel</b> der Klassik zeigt das Arbeitsblatt zu Mozarts g-Moll-Sinfonie?',c:['Symmetrie und Gegensätze (Kontrast)','Lautstärke und Tempo allein','Improvisation und Zufall','Wiederholung ohne Veränderung'],e:'Symmetrie im Aufbau der Periode, <b>Kontrast</b> zwischen den Themen.'},
+ {q:'Wer lebte von 1756 bis 1791?',c:['Wolfgang Amadeus Mozart','Georg Friedrich Händel','Ludwig van Beethoven','Johann Sebastian Bach'],e:'Händel: 1685–1759. Beethoven: 1770–1827.'}];
+const KON=[['Moll',0],['Schritte',0],['gleiche Motive',0],['weich, Streicher',0],['klagend, bedrückend',0],['Dur',1],['Sprünge',1],['hart, laut (forte)',1],['Streicher und Blechbläser',1],['aufgeweckt, freudig',1],['langsam',2],['punktierte Notenwerte',2],['wechselnde Motive',2],['Streicher und Holzbläser',2]];
+const gKon=()=>sortT('Mozart, Sinfonie g-Moll, 3 Themenausschnitte: Ordne die Merkmale zu (nach deinem Arbeitsblatt).',KON,6,['NB 1','NB 2','NB 3'],'<b>NB 1:</b> Moll, Schritte, gleiche Motive, weich, Streicher – klagend, bedrückend.<br><b>NB 2:</b> Dur, Sprünge, hart, Streicher und Blech – aufgeweckt, freudig.<br><b>NB 3:</b> langsam, punktierte Notenwerte, wechselnde Motive, weich, Streicher und Holzbläser.<br>Diese <b>Gegensätze</b> machen die Musik spannend.');
+const GEG=[['Dur','Moll'],['hoch','tief'],['in Sprüngen','in Schritten'],['schnell','langsam'],['laut','leise'],['weich','hart'],['gleiche Notenwerte','unterschiedliche Notenwerte'],['Blechbläser','Holzbläser']];
+const gGeg=()=>pairT('Finde jeweils den <b>Gegensatz</b>.',GEG,4,'Mit solchen Begriffspaaren beschreibst du Themen in der KA.');
+
+/* ---------- Station 7: Sonaten-Maschine ---------- */
+const SON=[['Exposition','Aufstellung der Hauptgedanken: Hauptthema in der Grundtonart, Seitenthema in der Tonart der V. Stufe'],['Durchführung','Verarbeitung des vorgestellten Materials, auch in anderen Tonarten'],['Reprise','Wiederaufnahme der Exposition, die Themen stehen jetzt in der Grundtonart'],['Coda','Schlussteil']];
+const gSon=()=>pairT('Ordne die Teile der <b>Sonatenhauptsatzform</b> zu.',SON,4,SON.map(s=>`<b>${s[0]}:</b> ${s[1]}`).join('<br>'));
+const gSonOrd=()=>orderT('Bring die Teile der <b>Sonatenhauptsatzform</b> in die richtige Reihenfolge.',['I Exposition','II Durchführung','III Reprise','IV Coda']);
+const gSonExp=()=>orderT('Bring den Ablauf der <b>Exposition</b> (Durtonart) in die richtige Reihenfolge.',['Hauptthema in der Grundtonart (I. Stufe)','Überleitung','Seitenthema in der Dominanttonart (V. Stufe)','Schlussteil']);
+const MC_SON=[
+ {q:'In welcher Tonart steht das <b>Seitenthema</b> in der Exposition eines Dur-Satzes?',c:['In der Dominanttonart (V. Stufe)','In der Grundtonart','In der Subdominante','In Moll'],e:'Beispiel: Satz in C-Dur → Seitenthema in G-Dur. In der <b>Reprise</b> steht es dann in der Grundtonart.'},
+ {q:'Was ist der wichtigste Unterschied zwischen <b>Exposition</b> und <b>Reprise</b>?',c:['In der Reprise stehen beide Themen in der Grundtonart','Die Reprise hat ganz neue Themen','Die Reprise ist immer langsamer','Es gibt keinen Unterschied'],e:'Der Tonartengegensatz der Exposition wird in der Reprise <b>aufgelöst</b>.'},
+ {q:'Was geschieht in der <b>Durchführung</b>?',c:['Die Themen werden zerlegt, verändert und in verschiedenen Tonarten verarbeitet','Alles wird genau wiederholt','Das Stück endet','Es wird nur das Hauptthema vorgestellt'],e:'Die Durchführung ist oft der spannendste Teil des Satzes.'},
+ {q:'Für welchen Satz einer Sinfonie wird die Sonatenhauptsatzform typischerweise verwendet?',c:['Für den 1. Satz','Nur für das Menuett','Für keinen Satz','Nur für Opern'],e:'Darum heißt sie „<b>Hauptsatz</b>form“. Beispiele: Mozart g-Moll, Beethoven 5. Sinfonie, jeweils 1. Satz.'},
+ {q:'Wofür stehen im Schaubild Quadrat, Kreis und Dreieck?',c:['Quadrat = Hauptthema, Kreis = Seitenthema, Dreieck = Schlussteil','Quadrat = Coda, Kreis = Reprise, Dreieck = Exposition','Für Instrumente','Für Lautstärken'],e:'Die Wellenlinien stehen für Überleitungen.'}];
+
+/* ---------- Station 8: Beethoven-Archiv ---------- */
+const MC_BEE=[
+ {q:'Wann schrieb Beethoven das <b>Heiligenstädter Testament</b>?',c:['1802, mit 31 Jahren','1808, mit 38 Jahren','1770, bei seiner Geburt','1827, kurz vor seinem Tod'],e:'Er schrieb den verzweifelten Brief in Heiligenstadt bei Wien an seine <b>Brüder</b>.'},
+ {q:'An welcher Krankheit litt Beethoven?',c:['An einem zunehmenden Gehörleiden bis zur Taubheit','An einer Sehschwäche','An einer gebrochenen Hand','An einer Stimmkrankheit'],e:'Seit etwa sechs Jahren wurde sein Gehör schlechter. Für einen Musiker ein besonders schweres Schicksal.'},
+ {q:'Wie wirkte sich die Krankheit auf sein Leben aus?',c:['Er zog sich von der Gesellschaft zurück und galt als feindselig, störrisch oder menschenfeindlich','Er wurde geselliger','Er hörte auf zu komponieren','Er wurde Arzt'],e:'Er konnte den Menschen nicht sagen „Sprecht lauter, schreit, denn ich bin taub“ und lebte deshalb einsam.'},
+ {q:'Was für ein Mensch war Beethoven <b>vor</b> seiner Krankheit?',c:['Ein feuriger, lebhafter Mensch, empfänglich für Gesellschaft und voller Wohlwollen','Ein schüchterner Einzelgänger','Ein Menschenfeind','Ein Soldat'],e:'Er betont, sein Herz sei von Kindheit an für das „Gefühl des Wohlwollens“ gewesen.'},
+ {q:'Was meint Beethoven mit der „Schwäche eines Sinnes …, der bei mir in einem vollkommeneren Grade als bei anderen sein sollte“?',c:['Ausgerechnet er als Musiker, der das beste Gehör haben müsste, verliert sein Gehör','Er sieht schlecht','Er kann nicht schmecken','Er ist schwach in Mathematik'],e:'Darum schämte er sich und konnte es kaum zugeben.'},
+ {q:'Was gab Beethoven in seiner Verzweiflung Halt?',c:['Die Kunst, also die Musik, und der Entschluss zur Geduld','Reisen','Medikamente der Ärzte','Ein neues Instrument'],e:'Er wollte erst alles hervorbringen, wozu er sich „aufgelegt“ fühlte. Die 5. Sinfonie zeigt diesen Weg vom Kampf zum Sieg (c-Moll → C-Dur).'},
+ {q:'Was bedeutet „<b>Schicksal</b>“?',c:['Eine Macht bzw. Fügung, die das Leben eines Menschen bestimmt und kaum zu beeinflussen ist','Eine Mahlzeit','Ein Musikinstrument','Ein Tanz'],e:'Daher der Beiname „Schicksalssinfonie“. Das berühmte Anfangsmotiv aus vier Tönen (ta-ta-ta-taaa) wird oft als „Schicksal, das an die Pforte klopft“ gedeutet.'},
+ {q:'Wer waren die <b>Parzen</b>?',c:['Die drei römischen Schicksalsgöttinnen: Nona spinnt, Decima bestimmt, Morta durchtrennt den Lebensfaden','Beethovens Brüder','Wiener Ärzte','Drei Sinfonien'],e:'Beethoven schreibt, er wolle ausharren, bis es den Parzen gefällt, den Faden zu brechen.'},
+ {q:'Wann entstand Beethovens 5. Sinfonie?',c:['Erste Skizzen um 1800, fertiggestellt 1808','1750','1902','Komplett 1802 an einem Tag'],e:'Sie entstand also in der Zeit nach dem Heiligenstädter Testament.'},
+ {q:'Was bedeutet „<b>misanthropisch</b>“?',c:['menschenfeindlich, Menschen hassend','musikalisch','fröhlich','krank'],e:'So hielten ihn viele, weil sie den wahren Grund (Taubheit) nicht kannten.'}];
+const gBeeHoer=()=>mc(`🎧 Welches Motiv ist das berühmte Anfangsmotiv der <b>5. Sinfonie</b>?<br>${playBtn([[[67],0.22],[[67],0.22],[[67],0.22],[[63],1.4]],'Motiv A')} ${playBtn([[[60],0.4],[[64],0.4],[[67],0.4],[[72],1]],'Motiv B')} ${playBtn([[[72],0.3],[[71],0.3],[[69],0.3],[[67],1]],'Motiv C')}`,['Motiv A: drei kurze gleiche Töne und ein langer tieferer Ton','Motiv B: Dreiklang aufwärts','Motiv C: Tonleiter abwärts'],'Das „Schicksalsmotiv“: <b>ta-ta-ta-taaa</b> (g – g – g – es).');
+const wrBEE=()=>writeT('<b>Erkläre</b>, warum Beethoven im Heiligenstädter Testament so verzweifelt ist und was ihm hilft.',
+ [['Zunehmende Taubheit / Gehörleiden',['taub','gehoer','hoeren']],['Als Musiker besonders schlimm',['musiker','komponist','sinn']],['Rückzug, Einsamkeit, galt als menschenfeindlich',['einsam','zurueck','feindselig','misanthrop','menschenfeind']],['Demütigung (Flöte/Hirten nicht hören)',['floete','hirte','demuetig','scham']],['Halt durch die Kunst/Musik und Geduld',['kunst','musik','geduld']]],
+ 'Beethoven verliert seit einigen Jahren immer mehr sein <b>Gehör</b>. Für einen <b>Musiker</b> ist das besonders schlimm, weil gerade dieser Sinn bei ihm besser sein müsste als bei anderen. Er schämt sich, zieht sich <b>einsam</b> zurück und wird von anderen für <b>menschenfeindlich</b> gehalten. Es ist eine <b>Demütigung</b>, wenn jemand neben ihm eine Flöte hört und er nichts. Halt gibt ihm die <b>Kunst</b>: Er will erst alles komponieren, wozu er sich berufen fühlt, und wählt die <b>Geduld</b> als Führerin.',
+ 'Krankheit, warum besonders schlimm, Folgen, was hilft.',3);
+
+/* ---------- Station 9: Hör-Labor ---------- */
+function gHoerDurMoll(){const dur=Math.random()<.5;const r=57+Math.floor(Math.random()*8);const sc=(dur?[0,2,4,5,7,9,11,12]:[0,2,3,5,7,8,10,12]).map(i=>[[r+i],0.28]);
+  return mc(`🎧 Ist diese Tonleiter <b>Dur</b> oder <b>Moll</b>?<br>${playBtn(sc)}`,[dur?'Dur':'Moll',dur?'Moll':'Dur'],dur?'<b>Dur</b>: Die 3. Stufe liegt hoch (große Terz), das klingt hell.':'<b>Moll</b> (natürlich): Die 3. Stufe liegt tief (kleine Terz), das klingt dunkler.');}
+function gHoerUmk(){const k=Math.floor(Math.random()*3);const base=[60,64,67];let ns=base.slice();for(let i=0;i<k;i++)ns=ns.slice(1).concat([ns[0]+12]);
+  return mc(`🎧 C-Dur-Dreiklang: Welcher Ton liegt <b>unten</b> (achte auf den tiefsten Ton)?<br>${playBtn(chordSeq(ns))}`,[['c – Grundstellung','e – Sextakkord','g – Quartsextakkord'][k]].concat(['c – Grundstellung','e – Sextakkord','g – Quartsextakkord'].filter((_,i)=>i!==k)),`Der Basston war <b>${['c','e','g'][k]}</b> → <b>${UMK[k][0]}</b>.`);}
+
+/* ============ Welten ============ */
+const W=[
+ {id:'noten',name:'Notenblock-Lager',icon:'🟫',topic:'Notenschlüssel und Notennamen · Violin-, Bass- und Altschlüssel · Partitur (Händel, Feuerwerksmusik)',build:()=>shuffle([gNote(),gNote(),gNoteRow(),pick([gWortNoten,gPart])(),poolMC(pick(MC_NOTEN))])},
+ {id:'drei',name:'Dreiklang-Werkstatt',icon:'🔺',topic:'Dur, Moll, vermindert, übermäßig · Aufbau aus Terzen · Hörübung',build:()=>shuffle([gTerz(),gDrei(),gHoerDrei(),gHoerDrei(),poolMC(pick(MC_DREI))])},
+ {id:'umk',name:'Umkehr-Repeater',icon:'🔁',topic:'Akkord-Umkehrungen: Grundstellung, Sextakkord, Quartsextakkord',build:()=>shuffle([gUmk(),gUmk(),gUmkN(),pick([gHoerUmk,()=>poolMC(pick(MC_UMK))])(),poolMC(pick(MC_UMK))])},
+ {id:'quint',name:'Quintenzirkel-Kompass',icon:'🧭',topic:'Tonarten und Vorzeichen · Quintenzirkel · Paralleltonarten · Hauptdreiklänge',build:()=>shuffle([gKey(),gKey(),gHaupt(),gHauptMatch(),pick([gQZ,gPar])()])},
+ {id:'kadenz',name:'Kadenz-Schaltkreis',icon:'⚡',topic:'Tonika, Subdominante, Dominante · Kadenz T–S–D–T · Leitton · tonal und atonal',build:()=>shuffle([gFunk(),pick([gKadOrd,gKadKey])(),gKadKey(),gHoerKad(),poolMC(pick(MC_KAD))])},
+ {id:'periode',name:'Perioden-Taktgeber',icon:'⏱️',topic:'Symmetrie: Periode, Vordersatz, Nachsatz, Phrase · Kontrast (Mozart, Sinfonie g-Moll)',build:()=>shuffle([gPer(),pick([gPerOrd,gPerNum])(),gKon(),gGeg(),poolMC(pick(MC_PER))])},
+ {id:'sonate',name:'Sonaten-Maschine',icon:'⚙️',topic:'Sonatenhauptsatzform: Exposition, Durchführung, Reprise, Coda',build:()=>shuffle([gSon(),gSonOrd(),gSonExp(),poolMC(pick(MC_SON)),poolMC(pick(MC_SON))])},
+ {id:'beethoven',name:'Beethoven-Archiv',icon:'📜',topic:'Beethovens 5. Sinfonie · Heiligenstädter Testament · Schicksalsmotiv',build:()=>shuffle([poolMC(pick(MC_BEE)),poolMC(pick(MC_BEE)),poolMC(pick(MC_BEE)),gBeeHoer(),poolMC(pick(MC_BEE))]).concat([wrBEE()])},
+ {id:'hoer',name:'Hör-Labor',icon:'🎧',topic:'Hörübungen: Dreiklänge, Dur oder Moll, Umkehrungen, Kadenzschluss',build:()=>shuffle([gHoerDrei(),gHoerDrei(),gHoerDurMoll(),gHoerUmk(),gHoerKad()])}
+];
+function bossBuild(){
+  const g=[[gNote,'noten'],[gPart,'noten'],[gDrei,'drei'],[gHoerDrei,'drei'],[gUmk,'umk'],[gKey,'quint'],[gHaupt,'quint'],[gFunk,'kadenz'],[gKadKey,'kadenz'],[gPer,'periode'],[gKon,'periode'],[gSonOrd,'sonate'],[()=>poolMC(pick(MC_SON)),'sonate'],[()=>poolMC(pick(MC_BEE)),'beethoven'],[gHoerDurMoll,'hoer']];
+  return shuffle(g.map(([fn,w])=>Object.assign(fn(),{w})));
+}
+
+/* ============ Ränge & Erfolge ============ */
+const H=window.LernHub, APP='musik-klassik';
+/* Rang gilt nur in dieser App – jede Lern-App startet wieder bei Holz */
+const RANKS=[['Holz',0,'#a0703c'],['Stein',250,'#8a8a8a'],['Kupfer',600,'#d07a45'],['Eisen',1200,'#d8d8d8'],['Gold',2000,'#f2c94c'],['Diamant',3200,'#4ee6e0'],['Netherit',4500,'#4d4246']];
+function rankIdx(xp){let r=0;RANKS.forEach((k,i)=>{if(xp>=k[1])r=i;});return r;}
+const starsTotal=()=>W.reduce((s,w)=>s+(S.stars[w.id]||0),0);
+const worldsDone=()=>W.filter(w=>(S.stars[w.id]||0)>0).length;
+const K=k=>S.stats['k_'+k]||0;
+const ACH=[
+ ['first','🟫','Erster Notenblock','Die erste Aufgabe richtig gelöst.',()=>S.stats.correct>=1],
+ ['noten','🎼','Notenleser','Notenblock-Lager mit 3 Sternen.',()=>(S.stars.noten||0)>=3],
+ ['drei','🔺','Dreiklang-Profi','Dreiklang-Werkstatt mit 3 Sternen.',()=>(S.stars.drei||0)>=3],
+ ['umk','🔁','Umkehr-Meister','Umkehr-Repeater mit 3 Sternen.',()=>(S.stars.umk||0)>=3],
+ ['quint','🧭','Quintenzirkel-Navigator','Quintenzirkel-Kompass mit 3 Sternen.',()=>(S.stars.quint||0)>=3],
+ ['kadenz','⚡','Kadenz-Elektriker','Kadenz-Schaltkreis mit 3 Sternen.',()=>(S.stars.kadenz||0)>=3],
+ ['periode','⏱️','Taktgeber','Perioden-Taktgeber mit 3 Sternen.',()=>(S.stars.periode||0)>=3],
+ ['sonate','⚙️','Sonaten-Ingenieur','Sonaten-Maschine mit 3 Sternen.',()=>(S.stars.sonate||0)>=3],
+ ['beethoven','📜','Beethoven-Kenner','Beethoven-Archiv mit 3 Sternen.',()=>(S.stars.beethoven||0)>=3],
+ ['hoer','🎧','Goldenes Ohr','Hör-Labor mit 3 Sternen.',()=>(S.stars.hoer||0)>=3],
+ ['mc20','🎯','Treffsicher','20 Auswahlaufgaben richtig.',()=>K('mc')>=20],
+ ['match10','🔗','Zuordnungs-Profi','10 Zuordnungsaufgaben richtig.',()=>K('match')>=10],
+ ['order5','🗓️','Reihenfolge-Meister','5 Reihenfolgen richtig.',()=>K('order')>=5],
+ ['write3','✍️','Schreibtalent','3 Schreibaufgaben geschafft.',()=>K('write')>=3],
+ ['c5','🔥','Combo ×5','5 richtige Antworten hintereinander.',()=>S.stats.bestCombo>=5],
+ ['c10','⚡','Combo ×10','10 richtige Antworten hintereinander.',()=>S.stats.bestCombo>=10],
+ ['c20','🌋','Combo ×20','20 richtige Antworten hintereinander.',()=>S.stats.bestCombo>=20],
+ ['nohint','🧠','Ganz ohne Tipp','Eine Runde mit 3 Sternen und ohne Tipp.',()=>S.stats.nohint>=1],
+ ['s15','⭐','Sternensammler','15 Sterne gesammelt.',()=>starsTotal()>=15],
+ ['s27','🌟','Alle Sterne','Alle 27 Sterne gesammelt.',()=>starsTotal()>=27],
+ ['all','🧭','Maschine komplett','In jeder Station mindestens 1 Stern.',()=>worldsDone()>=W.length],
+ ['iron','⛓️','Eisenhart','Rang Eisen erreicht.',()=>rankIdx(S.xp)>=3],
+ ['dia','💎','Diamant!','Rang Diamant erreicht.',()=>rankIdx(S.xp)>=5],
+ ['neth','🔱','Netherit!','Höchsten Rang Netherit erreicht.',()=>rankIdx(S.xp)>=6],
+ ['rep','🔁','Wiederholungstäter','Eine Station 3-mal gespielt.',()=>Object.values(S.plays).some(v=>v>=3)],
+ ['cheat','📜','Gut vorbereitet','Den Lernzettel angeschaut.',()=>S.stats.cheat>=1],
+ ['boss','🎼','Dirigent besiegt','Den Wither-Dirigenten besiegt.',()=>S.stats.bossWins>=1],
+ ['bossp','👑','Fehlerfreies Konzert','Den Wither-Dirigenten ohne verlorenes Herz besiegt.',()=>S.stats.bossPerfect>=1]
+];
+
+/* ============ Spielstand ============ */
+function defState(){return {name:'',xp:0,stars:{},plays:{},ach:{},stats:{correct:0,byWorld:{},bestCombo:0,cheat:0,nohint:0,bossWins:0,bossPerfect:0},streak:{last:'',days:0}};}
+function merge(d,o){for(const k in o){if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&d[k]&&typeof d[k]==='object')merge(d[k],o[k]);else d[k]=o[k];}return d;}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return merge(defState(),JSON.parse(r));}catch(e){}return defState();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let S=load();
+function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function touchStreak(){H.touchStreak();}
+
+/* ============ UI-Grundgerüst ============ */
+const $=s=>document.querySelector(s);
+const view=$('#view');
+function oreStrip(){
+  let h='';for(let i=0;i<40;i++){const kind=i%5;const c=kind===0?'#8b5a2b':kind===1?'#6b6b6b':kind===2?'#a01e1e':kind===3?'#8b5a2b':'#5a5a5a';
+    const d=kind===0||kind===3?'<i style="left:8px;top:8px;width:26px;height:26px;border:3px solid #3a2410;background:transparent"></i><i style="left:17px;top:15px;width:8px;height:12px;background:#3a2410"></i>':kind===2?'<i style="left:4px;top:19px;width:36px;height:4px;background:#ff3b3b;box-shadow:0 0 6px #ff3b3b"></i>':'';
+    h+=`<div class="ore" style="background:${c}">${d}</div>`;}
+  $('#ores').innerHTML=h;
+}
+function updateHeader(){
+  const G=H.get(),r=rankIdx(S.xp),cur=RANKS[r],nxt=RANKS[r+1];
+  $('#rank').innerHTML=`<span class="rankblock" style="background:${cur[2]}"></span><span>${G.name?G.name+' · ':''}${cur[0]}</span>`;
+  const pct=nxt?((S.xp-cur[1])/(nxt[1]-cur[1]))*100:100;
+  $('#xpfill').style.width=Math.min(100,pct)+'%';
+  $('#xptxt').textContent=nxt?`${S.xp} / ${nxt[1]} XP → ${nxt[0]}`:`${S.xp} XP · Höchster Rang!`;
+  $('#streak').textContent=`🔥 ${G.streak.days||0} ${G.streak.days===1?'Tag':'Tage'}`;
+  $('#navach').textContent=`🏆 Erfolge ${H.countApp(APP)}/${ACH.length}`;
+}
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>{P=null;go(b.dataset.nav);}));
+function go(v){window.scrollTo(0,0);({map:renderMap,ach:renderAch,sheet:renderSheet,save:renderSave})[v]();}
+
+/* Toasts & Konfetti */
+const tq=[];let tBusy=0;
+function toast(icon,title,name){tq.push([icon,title,name]);if(!tBusy)nextToast();}
+function nextToast(){const t=tq.shift();if(!t){tBusy=0;return;}tBusy=1;const el=document.createElement('div');el.className='toast';
+  el.innerHTML=`<div class="ti">${t[0]}</div><div><div class="tt">${t[1]}</div><div class="tn">${t[2]}</div></div>`;$('#toasts').appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();nextToast();},400);},2600);}
+function confetti(n){const cols=['#5fbf3a','#f2c94c','#4ee6e0','#e0473a','#3f7be0','#d9813f'];
+  for(let i=0;i<(n||40);i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=pick(cols);
+    c.style.animationDuration=(1.6+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3800);}}
+function checkAch(){registerApp();let any=false;ACH.forEach(([id,ic,name,desc,fn])=>{if(!H.has(APP,id)&&fn()){H.unlock(APP,id,ic,name,desc);toast(ic,'Erfolg freigeschaltet!',name);any=true;}});if(any)confetti(30);updateHeader();}
+H.on(ev=>{if(ev.type==='ach'){toast(ev.ach.icon,'Meta-Erfolg freigeschaltet!',ev.ach.name);confetti(30);}});
+let lastRank=rankIdx(S.xp);
+function gainXP(n){S.xp+=n;const r=rankIdx(S.xp);if(r>lastRank){lastRank=r;toast('⬆️','Neuer Rang!',RANKS[r][0]);confetti(60);}H.addXP(APP,n);}
+function registerApp(){H.registerApp({id:APP,name:'Redstone-Musikmaschine',icon:'🎵',fach:'Musik',klasse:9,achTotal:ACH.length,maxStars:27,stars:starsTotal()});}
+
+/* ============ Karte ============ */
+function starHtml(n){let h='';for(let i=0;i<3;i++)h+=i<n?'★':'<span class="off">★</span>';return h;}
+function renderMap(){
+  const unlocked=worldsDone()>=6;
+  let h='';
+  if(!H.get().name){
+    h+=`<div class="panel"><h2>Willkommen in der Musikmaschine!</h2><p>Wie heißt du?</p><div class="row"><input class="in" id="nm" maxlength="16" placeholder="Name" style="width:220px"><button class="btn green" id="nmok">Los geht's</button></div></div>`;
+  }
+  h+=`<div class="panel intro"><h2>Musik Kl. 9 · Musiklehre und Wiener Klassik</h2>
+  <p>Du baust eine riesige Redstone-Musikmaschine aus Notenblöcken. Jede Station ist ein Thema aus deinem Musik-Ordner. In vielen Aufgaben kannst du <b>▶ Anhören</b> drücken: Dreiklänge, Tonleitern und Kadenzen werden vorgespielt (am besten mit Kopfhörern).</p>
+  <p class="muted" style="font-size:15px">🎁 Stationen mit fehlenden Sternen oder die du 5 Tage nicht geübt hast, geben <b>doppelte XP</b>. Dieselbe Station am selben Tag: ab der 3. Runde weniger XP.</p>
+  <p class="muted">Wenn 6 Stationen mindestens einen Stern haben, taucht der Wither-Dirigent auf.</p></div>
+  <div class="worlds">`;
+  W.forEach((w,i)=>{const s=S.stars[w.id]||0;h+=`<button class="world" data-w="${w.id}"><div class="ic">${w.icon}</div><div><div class="num-badge">STATION ${i+1}</div><div class="nm">${w.name}</div><div class="tp">${w.topic}</div>${(()=>{const pm=H.peekMult(APP,w.id,S.stars[w.id]||0);return pm.label?`<div class="multb ${pm.m<1?'low':''}" style="display:inline-block;margin-top:4px">${pm.label}</div>`:'';})()}${w.note?`<div class="tag">${w.note}</div>`:''}<div class="stars">${starHtml(s)}</div></div></button>`;});
+  h+=`<button class="world boss ${unlocked?'':'locked'}" id="bossbtn"><div class="ic">💀</div><div><div class="num-badge">ENDBOSS</div><div class="nm">Der Wither-Dirigent</div><div class="tp">${unlocked?'15 gemischte Aufgaben, 3 Herzen. Spielst du ihm das Konzert fehlerfrei vor?':`🔒 Noch ${6-worldsDone()} Station(en) mit mindestens 1 Stern nötig`}</div>${S.stats.bossWins?`<div class="stars">👑 ${S.stats.bossWins}× besiegt</div>`:''}</div></button></div>`;
+  view.innerHTML=h;
+  view.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>startWorld(b.dataset.w));
+  $('#bossbtn').onclick=()=>{if(unlocked)startBoss();};
+  const nmok=$('#nmok');if(nmok){const doIt=()=>{const v=$('#nm').value.trim();if(v){H.setName(v);updateHeader();renderMap();}};nmok.onclick=doIt;$('#nm').onkeydown=e=>{if(e.key==='Enter')doIt();};}
+}
+
+/* ============ Spiel ============ */
+let P=null;
+function startWorld(id){const _m=H.roundMult(APP,id,S.stars[id]||0);const w=W.find(x=>x.id===id);const tasks=w.build().map(t=>Object.assign({w:id},t));P={mult:_m,world:id,name:w.name,icon:w.icon,tasks,i:0,res:[],combo:(S.curCombo||0),hints:0,boss:false,secs:0};renderTask();}
+function startBoss(){P={mult:H.roundMult(APP,'boss',3),world:'boss',name:'Der Wither-Dirigent',icon:'💀',tasks:bossBuild(),i:0,res:[],combo:(S.curCombo||0),hints:0,boss:true,hearts:3,secs:0};renderTask();}
+function bossSvg(hp){
+  const ball=hp>0?'#3a3a42':'#777',sh=hp>0?'#5b5b66':'#999',eye=hp>0?'#ff5a3a':'#555';
+  return `<svg width="116" height="116" viewBox="0 0 28 28" shape-rendering="crispEdges">
+   <rect x="2" y="1" width="24" height="2" fill="#f2c94c"/><rect x="13" y="3" width="2" height="2" fill="#aaa"/><rect x="13" y="6" width="2" height="2" fill="#aaa"/><rect x="13" y="9" width="2" height="2" fill="#aaa"/>
+   <rect x="9" y="11" width="10" height="2" fill="${ball}"/><rect x="7" y="13" width="14" height="10" fill="${ball}"/><rect x="9" y="23" width="10" height="2" fill="${ball}"/>
+   <rect x="8" y="13" width="3" height="3" fill="${sh}"/><rect x="10" y="16" width="3" height="2" fill="${eye}"/><rect x="15" y="16" width="3" height="2" fill="${eye}"/><rect x="11" y="20" width="6" height="1" fill="#111"/></svg>`;
+}
+function renderTask(){
+  document.onkeydown=null;const t=P.tasks[P.i];P.answered=false;P.usedHint=false;P.taskT=Date.now();
+  let prog='';P.tasks.forEach((_,k)=>{prog+=`<span class="${k<P.res.length?(P.res[k]?'ok':'bad'):(k===P.i?'cur':'')}">${k<P.res.length?(P.res[k]?'🎵':'💥'):'⬜'}</span>`;});
+  view.innerHTML=`<div class="playtop"><button class="btn small" id="quit">✕ Karte</button><div class="pix" style="font-size:11px">${P.icon} ${P.name}</div><div class="prog">${prog}</div>
+   ${P.boss?`<div class="hearts">${'❤️'.repeat(P.hearts)}${'🖤'.repeat(3-P.hearts)}</div>`:''}${P.mult&&P.mult.label?`<div class="multb ${P.mult.m<1?'low':''}">${P.mult.label}</div>`:''}<div class="combo">${P.combo>=2?'COMBO ×'+P.combo:''}</div></div>
+   ${P.boss?`<div class="boss-art">${bossSvg(P.hearts)}</div>`:''}
+   <div class="panel"><div class="taskhead"><span class="pix">AUFGABE ${P.i+1} / ${P.tasks.length}</span>${t.hint?'<button class="btn small gold" id="hintb">💡 Tipp</button>':''}</div>
+   <div class="q">${t.q}</div><div id="inp"></div><div id="hintbox"></div><div class="fb" id="fb"></div></div>`;
+  $('#quit').onclick=()=>{document.onkeydown=null;logRound(false,null);P=null;renderMap();};
+  if(t.hint)$('#hintb').onclick=()=>{if(P.answered)return;P.usedHint=true;P.hints++;$('#hintbox').innerHTML=`<div class="hintbox">💡 ${t.hint}<br><span class="muted" style="font-size:14px">(Mit Tipp gibt es keinen XP-Bonus.)</span></div>`;$('#hintb').disabled=true;};
+  INPUT[t.kind](t,$('#inp'));
+}
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(',','.');if(s===''||isNaN(+s))return null;return +s;}
+function numOk(v,t){if(v===null)return false;if(t.tol===0)return Math.abs(v-t.ans)<1e-9;const tol=t.tol||0.02;return Math.abs(v-t.ans)<=Math.max(Math.abs(t.ans)*tol,0.005);}
+/* Zehnerpotenz-Eingabe: getrennte Felder ODER alles in einem Feld (6,02*10^23, 6,02·10^23, 6,02x10^23, 6,02e23, 10^-24) */
+function parseSci(mStr,eStr,neg){
+  let s=String(mStr||'').trim().replace(/\s/g,'').replace(/,/g,'.').replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00b7\u00d7\u22c5xX*]/g,'*');
+  let m=s.match(/^([-+]?\d*\.?\d+)\*?10\^\(?([-+]?\d+)\)?$/)||s.match(/^([-+]?\d*\.?\d+)[eE]([-+]?\d+)$/);
+  if(m)return (+m[1])*Math.pow(10,+m[2]);
+  m=s.match(/^10\^\(?([-+]?\d+)\)?$/);if(m)return Math.pow(10,+m[1]);
+  const mant=parseNum(s);if(mant===null)return null;
+  const e=String(eStr||'').trim().replace(/\s/g,'').replace(/[\u2212\u2013\u2014]/g,'-');
+  if(e===''||isNaN(+e))return null;
+  let ev=+e;if(neg&&ev>0)ev=-ev;
+  return mant*Math.pow(10,ev);
+}
+/* Taschenrechner wie der TI-30X Pro: + − × ÷, Klammern, EE, (–), delete, clear, enter (= ausrechnen), Prüfen */
+/* Taschenrechner wie der TI-30X Pro: Ziffern, Punkt, (–), EE, + − × ÷, Klammern, delete, clear, enter (= ausrechnen) */
+function calcEval(str){
+  // str: Zahlen mit Punkt, e für EE, ~ für Vorzeichen (–), Operatoren + - * /, Klammern
+  let i=0;const s=str;
+  function peek(){return s[i];}
+  function num(){const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e~?\d+)?/);if(!m)throw 0;i+=m[0].length;return parseFloat(m[0].replace('~','-'));}
+  function primary(){const c=peek();
+    if(c==='('){i++;const v=expr();if(peek()===')')i++;return v;}  // fehlende ")" am Ende wie beim TI ergänzen
+    return num();}
+  function factor(){if(peek()==='~'){i++;return -factor();}const b=primary();if(peek()==='^'){i++;return Math.pow(b,factor());}return b;}
+  function term(){let v=factor();while(peek()==='*'||peek()==='/'){const o=s[i++];const w=factor();v=o==='*'?v*w:v/w;}return v;}
+  function expr(){let v=term();while(peek()==='+'||peek()==='-'){const o=s[i++];const w=term();v=o==='+'?v+w:v-w;}return v;}
+  try{const v=expr();if(i!==s.length||!isFinite(v))return null;return v;}catch(e){return null;}
+}
+function calcFmt(v){if(v===0)return '0';const a=Math.abs(v);
+  if(a>=1e10||a<1e-4){let e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=Math.round(m*1e6)/1e6;if(Math.abs(m)>=10){m/=10;e++;}return {m:String(m),e};}
+  return {m:String(Math.round(v*1e9)/1e9),e:null};}
+function calcPad(t,el,isSci,check){
+  let tok=[],ans=null,done=false;
+  const OP={'+':'+','-':'−','*':'×','/':'÷','^':'^'};
+  const ex=isSci?'<b>6.022 EE 23</b> → 6.022E23 · <b>2.66 EE (–) 23</b> → 2.66E-23':'z. B. <b>2 × 56 + 3 × 16</b>, dann <b>enter</b>';
+  const keys=[['del','delete','fn'],['ac','clear','fn'],['^','^','op'],['sq','x²','op'],['(','(','fn'],[')',')','fn'],['exp','EE','fn'],['/','÷','op'],['7','','dg'],['8','','dg'],['9','','dg'],['*','×','op'],['4','','dg'],['5','','dg'],['6','','dg'],['-','−','op'],['1','','dg'],['2','','dg'],['3','','dg'],['+','+','op'],['0','','dg'],['.','.','dg'],['neg','(–)','dg'],['enter','enter','ok']];
+  el.innerHTML=`<div class="calc"><div class="cdisp" id="cd"></div>
+    <div class="ckeys">${keys.map(([k,l,c])=>`<button type="button" class="ck ${c||''}" data-key="${k}">${l||k}</button>`).join('')}</div>
+    <button type="button" class="btn green" id="calcok" style="width:100%;margin-top:10px;font-size:20px">✔ Ergebnis prüfen</button>
+    <div class="muted" style="font-size:15px;margin-top:8px">Rechne wie auf deinem TI-30X Pro: ${ex}. Mit <b>enter</b> rechnest du aus, mit <b>Ergebnis prüfen</b> gibst du ab. Zehnerpotenzen mit <b>EE</b>, negative Zahlen mit <b>(–)</b>, Hochzahlen mit <b>^</b> (z. B. 2^15).</div>
+    <div id="scimsg" class="hintbox" style="display:none"></div></div>`;
+  const cd=$('#cd');
+  const isOp=x=>x in OP;
+  function toStr(){return tok.map(x=>x==='E'?'e':x==='neg'?'~':x).join('');}
+  function draw(){
+    const line=tok.map(x=>x==='E'?'<span class="ce">E</span>':x==='neg'?'<span class="cneg">-</span>':isOp(x)?`<span class="cop">${OP[x]}</span>`:x).join('');
+    let res='';if(done&&ans!==null){const f=calcFmt(ans);res=f.m.replace('-','<span class="cneg">-</span>')+(f.e!==null?`<span class="ce">E</span>${f.e<0?'<span class="cneg">-</span>':''}${Math.abs(f.e)}`:'');}
+    cd.innerHTML=`<div class="cline">${line}${done?'':'<span class="cur"></span>'}</div><div class="cres">${res}<span class="cunit">${t.unit}</span></div>`;
+  }
+  function compute(){const v=calcEval(toStr());if(v===null){msg('Die Rechnung ist so nicht vollständig, prüfe Klammern und Rechenzeichen.');return false;}ans=v;done=true;return true;}
+  function msg(m){const x=$('#scimsg');x.style.display='block';x.innerHTML=m;}
+  function press(k){
+    if(!P||P.answered||!document.getElementById('cd'))return;$('#scimsg').style.display='none';
+    if(done&&k!=='enter'&&k!=='del'&&k!=='ac'){
+      if(isOp(k)){const f=calcFmt(ans);tok=[...(f.m.startsWith('-')?['neg',...f.m.slice(1)]:f.m)];if(f.e!==null){tok.push('E');if(f.e<0)tok.push('neg');tok.push(...String(Math.abs(f.e)));}}
+      else tok=[];
+      done=false;
+    }
+    const last=tok[tok.length-1];
+    if(/^[0-9]$/.test(k)){if(last===')')tok.push('*');tok.push(k);}
+    else if(k==='.'){if(last===')')tok.push('*');tok.push('.');}
+    else if(k==='neg'){tok.push('neg');}
+    else if(k==='exp'){if(!last||isOp(last)||last==='('||last==='neg')tok.push('1');tok.push('E');}
+    else if(isOp(k)){if(!tok.length&&ans!==null){const f=calcFmt(ans);tok=[...(f.m.startsWith('-')?['neg',...f.m.slice(1)]:f.m)];if(f.e!==null){tok.push('E');if(f.e<0)tok.push('neg');tok.push(...String(Math.abs(f.e)));}}const l2=tok[tok.length-1];if(l2&&isOp(l2))tok[tok.length-1]=k;else if(tok.length)tok.push(k);}
+    else if(k==='sq'){if(last&&/[0-9.)]/.test(last)){tok.push('^','2');}}
+    else if(k==='('){if(last&&(/[0-9.)]/.test(last)))tok.push('*');tok.push('(');}
+    else if(k===')'){tok.push(')');}
+    else if(k==='del'){if(done){done=false;}else tok.pop();}
+    else if(k==='ac'){tok=[];done=false;ans=null;}
+    else if(k==='enter'){if(!tok.length)return;if(done){submit();return;}compute();}
+    draw();
+  }
+  function submit(){
+    if(!P||P.answered)return;
+    if(!done){if(!tok.length){msg('Bitte zuerst eine Zahl oder Rechnung eintippen.');return;}if(!compute())return;draw();}
+    document.onkeydown=null;el.querySelectorAll('.ck').forEach(b=>b.disabled=true);$('#calcok').disabled=true;
+    const [ok,extra]=check(ans);answer(ok,extra);
+  }
+  el.querySelectorAll('.ck').forEach(b=>b.onclick=()=>press(b.dataset.key));
+  $('#calcok').onclick=submit;
+  document.onkeydown=e=>{if(!P||P.answered)return;const k=e.key;let m=null;
+    if(/^[0-9]$/.test(k))m=k;else if(k===','||k==='.')m='.';else if(k==='+')m='+';else if(k==='*'||k==='x'||k==='X')m='*';else if(k==='/'||k===':')m='/';
+    else if(k==='-'){const last=tok[tok.length-1];m=(!tok.length&&!done)||isOp(last)||last==='('||last==='E'?'neg':'-';}
+    else if(k==='('||k===')')m=k;else if(k==='^')m='^';else if(k==='e'||k==='E')m='exp';
+    else if(k==='Backspace')m='del';else if(k==='Escape'||k==='Delete')m='ac';else if(k==='Enter')m='enter';
+    if(m){e.preventDefault();press(m);}};
+  draw();
+}
+const INPUT={
+  tap(t,el){const D=DIAG[t.diagram];el.innerHTML=`<div class="curvebox">${drawDiag(D.zones,D.deco,null)}</div><div class="muted" style="font-size:15px">Tippe auf den richtigen Bereich im Schaubild.</div>`;
+    el.querySelectorAll('[data-z]').forEach(z=>z.addEventListener('click',()=>{if(P.answered)return;const v=z.getAttribute('data-z');
+      el.querySelector('.curvebox').innerHTML=drawDiag(D.zones,D.deco,{sel:v,corr:t.zone},D.overlay);const nm=(D.zones.find(q=>q[0]===v)||[])[1];answer(v===t.zone,`Du hast „${nm}“ angetippt.`);}));},
+
+  match(t,el){const sel=t.rows.map(()=>-1);
+    el.innerHTML=`<div class="mrows">${t.rows.map((r,i)=>`<div class="mrow" data-r="${i}"><div class="ml">${r.l}</div><div class="mopts">${t.opts.map((o,j)=>`<button type="button" class="mo" data-r="${i}" data-o="${j}">${o}</button>`).join('')}</div></div>`).join('')}</div><button class="btn green" id="chk" disabled>Prüfen</button>`;
+    el.querySelectorAll('.mo').forEach(b=>b.onclick=()=>{if(P.answered)return;const r=+b.dataset.r,o=+b.dataset.o;sel[r]=o;el.querySelectorAll(`.mo[data-r="${r}"]`).forEach(x=>x.classList.toggle('sel',+x.dataset.o===o));$('#chk').disabled=sel.includes(-1);});
+    $('#chk').onclick=()=>{if(P.answered)return;let ok=true;t.rows.forEach((r,i)=>{const good=sel[i]===r.a;if(!good)ok=false;el.querySelector(`.mrow[data-r="${i}"]`).classList.add(good?'right':'wrong');
+      el.querySelectorAll(`.mo[data-r="${i}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o===r.a)x.classList.add('corr');});});$('#chk').disabled=true;answer(ok,ok?'':'Grün umrandet = richtige Zuordnung.');};},
+  cloze(t,el){const fill=t.ans.map(()=>null);
+    function draw(){let k=0;const txt=t.text.replace(/\[[^\]]+\]/g,()=>{const i=k++;const v=fill[i];return `<button type="button" class="slot ${v!==null?'full':''}" data-s="${i}">${v!==null?t.pool[v]:'&nbsp;'}</button>`;});
+      el.innerHTML=`<div class="ctext">${txt}</div><div class="cpool">${t.pool.map((w,i)=>`<button type="button" class="cw" data-w="${i}" ${fill.includes(i)?'disabled':''}>${w}</button>`).join('')}</div><button class="btn green" id="chk" ${fill.includes(null)?'disabled':''}>Prüfen</button>`;
+      el.querySelectorAll('.cw').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=fill.indexOf(null);if(i<0)return;fill[i]=+b.dataset.w;draw();});
+      el.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{if(P.answered)return;fill[+b.dataset.s]=null;draw();});
+      $('#chk').onclick=()=>{if(P.answered)return;let ok=true;el.querySelectorAll('.slot').forEach(b=>{const i=+b.dataset.s;const good=t.pool[fill[i]]===t.ans[i];if(!good)ok=false;b.classList.add(good?'right':'wrong');b.disabled=true;});
+        el.querySelectorAll('.cw').forEach(b=>b.disabled=true);$('#chk').disabled=true;let k2=0;const full=t.text.replace(/\[([^\]]+)\]/g,(_,w)=>`<b>${w}</b>`);answer(ok,'');P.tasks[P.i].sol=(ok?'':'Richtig heißt es: ')+full;$('#fb .sol').innerHTML=(ok?'':'Richtig heißt es: ')+full;};}
+    draw();},
+  curve(t,el){el.innerHTML=`<div class="curvebox">${curveSvg(null,true)}</div><div class="muted" style="font-size:15px">Tippe auf den passenden Abschnitt der Kurve (die gestrichelten Bereiche).</div>`;
+    el.querySelectorAll('[data-z]').forEach(z=>z.addEventListener('click',()=>{if(P.answered)return;const v=z.getAttribute('data-z');el.querySelector('.curvebox').innerHTML=curveSvg({sel:v,corr:t.zone},false);answer(v===t.zone,`Du hast ${ZNAME[v]} angetippt.`);}));},
+  multi(t,el){const sel=new Set();
+    el.innerHTML=`<div class="chips">${t.opts.map((o,i)=>`<button type="button" class="chip" data-i="${i}">${o}</button>`).join('')}</div><button class="btn green" id="chk">Prüfen</button>`;
+    el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('sel');});
+    $('#chk').onclick=()=>{if(P.answered)return;const ok=sel.size===t.ans.length&&t.ans.every(a=>sel.has(a));
+      el.querySelectorAll('.chip').forEach(b=>{const i=+b.dataset.i,inA=t.ans.includes(i);b.classList.remove('sel');if(sel.has(i))b.classList.add(inA?'right':'wrong');else if(inA)b.classList.add('miss');b.disabled=true;});
+      $('#chk').disabled=true;answer(ok,ok?'':'Gelb gestrichelt = hat gefehlt, rot = passt nicht.');};},
+  write(t,el){el.innerHTML=`<textarea id="wt" class="wt" placeholder="Schreib deine Antwort hier – oder auf ein Blatt Papier, wie in der Klassenarbeit."></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn blue" id="show">Musterlösung zeigen</button></div><div id="wres"></div>`;
+    $('#show').onclick=()=>{if(P.answered)return;const txt=' '+norm($('#wt').value)+' ';$('#show').disabled=true;$('#wt').readOnly=true;
+      const hits=t.keys.map(([l,kws])=>kws.some(k=>txt.includes(norm(k))));
+      $('#wres').innerHTML=`<div class="sol" style="margin-top:12px"><b>Musterlösung:</b><br>${t.model}</div>
+        <div class="checkbox-panel"><b>Was hattest du?</b><div class="muted" style="font-size:15px;margin-bottom:6px">Hake ehrlich ab, was in deiner Antwort vorkommt${$('#wt').value.trim()?' (erkannte Begriffe sind schon angehakt, bitte prüfen)':''}. Ab <b>${t.need} von ${t.keys.length}</b> Punkten ist die Aufgabe geschafft.</div>
+        ${t.keys.map(([l],i)=>`<label class="chk"><input type="checkbox" data-wk="${i}" ${hits[i]?'checked':''}> ${l}</label>`).join('')}
+        <button class="btn green" id="eval" style="margin-top:10px">Auswerten</button></div>`;
+      $('#eval').onclick=()=>{if(P.answered)return;const n=[...el.querySelectorAll('input[data-wk]')].filter(x=>x.checked).length;el.querySelectorAll('input[data-wk]').forEach(x=>x.disabled=true);$('#eval').disabled=true;
+        t.sol=`Du hattest <b>${n} von ${t.keys.length}</b> Schlüsselpunkten.`+(n>=t.need?' Stark, so gibt es in der Klassenarbeit Punkte!':` Für „geschafft“ brauchst du ${t.need}. Lies die Musterlösung noch einmal und merk dir die fehlenden Punkte.`);
+        answer(n>=t.need,'');};};},
+
+  num(t,el){calcPad(t,el,false,v=>[numOk(v,t),`Richtig wäre: <b>${fmt(t.ans,3)} ${t.unit}</b>`]);},
+  sci(t,el){calcPad(t,el,true,v=>[Math.abs(v-t.ans)<=Math.abs(t.ans)*0.02,`Richtig wäre: <b>${sci(t.ans)} ${t.unit}</b>`]);},
+  mc(t,el){el.innerHTML=`<div class="choices">${t.choices.map((c,i)=>`<button class="btn" data-i="${i}">${c}</button>`).join('')}</div>`;
+    el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(P.answered)return;const i=+b.dataset.i;const ok=i===t.correct;
+      el.querySelectorAll('[data-i]').forEach(x=>{x.disabled=true;if(+x.dataset.i===t.correct)x.classList.add('right');});if(!ok)b.classList.add('wrong');answer(ok,'');});},
+  tf(t,el){el.innerHTML=`<div class="row"><button class="btn green" data-v="1" style="min-width:140px">✔ Wahr</button><button class="btn red" data-v="0" style="min-width:140px">✘ Falsch</button></div>`;
+    el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{if(P.answered)return;const v=b.dataset.v==='1';el.querySelectorAll('[data-v]').forEach(x=>x.disabled=true);answer(v===t.ans,`Richtig ist: <b>${t.ans?'Wahr':'Falsch'}</b>`);});},
+  grid(t,el){const sel=new Set();
+    el.innerHTML=`<div class="elgrid">${t.items.map(s=>`<button class="el" data-s="${s}">${s}</button>`).join('')}</div><button class="btn green" id="chk">Prüfen</button>`;
+    el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(P.answered)return;const s=b.dataset.s;sel.has(s)?sel.delete(s):sel.add(s);b.classList.toggle('sel');});
+    $('#chk').onclick=()=>{if(P.answered)return;let ok=sel.size===t.ans.length&&t.ans.every(s=>sel.has(s));
+      el.querySelectorAll('[data-s]').forEach(b=>{const s=b.dataset.s,inA=t.ans.includes(s);b.classList.remove('sel');if(sel.has(s))b.classList.add(inA?'right':'wrong');else if(inA)b.classList.add('miss');b.disabled=true;});
+      $('#chk').disabled=true;answer(ok,ok?'':'Gelb gestrichelt = vergessen, rot = falsch ausgewählt.');};},
+  bal(t,el){const sp=t.r.concat(t.p);const co=sp.map(()=>1);const nr=t.r.length;
+    const elems=[];sp.forEach(f=>Object.keys(parseF(f)).forEach(e=>{if(!elems.includes(e))elems.push(e);}));
+    function counts(side){const c={};sp.forEach((f,k)=>{if((k<nr)!==(side==='L'))return;const p=parseF(f);for(const e in p)c[e]=(c[e]||0)+p[e]*co[k];});return c;}
+    function blocks(e,n){if(n>24)return `<span class="cnt">${n}</span>`;return `<span class="cnt">${n}</span>`+`<span class="blk" style="background:${ECOL[e]||'#888'}"></span>`.repeat(n);}
+    function draw(){
+      let h='<div class="bal">';sp.forEach((f,k)=>{if(k===nr)h+='<span class="op">→</span>';else if(k>0)h+='<span class="op">+</span>';
+        h+=`<div class="sp"><div class="st"><button data-k="${k}" data-d="1">▲</button><button data-k="${k}" data-d="-1">▼</button></div><span class="co">${co[k]}</span><span>${fx(f)}</span></div>`;});
+      h+='</div>';const L=counts('L'),R=counts('R');
+      h+=`<table class="atoms"><tr><th>Atom</th><th>links</th><th>rechts</th></tr>${elems.map(e=>{const ok=L[e]===R[e];const cls=t.noColor?'':(ok?'okc':'badc');return `<tr><td><b>${e}</b> <span class="muted">${EN[e]||''}</span></td><td class="${cls}">${blocks(e,L[e]||0)}</td><td class="${cls}">${blocks(e,R[e]||0)}</td></tr>`;}).join('')}</table>
+      <button class="btn green" id="chk">Prüfen</button>`;
+      el.innerHTML=h;
+      el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(P.answered)return;const k=+b.dataset.k;co[k]=Math.max(1,Math.min(9,co[k]+(+b.dataset.d)));draw();});
+      $('#chk').onclick=()=>{if(P.answered)return;const L=counts('L'),R=counts('R');const bal=elems.every(e=>L[e]===R[e]);const g=co.reduce((a,b)=>gcd(a,b));
+        el.querySelectorAll('[data-k]').forEach(b=>b.disabled=true);$('#chk').disabled=true;
+        answer(bal&&g===1,bal&&g!==1?'Ausgeglichen, aber nicht mit den <b>kleinstmöglichen</b> Zahlen. Alle Koeffizienten lassen sich noch kürzen!':(bal?'':'Noch nicht ausgeglichen. Vergleiche links und rechts in der Tabelle.'));};
+    }
+    draw();},
+  order(t,el){const pool=shuffle(t.steps.map((s,i)=>i));const chosen=[];
+    function draw(){el.innerHTML=`<div class="orderlist">${chosen.map((i,k)=>`<div class="item"><b>${k+1}.</b>${t.steps[i]}</div>`).join('')}</div>
+      <div class="orderpool">${pool.filter(i=>!chosen.includes(i)).map(i=>`<button class="btn" style="text-align:left;background:#4a4a55" data-i="${i}">${t.steps[i]}</button>`).join('')}</div>
+      <div class="row"><button class="btn small" id="rs">↺ Zurücksetzen</button>${chosen.length===t.steps.length?'<button class="btn green" id="chk">Prüfen</button>':''}</div>`;
+      el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{if(P.answered)return;chosen.push(+b.dataset.i);draw();});
+      $('#rs').onclick=()=>{if(P.answered)return;chosen.length=0;draw();};
+      const c=$('#chk');if(c)c.onclick=()=>{if(P.answered)return;const ok=chosen.every((v,k)=>v===k);c.disabled=true;$('#rs').disabled=true;answer(ok,'');};}
+    draw();}
+};
+function answer(ok,extra){
+  if(P.answered)return;P.answered=true;const t=P.tasks[P.i];let gain=0;
+  P.secs+=Math.min(Date.now()-(P.taskT||Date.now()),300000)/1000;
+  if(ok){P.combo++;S.curCombo=P.combo;S.stats.correct++;const w=t.w||P.world;S.stats.byWorld[w]=(S.stats.byWorld[w]||0)+1;
+    gain=10+(P.usedHint?0:5);if(P.combo%5===0)gain+=10;gain=Math.max(1,Math.round(gain*((P.mult&&P.mult.m)||1)));S.stats.bestCombo=Math.max(S.stats.bestCombo,P.combo);if(t.onOk)t.onOk();S.stats['k_'+t.kind]=(S.stats['k_'+t.kind]||0)+1;if(t.kind==='num'&&/curvebox/.test(t.q))S.stats.curveNum=(S.stats.curveNum||0)+1;}
+  else{P.combo=0;S.curCombo=0;if(P.boss)P.hearts--;}
+  P.res.push(ok);if(gain)gainXP(gain);
+  const last=P.i===P.tasks.length-1||(P.boss&&P.hearts<=0);
+  $('#fb').innerHTML=(ok?`<div class="ok">✔ Richtig! +${gain} XP${P.combo>=3?' · Combo ×'+P.combo:''}</div>`:`<div class="bad">✘ Leider falsch${P.boss?' · ein Herz verloren':''}</div>`)+
+    `<div class="sol">${!ok&&extra?extra+'<br>':''}${t.sol||''}</div><div class="row" style="margin-top:12px"><button class="btn ${ok?'green':'blue'}" id="next">${last?'Ergebnis ▶':'Weiter ▶'}</button></div>`;
+  const hb=$('#hintb');if(hb)hb.disabled=true;
+  save();checkAch();
+  const n=$('#next');n.onclick=()=>{if(last)finish();else{P.i++;renderTask();}};
+  setTimeout(()=>{n.scrollIntoView({behavior:'smooth',block:'center'});},60);
+  document.onkeydown=e=>{if(e.key==='Enter'&&document.activeElement.tagName!=='INPUT'&&$('#next')){e.preventDefault();$('#next').click();}};
+}
+function logRound(done,stars){if(!P||!P.res.length)return;H.logRound({app:APP,appName:'Redstone-Musikmaschine',world:P.world,worldName:P.name,boss:P.boss,won:P.boss?P.hearts>0:null,
+  right:P.res.filter(Boolean).length,total:P.res.length,planned:P.tasks.length,stars:stars,secs:Math.round(P.secs),hints:P.hints,done:done});}
+function finish(){
+  document.onkeydown=null;const total=P.tasks.length,right=P.res.filter(Boolean).length;
+  touchStreak();
+  let h='';
+  if(P.boss){
+    const won=P.hearts>0;
+    logRound(true,null);
+    if(won){S.stats.bossWins++;if(P.hearts===3)S.stats.bossPerfect++;gainXP(Math.round(100*P.mult.m));}
+    h=`<div class="panel result"><div class="boss-art">${bossSvg(won?0:3)}</div><h2>${won?'Der Wither-Dirigent verbeugt sich, dein Konzert war perfekt!':'Der Wither-Dirigent hat dich ausgebuht …'}</h2>
+     <p>${right} von ${P.res.length} richtig${won?' · <b style="color:var(--gold)">+100 XP</b>':''}</p>
+     <p class="muted">${won?'Stark! Das war fast schon Klassenarbeits-Niveau.':'Schau dir die Lösungswege nochmal an und trainiere die Welten, in denen es gehakt hat. Dann nochmal!'}</p>
+     <div class="row" style="justify-content:center"><button class="btn green" id="again">Nochmal kämpfen</button><button class="btn" id="tomap">Zur Karte</button></div></div>`;
+    if(won)confetti(90);
+  }else{
+    const st=right===total?3:right>=total-1?2:right>=Math.ceil(total*0.6)?1:0;
+    const prev=S.stars[P.world]||0;
+    S.stars[P.world]=Math.max(prev,st);S.plays[P.world]=(S.plays[P.world]||0)+1;
+    logRound(true,st);
+    if(st===3&&P.hints===0)S.stats.nohint++;
+    if(st)gainXP(Math.max(1,Math.round(st*10*P.mult.m)));
+    h=`<div class="panel result"><h2>${P.icon} ${P.name}: Runde beendet</h2><div class="bigstars">${[0,1,2].map(i=>i<st?'<span>★</span>':'<span class="off">★</span>').join('')}</div>
+     <p>${right} von ${total} richtig${st?` · <b style="color:var(--gold)">+${st*10} XP</b> Sternbonus`:''}${st>prev&&prev>0?' · neuer Rekord!':''}</p>
+     <p class="muted">${st===3?'Perfekt! Diese Station hast du im Griff.':st===2?'Fast perfekt. Noch eine Runde für den dritten Stern?':st===1?'Geschafft! Mit etwas Übung holst du mehr Sterne.':'Für einen Stern brauchst du '+Math.ceil(total*0.6)+' richtige. Versuch es gleich nochmal, die Aufgaben sind jedes Mal neu.'}</p>
+     <div class="row" style="justify-content:center"><button class="btn green" id="again">Neue Runde</button><button class="btn" id="tomap">Zur Karte</button></div></div>`;
+    if(st===3)confetti(70);
+  }
+  const wid=P.world;save();checkAch();view.innerHTML=h;window.scrollTo(0,0);
+  $('#again').onclick=()=>{wid==='boss'?startBoss():startWorld(wid);};$('#tomap').onclick=()=>{P=null;renderMap();};
+}
+
+/* ============ Erfolge ============ */
+function renderAch(){
+  const got=H.countApp(APP),G=H.get();
+  view.innerHTML=`<div class="panel"><h2>🏆 Erfolge: ${got} / ${ACH.length}</h2><p class="muted">Sterne gesamt: ${starsTotal()} / 24 · Beste Combo: ${S.stats.bestCombo} · Richtige Antworten: ${S.stats.correct}</p></div>
+  <div class="achs">${ACH.map(([id,ic,n,d])=>{const g=H.has(APP,id);return `<div class="ach ${g?'got':'locked'}"><div class="ai">${g?ic:'🔒'}</div><div><div class="an">${n}</div><div class="ad">${d}</div></div></div>`;}).join('')}</div>
+  <div class="panel" style="margin-top:22px"><h2>🌍 Meta-Erfolge (über alle Lern-Apps)</h2><p class="muted">Jede Lern-App hat ihren eigenen Rang und eigene Erfolge. Diese Meta-Erfolge sammelst du über alle Apps hinweg, im Lern-Hub steht deine ganze Trophäen-Vitrine.</p></div>
+  <div class="achs">${H.globalList().map(([id,ic,n,d,,hid])=>{const g=!!G.ach['hub:'+id];if(hid&&!g){ic='❓';n='???';d='Versteckter Erfolg. Wird später enthüllt …';}return `<div class="ach ${g?'got':'locked'}"><div class="ai">${g?ic:(hid?'❓':'🔒')}</div><div><div class="an">${n}</div><div class="ad">${d}</div></div></div>`;}).join('')}</div>`;
+}
+
+/* ============ Spickzettel ============ */
+function renderSheet(){
+  if(!S.stats.cheat){S.stats.cheat=1;save();checkAch();}
+  view.innerHTML=`<div class="panel"><h2>📜 Lernzettel Musik</h2><p>Alles aus deinem Musik-Ordner auf einen Blick.</p></div>
+  <div class="sheet">
+   <div class="card"><h3>Notenschlüssel</h3><p><b>Violinschlüssel</b> (G-Schlüssel): g' auf der 2. Linie, unterste Linie e'. <b>Bassschlüssel</b> (F-Schlüssel): f auf der 4. Linie, unterste Linie G. <b>Altschlüssel</b> (C-Schlüssel, Bratsche): c' auf der Mittellinie. Tonnamen: c d e f g a <b>h</b> c.</p></div>
+   <div class="card"><h3>Dreiklänge</h3><p>Grundton – Terz – Quinte. <b>Dur</b> 4+3 Halbtöne, <b>Moll</b> 3+4, <b>vermindert</b> 3+3, <b>übermäßig</b> 4+4.</p></div>
+   <div class="card"><h3>Umkehrungen</h3><p><b>Grundstellung</b> 1-3-5 (c-e-g) · <b>1. Umkehrung = Sextakkord</b> 3-5-1 (e-g-c) · <b>2. Umkehrung = Quartsextakkord</b> 5-1-3 (g-c-e).</p></div>
+   <div class="card"><h3>Quintenzirkel</h3><p>Kreuze: G D A E H Fis („Geh Du Alter Esel, Hole Fische“). b: F B Es As Des („Frische Brötchen Essen Asse“). Parallelen: C/a, G/e, D/h, A/fis, F/d, B/g, Es/c.</p></div>
+   <div class="card"><h3>Hauptdreiklänge</h3><p>T = I. Stufe, S = IV., D = V. Stufe. C: C–F–G · G: G–C–D · D: D–G–A · F: F–B–C · B: B–Es–F.</p></div>
+   <div class="card"><h3>Kadenz</h3><div class="f">T – S – D – T</div><p>Tonika = Zentrum, Dominante (rechts im Quintenzirkel) mit <b>Leitton</b> = starke Spannung, Subdominante (links) = weniger Spannung. Tonale Musik: ab ca. 1600 vorherrschend. 12-Ton-Musik: alle 12 Töne gleichberechtigt (atonal).</p></div>
+   <div class="card"><h3>Periode</h3><p>Phrase = 2 Takte · Halbsatz = 2 Phrasen = 4 Takte · <b>Periode</b> = Vordersatz (offen, „Frage“) + Nachsatz (geschlossen, „Antwort“) = 8 Takte. Klassik: Symmetrie und Kontrast (Mozart, Sinfonie g-Moll).</p></div>
+   <div class="card"><h3>Sonatenhauptsatzform</h3><p><b>I Exposition:</b> Hauptthema (Grundtonart), Seitenthema (Dominanttonart), Schlussteil · <b>II Durchführung:</b> Verarbeitung, andere Tonarten · <b>III Reprise:</b> Themen in der Grundtonart · <b>IV Coda:</b> Schluss.</p></div>
+   <div class="card"><h3>Beethoven</h3><p>1770–1827. 5. Sinfonie c-Moll, Skizzen ab ca. 1800, fertig 1808, „Schicksalssinfonie“, Motiv ta-ta-ta-taaa. <b>Heiligenstädter Testament</b> 1802 (31 Jahre): Verzweiflung über die beginnende Taubheit, Rückzug, Halt durch die Kunst und Geduld.</p></div>
+  </div>`;
+}
+
+/* ============ Spielstand ============ */
+function renderSave(){
+  let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify({v:2,app:APP,state:S,profil:H.exportData()}))));}catch(e){}
+  view.innerHTML=`<div class="panel"><h2>💾 Spielstand</h2>
+   <p>Name: <input class="in" id="nm2" maxlength="16" value="${(H.get().name||'').replace(/"/g,'&quot;')}" style="width:220px"> <button class="btn small green" id="nmsave">Speichern</button></p>
+   <p class="muted">Dein Fortschritt wird automatisch auf diesem Gerät gespeichert. Der Speichercode enthält diese App <b>und</b> dein Hub-Profil (Name, Serie, Trophäen-Vitrine, Meta-Erfolge). Für ein anderes Gerät oder zur Sicherheit kopierst du ihn und fügst ihn dort unter „Laden“ ein.</p>
+   <h3>Speichercode</h3><textarea class="code" id="code" readonly>${code}</textarea>
+   <div class="row" style="margin-top:8px"><button class="btn blue small" id="copy">📋 Kopieren</button><span id="copymsg" class="muted"></span></div>
+   <h3 style="margin-top:20px">Laden</h3><textarea class="code" id="imp" placeholder="Speichercode hier einfügen"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn green small" id="load">Laden</button><span id="loadmsg"></span></div>
+   <h3 style="margin-top:20px">Neu anfangen</h3><button class="btn red small" id="reset">Diese App zurücksetzen</button><div id="rsbox"></div></div>`;
+  $('#nmsave').onclick=()=>{H.setName($('#nm2').value.trim());updateHeader();};
+  $('#copy').onclick=()=>{const ta=$('#code');try{navigator.clipboard.writeText(ta.value).then(()=>$('#copymsg').textContent='Kopiert!',()=>{ta.select();$('#copymsg').textContent='Markiert, jetzt mit Strg+C kopieren.';});}catch(e){ta.select();$('#copymsg').textContent='Markiert, jetzt mit Strg+C kopieren.';}};
+  $('#load').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(o.v===2){H.importData(o.profil);S=merge(defState(),o.state);lastRank=rankIdx(S.xp);}else if(typeof o.xp==='number'){S=merge(defState(),o);migrate(true);}else throw 0;save();updateHeader();$('#loadmsg').textContent=' ✔ Geladen!';}catch(e){$('#loadmsg').textContent=' ✘ Der Code ist ungültig.';}};
+  $('#reset').onclick=()=>{$('#rsbox').innerHTML=`<div class="inline-confirm">Rang, Sterne und Erfolge dieser App löschen? (Meta-Erfolge im Hub bleiben erhalten.) <button class="btn red small" id="rsyes">Ja, löschen</button> <button class="btn small" id="rsno">Abbrechen</button></div>`;
+    $('#rsyes').onclick=()=>{S=defState();const G=H.get();Object.keys(G.ach).forEach(k=>{if(k.indexOf(APP+':')===0)delete G.ach[k];});H.importData(G);lastRank=0;save();registerApp();updateHeader();renderMap();};$('#rsno').onclick=()=>{$('#rsbox').innerHTML='';};};
+}
+
+/* ============ Start ============ */
+/* Alten Spielstand (vor dem gemeinsamen Profil) einmalig übernehmen */
+function migrate(force){const G=H.get();if(!force&&(S.migrated||!(S.xp>0)))return;
+  if(force||!G.xpByApp[APP]){G.xp+=S.xp;G.xpByApp[APP]=(G.xpByApp[APP]||0)+S.xp;}
+  if(S.name&&!G.name)G.name=S.name;
+  if(S.streak&&S.streak.days>(G.streak.days||0))G.streak=S.streak;
+  if(S.ach)ACH.forEach(([id,ic,n,d])=>{if(S.ach[id]&&!G.ach[APP+':'+id])G.ach[APP+':'+id]={t:S.ach[id],app:APP,icon:ic,name:n,desc:d};});
+  H.importData(G);S.migrated=true;save();}
+migrate(false);
+oreStrip();updateHeader();renderMap();checkAch();H.checkGlobal();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});});}
+</script>
+</body>
+</html>
