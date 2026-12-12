@@ -5,7 +5,7 @@
    Offline läuft alles normal weiter, abgeglichen wird beim nächsten Start mit Netz. */
 (function(){
   'use strict';
-  var PROJECT = '__PROJECT__';          // Firebase-Projekt-ID
+  var PROJECT = 'lernapps-bihler';          // Firebase-Projekt-ID
   var HUB = 'alex', PREFIX = 'ALEX';
   function tracked(k){ return k === 'lernhub_profil_v1' || ['chemieMinerKA1_v1','bioImmunEvo_v1','geoPlatten_v1','nwtWaerme_v1','nwtStatik_v1','geschNS_v1','musikKlassik_v1'].indexOf(k) >= 0; }
   var PROFILE_KEYS = ['lernhub_profil_v1'];
