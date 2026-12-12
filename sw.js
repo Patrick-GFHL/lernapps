@@ -2,10 +2,10 @@
 // Jede Seite wird unter IHRER EIGENEN Adresse zwischengespeichert (kein Umleiten aller Seiten auf index.html),
 // damit sich die einzelnen Lern-Apps nicht gegenseitig überschreiben.
 // Strategie: erst Netz (aktuelle Version), bei fehlendem Netz der gespeicherte Stand.
-const CACHE = 'lernhub-v27';
+const CACHE = 'lernhub-v28';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
-  './icon-180.png', './icon-192.png', './icon-512.png', './shared/profil.js', './eltern.html',
+  './icon-180.png', './icon-192.png', './icon-512.png', './shared/sync.js', './shared/sync-ui.js', './shared/profil.js', './eltern.html',
   './chemie-ka1/', './chemie-ka1/index.html', './bio-immun-evo/', './bio-immun-evo/index.html', './geo-plattentektonik/', './geo-plattentektonik/index.html', './nwt-waermelehre/', './nwt-waermelehre/index.html', './nwt-statik/', './nwt-statik/index.html', './gesch-ns/', './gesch-ns/index.html', './musik-klassik/', './musik-klassik/index.html'
 ];
 self.addEventListener('install', e => {

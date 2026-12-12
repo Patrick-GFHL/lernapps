@@ -64,9 +64,11 @@ a.app:hover{transform:translateY(-3px)}
   <h2 style="margin-top:22px">📚 Lern-Apps</h2>
   <div class="apps" id="apps"></div>
   <div class="panel" style="margin-top:22px"><h2 id="trtitle">🏆 Trophäensammlung</h2><div class="achs" id="trophies"></div></div>
+  <div class="panel" id="sync" style="display:none"></div>
   <p style="margin-top:24px"><a class="mini" href="eltern.html" style="text-decoration:none;display:inline-block">📊 Lernprotokoll</a></p>
   <p class="muted" style="font-size:15px;margin-top:24px">Tipp: Über „Teilen → Zum Home-Bildschirm“ (iPhone) oder „⋮ → App installieren“ (Android) wird der Lern-Hub zur App mit eigenem Icon und funktioniert auch offline.</p>
 </div>
+<script src="shared/sync.js"></script>
 <script src="shared/profil.js"></script>
 <script>
 /* Neue Lern-Apps hier eintragen: Ordner, Name, Icon, Beschreibung, localStorage-Schlüssel der App (für die Sterne) */
@@ -112,5 +114,7 @@ function renderTrophies(){
 renderProfile();renderApps();renderTrophies();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
+<script>window.SYNC_LABEL='Sync-Code';window.SYNC_EXAMPLE='ALEX-LUCHS-123456';</script>
+<script src="shared/sync-ui.js"></script>
 </body>
 </html>
