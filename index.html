@@ -57,10 +57,16 @@ a.app:hover{transform:translateY(-3px)}
 .ach.got{background:#2f3a28}.ach.locked .an{color:var(--muted)}
 .gs .bal{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:20px}.gs .bal b{color:#7fe3ff;font-size:24px}
 .gsbar{height:22px;background:#111;border:3px solid var(--line);position:relative;margin:10px 0}.gsbar>div{height:100%;background:linear-gradient(#9ff3ff,#3fb7d9);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
-.voucher{position:relative;margin:12px 0;padding:16px 18px;border:4px solid var(--line);background:linear-gradient(135deg,#ffd84a,#ff9f1c 55%,#e8562a);color:#1b1206;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.35)}
-.voucher .vt{font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.7}.voucher .vc{font-family:'Press Start 2P',monospace;font-size:18px;letter-spacing:3px;margin:8px 0}
-.voucher .vs{font-size:15px}.voucher.done{filter:grayscale(.9) brightness(.75)}.voucher .stamp{position:absolute;right:14px;top:12px;transform:rotate(-12deg);border:3px solid #8a0b0b;color:#8a0b0b;padding:2px 8px;font-weight:700;background:rgba(255,255,255,.6)}
-.voucher.neu{animation:vin .7s ease-out}@keyframes vin{0%{transform:scale(.5) rotate(-8deg);opacity:0}70%{transform:scale(1.06) rotate(1deg)}100%{transform:none;opacity:1}}
+.packrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.flip{width:170px;perspective:900px;cursor:pointer}.flip .in{position:relative;transition:transform .6s;transform-style:preserve-3d}.flip.open .in{transform:rotateY(180deg)}
+.flip .fr,.flip .bk{backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip .fr{transform:rotateY(180deg)}.flip .bk{position:absolute;inset:0}
+.cback{height:100%;border:4px solid var(--line);background:repeating-linear-gradient(45deg,#2a1f5c 0 12px,#33277a 12px 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 0 0 3px #7fe3ff}
+.cback .q{font-size:44px;filter:drop-shadow(0 0 8px #7fe3ff)}.cback .t{font-family:'Press Start 2P',monospace;font-size:9px;text-align:center;line-height:1.7;color:#cfefff}
+.flip.wobble .in{animation:wob .5s ease-in-out infinite alternate}@keyframes wob{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
+.tag{font-family:'Press Start 2P',monospace;font-size:9px;text-align:center;margin-top:6px;min-height:14px}.tag.neu{color:#8ff05a}.tag.dup{color:var(--muted)}.tag.leg{color:#ffc23d}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;justify-items:center;margin-top:10px}
+.eltabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.eltabs .mini.on{background:var(--green)}
+@media(max-width:600px){.packrow{zoom:.56;flex-wrap:nowrap;gap:10px}.album{grid-template-columns:repeat(2,1fr);zoom:.85}}
 </style>
 </head>
 <body>
@@ -76,6 +82,7 @@ a.app:hover{transform:translateY(-3px)}
   <p class="muted" style="font-size:15px;margin-top:24px">Tipp: Über „Teilen → Zum Home-Bildschirm“ (iPhone) oder „⋮ → App installieren“ (Android) wird der Lern-Hub zur App mit eigenem Icon und funktioniert auch offline.</p>
 </div>
 <script src="shared/sync.js"></script>
+<script src="shared/karten.js"></script>
 <script src="shared/profil.js"></script>
 <script>
 /* Neue Lern-Apps hier eintragen: Ordner, Name, Icon, Beschreibung, localStorage-Schlüssel der App (für die Sterne) */
@@ -110,24 +117,44 @@ function renderApps(){
   }).join('');
 }
 
-function fmtD(t){const d=new Date(t);return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();}
-function vHtml(g,neu){return `<div class="voucher ${g.eingeloest?'done':''} ${neu?'neu':''}">${g.eingeloest?`<div class="stamp">EINGELÖST ${fmtD(g.eingeloest)}</div>`:''}
-  <div class="vt">🎴 GUTSCHEIN</div><div style="font-weight:700;font-size:19px;margin-top:4px">1 echtes Pokémon-Booster-Pack</div>
-  <div class="vc">${g.id}</div><div class="vs">Verdient am ${fmtD(g.t)} · ${g.runden} Lernrunden seit dem letzten Gutschein</div>
-  ${g.eingeloest?'':`<div style="margin-top:10px"><button class="mini" data-ein="${g.id}">✔ Papa: als eingelöst markieren</button></div>`}</div>`;}
-function renderGS(neuId){
-  const P=H.GUTSCHEIN_PREIS,c=H.coins(),L=H.gutscheine(),open=L.filter(g=>!g.eingeloest),done=L.filter(g=>g.eingeloest).reverse();
-  const pct=Math.min(100,Math.round(c/P*100));
-  document.getElementById('gs').innerHTML=`<h2>🎴 Booster-Gutscheine</h2>
+const MK=window.MonsterKarten;document.head.insertAdjacentHTML('beforeend','<style>'+MK.CSS+'</style>');
+const LISTE=MK.KARTEN.map(k=>[k[0],k[1],k[2],k[3]]);let albumEl='alle',albumOpen=false,lastPack=null;
+function renderGS(){
+  const P=H.PACK_PREIS,c=H.coins(),K=H.karten(),have=MK.KARTEN.filter(k=>K.karten[k[0]]>0).length,gl=Object.keys(K.glitzer).length;
+  const pct=Math.min(100,Math.round(c/P*100)),packs=Math.floor(c/P);
+  let h=`<h2>🎴 Monster-Booster</h2>
    <div class="bal"><span>💎 Diamanten: <b>${c}</b></span><span class="muted" style="font-size:15px">1 💎 pro ${H.XP_PRO_DIAMANT} XP aus allen Apps</span></div>
-   <div class="gsbar"><div style="width:${pct}%"></div><div class="xptxt">${Math.min(c,P)} / ${P} 💎 bis zum nächsten Gutschein</div></div>
-   ${c>=P?`<button class="mini green" id="buy" style="font-size:18px;padding:8px 14px">🎴 Gutschein holen (${P} 💎)</button>`:`<p class="muted" style="font-size:15px;margin:4px 0">Noch ${P-c} 💎. Jede Lernrunde bringt dich näher an ein echtes Booster-Pack.</p>`}
-   <div id="vlist">${open.map(g=>vHtml(g,g.id===neuId)).join('')}</div>
-   ${open.length?'<p class="muted" style="font-size:15px">Zeig den Gutschein Papa. Wenn du dein Pack bekommen hast, markiert er ihn als eingelöst.</p>':''}
-   ${done.length?`<details style="margin-top:10px"><summary class="muted" style="cursor:pointer">Eingelöste Gutscheine (${done.length})</summary>${done.map(g=>vHtml(g)).join('')}</details>`:''}`;
-  const b=document.getElementById('buy');if(b)b.onclick=()=>{const g=H.buyGutschein();if(g){renderGS(g.id);setTimeout(()=>document.querySelector('.voucher.neu')?.scrollIntoView({behavior:'smooth',block:'center'}),100);}};
-  document.querySelectorAll('[data-ein]').forEach(x=>x.onclick=()=>{const id=x.dataset.ein;x.outerHTML=`<span>Wirklich eingelöst? Das Pack wurde übergeben. </span><button class="mini green" data-ok="${id}">Ja</button> <button class="mini" data-no="1">Nein</button>`;
-    document.querySelector(`[data-ok="${id}"]`).onclick=()=>{H.einloesen(id);renderGS();};document.querySelector('[data-no]').onclick=()=>renderGS();});
+   <div class="gsbar"><div style="width:${pct}%"></div><div class="xptxt">${c>=P?`Genug für ${packs} Booster!`:`${c} / ${P} 💎 bis zum nächsten Booster`}</div></div>
+   <div class="row" style="flex-wrap:wrap;gap:10px">${c>=P?`<button class="mini green" id="buy" style="font-size:18px;padding:8px 14px">🎴 Booster öffnen (${P} 💎)</button>`:`<span class="muted" style="font-size:15px">Noch ${P-c} 💎 bis zum nächsten Booster. Jede Lernrunde zählt.</span>`}
+   <button class="mini" id="alb">📖 Album: ${have} / ${MK.KARTEN.length}${gl?` · ✨ ${gl}`:''}</button></div>
+   <p class="muted" style="font-size:14px;margin:8px 0 0">3 Karten pro Booster, die dritte ist mindestens selten. Spätestens nach ${H.PITY_LEG} Boostern kommt eine legendäre Karte (noch ${Math.max(1,H.PITY_LEG-K.pity)}). Doppelte geben Diamanten zurück.</p>
+   <div id="pack"></div><div id="album"></div>`;
+  document.getElementById('gs').innerHTML=h;
+  const b=document.getElementById('buy');if(b)b.onclick=openPack;
+  document.getElementById('alb').onclick=()=>{albumOpen=!albumOpen;renderAlbum();};
+  if(lastPack)showPack(lastPack,true);renderAlbum();
+}
+function openPack(){const r=H.openPack(LISTE);if(!r)return;lastPack=null;renderGS();showPack(r,false);document.getElementById('pack').scrollIntoView({behavior:'smooth',block:'center'});}
+function showPack(r,allOpen){
+  const box=document.getElementById('pack');let opened=allOpen?3:0;
+  box.innerHTML=`<div class="packrow">${r.map((x,i)=>`<div><div class="flip ${allOpen?'open':'wobble'}" data-i="${i}"><div class="in"><div class="fr">${MK.cardHTML(x.id,{shiny:x.shiny})}</div><div class="bk"><div class="cback"><div class="q">💎</div><div class="t">LERN-HUB<br>MONSTER</div><div class="t" style="font-size:7px;opacity:.8">Tippen zum Aufdecken</div></div></div></div></div><div class="tag" id="tg${i}"></div></div>`).join('')}</div><div id="packsum" style="text-align:center"></div>`;
+  const tag=(x,i)=>{const t=document.getElementById('tg'+i);if(x.neuGl&&!x.neu){t.className='tag leg';t.textContent='✨ NEUE GLITZERKARTE';}else if(x.neu){t.className='tag '+(x.r==='l'?'leg':'neu');t.textContent=x.r==='l'?'★ LEGENDÄR · NEU!':'NEU!';}else{t.className='tag dup';t.textContent=`doppelt · +${x.back} 💎`;}};
+  const done=()=>{const back=r.reduce((s,x)=>s+x.back,0),nn=r.filter(x=>x.neu).length;
+    document.getElementById('packsum').innerHTML=`<p>${nn?`<b>${nn} neue ${nn===1?'Karte':'Karten'}</b> für dein Album!`:'Diesmal nur doppelte.'}${back?` Rückgabe: +${back} 💎.`:''}</p>${H.coins()>=H.PACK_PREIS?`<button class="mini green" id="again">🎴 Noch einen Booster (${H.PACK_PREIS} 💎)</button>`:''}`;
+    lastPack=r;const a=document.getElementById('again');if(a)a.onclick=openPack;
+    const bal=document.querySelector('.gs .bal b');if(bal)bal.textContent=H.coins();};
+  box.querySelectorAll('.flip').forEach(f=>{const i=+f.dataset.i;if(allOpen){tag(r[i],i);return;}
+    f.onclick=()=>{if(f.classList.contains('open'))return;f.classList.remove('wobble');f.classList.add('open');setTimeout(()=>{tag(r[i],i);if(r[i].r==='l'||r[i].r==='e'||r[i].shiny)try{confetti&&confetti(r[i].r==='l'?120:50);}catch(e){}},350);if(++opened===3)setTimeout(done,500);};});
+  if(allOpen)done();
+}
+function renderAlbum(){
+  const el=document.getElementById('album');if(!el)return;if(!albumOpen){el.innerHTML='';return;}
+  const K=H.karten(),E=MK.EL;
+  const list=MK.KARTEN.filter(k=>albumEl==='alle'||k[2]===albumEl);
+  el.innerHTML=`<h2 style="margin-top:18px">📖 Sammelalbum</h2><div class="eltabs"><button class="mini ${albumEl==='alle'?'on':''}" data-el="alle">Alle</button>${Object.keys(E).map(k=>{const n=MK.KARTEN.filter(x=>x[2]===k),hv=n.filter(x=>K.karten[x[0]]>0).length;return `<button class="mini ${albumEl===k?'on':''}" data-el="${k}">${E[k].i} ${hv}/${n.length}</button>`;}).join('')}</div>
+   <div class="album">${list.map(k=>{const n=K.karten[k[0]]||0;if(!n)return `<div class="mk leer r-${k[3]}" style="--a:#444;--b:#222;--c:#666;--rc:#333"><div class="mk-top"><span class="mk-n">???</span><span class="mk-el">${E[k[2]].i}</span></div><div class="mk-art">${MK.art(k[0])}</div><div class="mk-stats"><span>⚔️ ?</span><span>🛡️ ?</span></div><div class="mk-txt">Noch nicht gefunden.</div><div class="mk-bot"><span>${MK.RAR[k[3]].g} ${MK.RAR[k[3]].n}</span></div></div>`;
+     return MK.cardHTML(k[0],{shiny:!!K.glitzer[k[0]],count:n});}).join('')}</div>`;
+  el.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{albumEl=b.dataset.el;renderAlbum();});
 }
 function renderTrophies(){
   const appName=id=>id==='hub'?'Hub':((APPS.find(a=>a.id===id)||{}).name||id);

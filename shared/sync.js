@@ -99,6 +99,9 @@
     if(L.pity !== undefined || R.pity !== undefined) o.pity = Math.min(L.pity||0, R.pity||0);
     if(L.coinsByApp || R.coinsByApp) o.coinsByApp = maxMap(L.coinsByApp, R.coinsByApp);
     if(L.coinRest !== undefined || R.coinRest !== undefined) o.coinRest = Math.max(L.coinRest||0, R.coinRest||0);
+    if(L.karten || R.karten) o.karten = maxMap(L.karten, R.karten);
+    if(L.glitzer || R.glitzer) o.glitzer = maxMap(L.glitzer, R.glitzer);
+    if(L.packs !== undefined || R.packs !== undefined) o.packs = Math.max(L.packs||0, R.packs||0);
     if(L.gutscheine || R.gutscheine){ var gm = {}; (R.gutscheine||[]).concat(L.gutscheine||[]).forEach(function(g){ var x = gm[g.id]; if(!x) gm[g.id] = g; else if((g.eingeloest||0) > (x.eingeloest||0)) gm[g.id] = g; });
       o.gutscheine = Object.keys(gm).map(function(k){ return gm[k]; }).sort(function(a,b){ return a.t - b.t; }); }
     o.ach = {}; [R.ach||{}, L.ach||{}].forEach(function(m){ for(var k in m) if(!o.ach[k] || (m[k].t||0) < (o.ach[k].t||0)) o.ach[k] = m[k]; });

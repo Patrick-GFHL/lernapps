@@ -9,12 +9,15 @@
   /* Letzter Schultag je Klassenstufe (Baden-Württemberg). Ab diesem Tag kann der versteckte Erfolg
      „Klasse X abgeschlossen“ freigeschaltet werden. Für ein neues Schuljahr einfach eine Zeile ergänzen. */
   var SCHULJAHRESENDE = { 9: '2027-07-28' };
-  function def(){ return {name:'', xp:0, xpByApp:{}, streak:{last:'',days:0}, ach:{}, apps:{}, log:[], coins:0, coinRest:0, gutscheine:[]}; }
+  function def(){ return {name:'', xp:0, xpByApp:{}, streak:{last:'',days:0}, ach:{}, apps:{}, log:[], coins:0, coinRest:0, karten:{}, glitzer:{}, pity:0, packs:0}; }
   /* Diamanten: 1 💎 pro 10 XP (XP sind schon durch die Anti-Farming-Bremse gewichtet).
-     Ein Booster-Gutschein kostet GUTSCHEIN_PREIS 💎 und wird bei Papa gegen ein echtes Booster-Pack eingelöst.
-     Richtwert: ca. 3–4 Runden an 4 Lerntagen pro Woche → etwa alle 2 Wochen ein Gutschein. */
-  var XP_PRO_DIAMANT = 10, GUTSCHEIN_PREIS = 250;
-  function farmCoins(){ if(typeof P.coins !== 'number') P.coins = 0; if(typeof P.coinRest !== 'number') P.coinRest = 0; if(!Array.isArray(P.gutscheine)) P.gutscheine = []; }
+     Diamanten kauft man Monster-Booster (3 Karten). Fair: 3. Karte mindestens selten, spätestens nach
+     PITY_LEG Boostern eine legendäre Karte, doppelte Karten geben Diamanten zurück. */
+  var XP_PRO_DIAMANT = 10, PACK_PREIS = 50, PITY_LEG = 12, GLITZER = 0.06;
+  var W12 = {c:58, r:28, e:11, l:3}, W3 = {r:68, e:24, l:8}, BACK = {c:3, r:8, e:20, l:50};
+  function farmCoins(){ if(typeof P.coins !== 'number') P.coins = 0; if(typeof P.coinRest !== 'number') P.coinRest = 0;
+    if(!P.karten) P.karten = {}; if(!P.glitzer) P.glitzer = {}; if(typeof P.pity !== 'number') P.pity = 0; if(typeof P.packs !== 'number') P.packs = 0; }
+  function roll(w){ var x = Math.random()*100, s = 0; for(var k in w){ s += w[k]; if(x < s) return k; } return Object.keys(w)[0]; }
   function load(){
     try{ var r = localStorage.getItem(KEY); if(r){ var o = JSON.parse(r); var d = def(); for(var k in o) d[k] = o[k]; if(!d.apps) d.apps = {}; if(!d.log) d.log = []; return d; } }catch(e){}
     return def();
@@ -114,17 +117,29 @@
     registerApp: function(info){ var a = P.apps[info.id] || {}; for(var k in info) a[k] = info[k]; P.apps[info.id] = a; save(); checkGlobal(); },
     addXP: function(app, n){ P.xp += n; P.xpByApp[app] = (P.xpByApp[app]||0) + n; farmCoins(); if(n > 0){ P.coinRest += n; var c = Math.floor(P.coinRest / XP_PRO_DIAMANT); P.coins += c; P.coinRest -= c * XP_PRO_DIAMANT; } save(); checkGlobal(); },
     coins: function(){ farmCoins(); return P.coins; },
-    GUTSCHEIN_PREIS: GUTSCHEIN_PREIS, XP_PRO_DIAMANT: XP_PRO_DIAMANT,
-    gutscheine: function(){ farmCoins(); return P.gutscheine.slice(); },
-    buyGutschein: function(){
-      farmCoins(); if(P.coins < GUTSCHEIN_PREIS) return null;
-      var last = P.gutscheine.length ? P.gutscheine[P.gutscheine.length-1].t : 0;
-      var runden = P.log.filter(function(e){ return (e.t||0) > last; }).length;
-      var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', id = '', r = new Uint32Array(6); crypto.getRandomValues(r);
-      for(var i = 0; i < 6; i++) id += A[r[i] % A.length];
-      P.coins -= GUTSCHEIN_PREIS; var g = {id:id, t:Date.now(), eingeloest:0, runden:runden}; P.gutscheine.push(g); save(); return g;
+    PACK_PREIS: PACK_PREIS, XP_PRO_DIAMANT: XP_PRO_DIAMANT, PITY_LEG: PITY_LEG, BACK: BACK,
+    karten: function(){ farmCoins(); return {karten:P.karten, glitzer:P.glitzer, pity:P.pity, packs:P.packs}; },
+    /* liste: [[id, name, element, seltenheit], ...] */
+    openPack: function(liste){
+      farmCoins(); if(P.coins < PACK_PREIS) return null;
+      P.coins -= PACK_PREIS; P.packs++; P.pity++;
+      var out = [], im = {};
+      for(var i = 0; i < 3; i++){
+        var r = i < 2 ? roll(W12) : roll(W3);
+        if(i === 2 && P.pity >= PITY_LEG && !out.some(function(o){ return o.r === 'l'; })) r = 'l';
+        if(r === 'l') P.pity = 0;
+        var pool = liste.filter(function(k){ return k[3] === r && !im[k[0]]; });
+        if(r === 'e' || r === 'l'){ var fehlt = pool.filter(function(k){ return !(P.karten[k[0]] > 0); }); if(fehlt.length) pool = fehlt; }  /* epische/legendäre: zuerst fehlende */
+        var id = pool[Math.floor(Math.random()*pool.length)][0];
+        if((P.karten[id]||0) > 0){ var id2 = pool[Math.floor(Math.random()*pool.length)][0]; if(!(P.karten[id2] > 0)) id = id2; }  /* zweite Chance auf eine neue Karte */
+        im[id] = 1;
+        var neu = !(P.karten[id] > 0), shiny = Math.random() < GLITZER, neuGl = shiny && !P.glitzer[id];
+        P.karten[id] = (P.karten[id]||0) + 1; if(shiny) P.glitzer[id] = 1;
+        var back = (neu || neuGl) ? 0 : BACK[r]; P.coins += back;
+        out.push({id:id, r:r, neu:neu, shiny:shiny, neuGl:neuGl, back:back});
+      }
+      save(); return out;
     },
-    einloesen: function(id){ farmCoins(); var g = P.gutscheine.filter(function(x){ return x.id === id; })[0]; if(!g || g.eingeloest) return false; g.eingeloest = Date.now(); save(); return true; },
     touchStreak: function(){
       var t = day(); if(P.streak.last === t) return;
       var y = new Date(); y.setDate(y.getDate()-1);
