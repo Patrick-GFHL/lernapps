@@ -55,12 +55,19 @@ a.app:hover{transform:translateY(-3px)}
 .ach .an{font-weight:700;font-size:17px}.ach .ad{font-size:14px;color:var(--muted);line-height:1.3}
 .ach .from{font-size:12px;color:var(--gold)}
 .ach.got{background:#2f3a28}.ach.locked .an{color:var(--muted)}
+.gs .bal{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:20px}.gs .bal b{color:#7fe3ff;font-size:24px}
+.gsbar{height:22px;background:#111;border:3px solid var(--line);position:relative;margin:10px 0}.gsbar>div{height:100%;background:linear-gradient(#9ff3ff,#3fb7d9);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.voucher{position:relative;margin:12px 0;padding:16px 18px;border:4px solid var(--line);background:linear-gradient(135deg,#ffd84a,#ff9f1c 55%,#e8562a);color:#1b1206;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.35)}
+.voucher .vt{font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.7}.voucher .vc{font-family:'Press Start 2P',monospace;font-size:18px;letter-spacing:3px;margin:8px 0}
+.voucher .vs{font-size:15px}.voucher.done{filter:grayscale(.9) brightness(.75)}.voucher .stamp{position:absolute;right:14px;top:12px;transform:rotate(-12deg);border:3px solid #8a0b0b;color:#8a0b0b;padding:2px 8px;font-weight:700;background:rgba(255,255,255,.6)}
+.voucher.neu{animation:vin .7s ease-out}@keyframes vin{0%{transform:scale(.5) rotate(-8deg);opacity:0}70%{transform:scale(1.06) rotate(1deg)}100%{transform:none;opacity:1}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><img class="logo" src="icon-192.png" alt=""><h1>Lern-Hub</h1></div>
   <div class="panel" id="prof"></div>
+  <div class="panel gs" id="gs"></div>
   <h2 style="margin-top:22px">📚 Lern-Apps</h2>
   <div class="apps" id="apps"></div>
   <div class="panel" style="margin-top:22px"><h2 id="trtitle">🏆 Trophäensammlung</h2><div class="achs" id="trophies"></div></div>
@@ -102,6 +109,26 @@ function renderApps(){
     return `<a class="app" href="${a.dir}"><div class="ic">${a.icon}</div><div><div class="nm">${a.name}</div><div class="sub">${a.sub}</div><div class="prog">${p}</div>${a.isNew?'<span class="badge">NEU</span>':''}</div></a>`;
   }).join('');
 }
+
+function fmtD(t){const d=new Date(t);return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();}
+function vHtml(g,neu){return `<div class="voucher ${g.eingeloest?'done':''} ${neu?'neu':''}">${g.eingeloest?`<div class="stamp">EINGELÖST ${fmtD(g.eingeloest)}</div>`:''}
+  <div class="vt">🎴 GUTSCHEIN</div><div style="font-weight:700;font-size:19px;margin-top:4px">1 echtes Pokémon-Booster-Pack</div>
+  <div class="vc">${g.id}</div><div class="vs">Verdient am ${fmtD(g.t)} · ${g.runden} Lernrunden seit dem letzten Gutschein</div>
+  ${g.eingeloest?'':`<div style="margin-top:10px"><button class="mini" data-ein="${g.id}">✔ Papa: als eingelöst markieren</button></div>`}</div>`;}
+function renderGS(neuId){
+  const P=H.GUTSCHEIN_PREIS,c=H.coins(),L=H.gutscheine(),open=L.filter(g=>!g.eingeloest),done=L.filter(g=>g.eingeloest).reverse();
+  const pct=Math.min(100,Math.round(c/P*100));
+  document.getElementById('gs').innerHTML=`<h2>🎴 Booster-Gutscheine</h2>
+   <div class="bal"><span>💎 Diamanten: <b>${c}</b></span><span class="muted" style="font-size:15px">1 💎 pro ${H.XP_PRO_DIAMANT} XP aus allen Apps</span></div>
+   <div class="gsbar"><div style="width:${pct}%"></div><div class="xptxt">${Math.min(c,P)} / ${P} 💎 bis zum nächsten Gutschein</div></div>
+   ${c>=P?`<button class="mini green" id="buy" style="font-size:18px;padding:8px 14px">🎴 Gutschein holen (${P} 💎)</button>`:`<p class="muted" style="font-size:15px;margin:4px 0">Noch ${P-c} 💎. Jede Lernrunde bringt dich näher an ein echtes Booster-Pack.</p>`}
+   <div id="vlist">${open.map(g=>vHtml(g,g.id===neuId)).join('')}</div>
+   ${open.length?'<p class="muted" style="font-size:15px">Zeig den Gutschein Papa. Wenn du dein Pack bekommen hast, markiert er ihn als eingelöst.</p>':''}
+   ${done.length?`<details style="margin-top:10px"><summary class="muted" style="cursor:pointer">Eingelöste Gutscheine (${done.length})</summary>${done.map(g=>vHtml(g)).join('')}</details>`:''}`;
+  const b=document.getElementById('buy');if(b)b.onclick=()=>{const g=H.buyGutschein();if(g){renderGS(g.id);setTimeout(()=>document.querySelector('.voucher.neu')?.scrollIntoView({behavior:'smooth',block:'center'}),100);}};
+  document.querySelectorAll('[data-ein]').forEach(x=>x.onclick=()=>{const id=x.dataset.ein;x.outerHTML=`<span>Wirklich eingelöst? Das Pack wurde übergeben. </span><button class="mini green" data-ok="${id}">Ja</button> <button class="mini" data-no="1">Nein</button>`;
+    document.querySelector(`[data-ok="${id}"]`).onclick=()=>{H.einloesen(id);renderGS();};document.querySelector('[data-no]').onclick=()=>renderGS();});
+}
 function renderTrophies(){
   const appName=id=>id==='hub'?'Hub':((APPS.find(a=>a.id===id)||{}).name||id);
   const got=Object.values(G.ach).sort((a,b)=>b.t-a.t);
@@ -111,7 +138,7 @@ function renderTrophies(){
     lockedGlobal.map(g=>g[5]?`<div class="ach locked"><div class="ai">❓</div><div><div class="an">???</div><div class="ad">Versteckter Erfolg. Wird später enthüllt …</div><div class="from">Hub</div></div></div>`:`<div class="ach locked"><div class="ai">🔒</div><div><div class="an">${g[2]}</div><div class="ad">${g[3]}</div><div class="from">Hub</div></div></div>`).join('')+
     (got.length?'':'<p class="muted">Noch keine Trophäen. Starte eine Lern-App!</p>');
 }
-renderProfile();renderApps();renderTrophies();
+renderProfile();renderApps();renderTrophies();renderGS();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
 <script>window.SYNC_LABEL='Sync-Code';window.SYNC_EXAMPLE='ALEX-LUCHS-123456';</script>

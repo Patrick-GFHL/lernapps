@@ -9,7 +9,12 @@
   /* Letzter Schultag je Klassenstufe (Baden-Württemberg). Ab diesem Tag kann der versteckte Erfolg
      „Klasse X abgeschlossen“ freigeschaltet werden. Für ein neues Schuljahr einfach eine Zeile ergänzen. */
   var SCHULJAHRESENDE = { 9: '2027-07-28' };
-  function def(){ return {name:'', xp:0, xpByApp:{}, streak:{last:'',days:0}, ach:{}, apps:{}, log:[]}; }
+  function def(){ return {name:'', xp:0, xpByApp:{}, streak:{last:'',days:0}, ach:{}, apps:{}, log:[], coins:0, coinRest:0, gutscheine:[]}; }
+  /* Diamanten: 1 💎 pro 10 XP (XP sind schon durch die Anti-Farming-Bremse gewichtet).
+     Ein Booster-Gutschein kostet GUTSCHEIN_PREIS 💎 und wird bei Papa gegen ein echtes Booster-Pack eingelöst.
+     Richtwert: ca. 3–4 Runden an 4 Lerntagen pro Woche → etwa alle 2 Wochen ein Gutschein. */
+  var XP_PRO_DIAMANT = 10, GUTSCHEIN_PREIS = 250;
+  function farmCoins(){ if(typeof P.coins !== 'number') P.coins = 0; if(typeof P.coinRest !== 'number') P.coinRest = 0; if(!Array.isArray(P.gutscheine)) P.gutscheine = []; }
   function load(){
     try{ var r = localStorage.getItem(KEY); if(r){ var o = JSON.parse(r); var d = def(); for(var k in o) d[k] = o[k]; if(!d.apps) d.apps = {}; if(!d.log) d.log = []; return d; } }catch(e){}
     return def();
@@ -107,7 +112,19 @@
     setName: function(n){ P.name = n; save(); },
     /* Jede App meldet sich an: {id, name, icon, fach, klasse, achTotal, maxStars, stars} */
     registerApp: function(info){ var a = P.apps[info.id] || {}; for(var k in info) a[k] = info[k]; P.apps[info.id] = a; save(); checkGlobal(); },
-    addXP: function(app, n){ P.xp += n; P.xpByApp[app] = (P.xpByApp[app]||0) + n; save(); checkGlobal(); },
+    addXP: function(app, n){ P.xp += n; P.xpByApp[app] = (P.xpByApp[app]||0) + n; farmCoins(); if(n > 0){ P.coinRest += n; var c = Math.floor(P.coinRest / XP_PRO_DIAMANT); P.coins += c; P.coinRest -= c * XP_PRO_DIAMANT; } save(); checkGlobal(); },
+    coins: function(){ farmCoins(); return P.coins; },
+    GUTSCHEIN_PREIS: GUTSCHEIN_PREIS, XP_PRO_DIAMANT: XP_PRO_DIAMANT,
+    gutscheine: function(){ farmCoins(); return P.gutscheine.slice(); },
+    buyGutschein: function(){
+      farmCoins(); if(P.coins < GUTSCHEIN_PREIS) return null;
+      var last = P.gutscheine.length ? P.gutscheine[P.gutscheine.length-1].t : 0;
+      var runden = P.log.filter(function(e){ return (e.t||0) > last; }).length;
+      var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', id = '', r = new Uint32Array(6); crypto.getRandomValues(r);
+      for(var i = 0; i < 6; i++) id += A[r[i] % A.length];
+      P.coins -= GUTSCHEIN_PREIS; var g = {id:id, t:Date.now(), eingeloest:0, runden:runden}; P.gutscheine.push(g); save(); return g;
+    },
+    einloesen: function(id){ farmCoins(); var g = P.gutscheine.filter(function(x){ return x.id === id; })[0]; if(!g || g.eingeloest) return false; g.eingeloest = Date.now(); save(); return true; },
     touchStreak: function(){
       var t = day(); if(P.streak.last === t) return;
       var y = new Date(); y.setDate(y.getDate()-1);
