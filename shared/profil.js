@@ -10,15 +10,10 @@
      „Klasse X abgeschlossen“ freigeschaltet werden. Für ein neues Schuljahr einfach eine Zeile ergänzen. */
   var SCHULJAHRESENDE = { 9: '2027-07-28' };
 
-  /* ---------- Erledigte Arbeiten: Übungsmodus ohne Belohnung (Schalter im Eltern-Bereich, mit Eltern-PIN) ---------- */
-  /* Von Claude eingetragene Sperren, nach Version nummeriert. Jede neue Version wird auf jedem Gerät einmal übernommen;
-     danach gilt der Schalter im Eltern-Bereich. Neue Sperre: neue Nummer anhängen, z. B. 2:['bnt']. */
-  var SPERR_LISTE = {1:['chemie-ka1', 'bio-immun-evo', 'geo-plattentektonik', 'nwt-waermelehre', 'nwt-statik', 'gesch-ns', 'musik-klassik']};
-  function sperrInit(){ if(!P.gesperrt) P.gesperrt = {}; var v = P.sperrVersion || (P.sperrInit ? 1 : 0), neu = false;
-    Object.keys(SPERR_LISTE).map(Number).sort(function(a,b){ return a-b; }).forEach(function(n){ if(n > v){ SPERR_LISTE[n].forEach(function(a){ P.gesperrt[a] = 1; }); v = n; neu = true; } });
-    if(neu || !P.sperrInit){ P.sperrVersion = v; P.sperrInit = 1; save(); } }
-  function isLocked(app){ sperrInit(); return !!P.gesperrt[app]; }
-  function hashPin(pin){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode('lernhub-eltern:' + pin)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
+  /* ---------- Erledigte Arbeiten: Übungsmodus ohne Belohnung ----------
+     Wird nur hier im Code gepflegt (Patrick sagt im Chat Bescheid, welche Arbeit geschrieben ist). */
+  var GESPERRT = ['chemie-ka1', 'bio-immun-evo', 'geo-plattentektonik', 'nwt-waermelehre', 'nwt-statik', 'gesch-ns', 'musik-klassik'];
+  function isLocked(app){ return GESPERRT.indexOf(app) >= 0; }
   function lockBanner(app){ if(!isLocked(app) || document.getElementById('lockban')) return;
     var f = function(){ if(document.getElementById('lockban')) return; document.body.insertAdjacentHTML('afterbegin', '<div id="lockban" style="position:sticky;top:0;z-index:60;background:#2b6cb0;color:#fff;padding:8px 12px;font:600 15px system-ui,sans-serif;text-align:center;border-bottom:3px solid #163d66">📘 Übungsmodus: Diese Arbeit ist schon geschrieben. Üben geht weiter, aber hier gibt es keine Diamanten mehr.</div>'); };
     if(document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
@@ -168,11 +163,7 @@
     getLog: function(){ return P.log.slice(); },
     peekMult: peekMult, roundMult: roundMult,
     isLocked: isLocked,
-    gesperrt: function(){ sperrInit(); return Object.assign({}, P.gesperrt); },
-    setLocked: function(app, on){ sperrInit(); if(on) P.gesperrt[app] = 1; else delete P.gesperrt[app]; save(); },
-    hasPin: function(){ return !!P.elternPin; },
-    setPin: function(pin){ return hashPin(pin).then(function(h){ P.elternPin = h; save(); }); },
-    checkPin: function(pin){ return hashPin(pin).then(function(h){ return h === P.elternPin; }); },
+    gesperrt: function(){ return GESPERRT.slice(); },
     countApp: achOf,
     checkGlobal: checkGlobal,
     exportData: function(){ return JSON.parse(JSON.stringify(P)); },
