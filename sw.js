@@ -2,7 +2,7 @@
 // Jede Seite wird unter IHRER EIGENEN Adresse zwischengespeichert (kein Umleiten aller Seiten auf index.html),
 // damit sich die einzelnen Lern-Apps nicht gegenseitig überschreiben.
 // Strategie: erst Netz (aktuelle Version), bei fehlendem Netz der gespeicherte Stand.
-const CACHE = 'lernhub-v30';
+const CACHE = 'lernhub-v31';
 const FILES = [
   './', './index.html', './manifest.webmanifest',
   './icon-180.png', './icon-192.png', './icon-512.png', './shared/sync.js', './shared/sync-ui.js', './shared/karten.js', './shared/profil.js', './eltern.html',
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const res = await fetch(req);
+      const res = await fetch(req, { cache: 'no-cache' });  // immer beim Server nachfragen (sonst bis zu 10 Min. alte Version)
       if (res && res.ok) cache.put(req, res.clone());
       return res;
     } catch (err) {
