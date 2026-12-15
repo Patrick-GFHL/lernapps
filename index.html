@@ -111,10 +111,11 @@ function renderProfile(){
     const ok=()=>{H.setName(document.getElementById('nm').value.trim());renderProfile();};document.getElementById('ok').onclick=ok;document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')ok();};document.getElementById('nm').focus();};
 }
 function renderApps(){
-  document.getElementById('apps').innerHTML=APPS.map(a=>{
+  const SORT=APPS.slice().sort((x,y)=>(H.isLocked(x.id)?1:0)-(H.isLocked(y.id)?1:0));
+  document.getElementById('apps').innerHTML=SORT.map(a=>{
     const s=read(a.key);const st=s?Object.values(s.stars||{}).reduce((x,y)=>x+y,0):0;const info=G.apps[a.id];
     const p=info?`★ ${st}${a.maxStars?' / '+a.maxStars:''} · 🏆 ${H.countApp(a.id)} / ${info.achTotal}`:'Noch nicht gespielt';
-    return `<a class="app" href="${a.dir}"><div class="ic">${a.icon}</div><div><div class="nm">${a.name}</div><div class="sub">${a.sub}</div><div class="prog">${p}</div>${a.isNew?'<span class="badge">NEU</span>':''}</div></a>`;
+    return `<a class="app" href="${a.dir}" style="${H.isLocked(a.id)?'opacity:.6':''}"><div class="ic">${a.icon}</div><div><div class="nm">${a.name}</div><div class="sub">${a.sub}</div><div class="prog">${p}</div>${H.isLocked(a.id)?'<span class="badge" style="background:#2b6cb0;color:#fff">✔ Arbeit geschrieben · nur Üben</span>':a.isNew?'<span class="badge">NEU</span>':''}</div></a>`;
   }).join('');
 }
 

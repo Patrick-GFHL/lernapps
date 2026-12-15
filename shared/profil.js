@@ -9,6 +9,15 @@
   /* Letzter Schultag je Klassenstufe (Baden-Württemberg). Ab diesem Tag kann der versteckte Erfolg
      „Klasse X abgeschlossen“ freigeschaltet werden. Für ein neues Schuljahr einfach eine Zeile ergänzen. */
   var SCHULJAHRESENDE = { 9: '2027-07-28' };
+
+  /* ---------- Erledigte Arbeiten: Übungsmodus ohne Belohnung (Schalter im Eltern-Bereich, mit Eltern-PIN) ---------- */
+  var SPERR_START = ['chemie-ka1', 'bio-immun-evo', 'geo-plattentektonik', 'nwt-waermelehre', 'nwt-statik', 'gesch-ns', 'musik-klassik'];
+  function sperrInit(){ if(!P.gesperrt) P.gesperrt = {}; if(!P.sperrInit){ SPERR_START.forEach(function(a){ P.gesperrt[a] = 1; }); P.sperrInit = 1; save(); } }
+  function isLocked(app){ sperrInit(); return !!P.gesperrt[app]; }
+  function hashPin(pin){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode('lernhub-eltern:' + pin)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
+  function lockBanner(app){ if(!isLocked(app) || document.getElementById('lockban')) return;
+    var f = function(){ if(document.getElementById('lockban')) return; document.body.insertAdjacentHTML('afterbegin', '<div id="lockban" style="position:sticky;top:0;z-index:60;background:#2b6cb0;color:#fff;padding:8px 12px;font:600 15px system-ui,sans-serif;text-align:center;border-bottom:3px solid #163d66">📘 Übungsmodus: Diese Arbeit ist schon geschrieben. Üben geht weiter, aber hier gibt es keine Diamanten mehr.</div>'); };
+    if(document.body) f(); else document.addEventListener('DOMContentLoaded', f); }
   function def(){ return {name:'', xp:0, xpByApp:{}, streak:{last:'',days:0}, ach:{}, apps:{}, log:[], coins:0, coinRest:0, karten:{}, glitzer:{}, pity:0, packs:0}; }
   /* Diamanten: 1 💎 pro 10 XP (XP sind schon durch die Anti-Farming-Bremse gewichtet).
      Diamanten kauft man Monster-Booster (3 Karten). Fair: 3. Karte mindestens selten, spätestens nach
@@ -114,8 +123,8 @@
     globalList: globalList,
     setName: function(n){ P.name = n; save(); },
     /* Jede App meldet sich an: {id, name, icon, fach, klasse, achTotal, maxStars, stars} */
-    registerApp: function(info){ var a = P.apps[info.id] || {}; for(var k in info) a[k] = info[k]; P.apps[info.id] = a; save(); checkGlobal(); },
-    addXP: function(app, n){ P.xp += n; P.xpByApp[app] = (P.xpByApp[app]||0) + n; farmCoins(); if(n > 0){ P.coinRest += n; var c = Math.floor(P.coinRest / XP_PRO_DIAMANT); P.coins += c; P.coinRest -= c * XP_PRO_DIAMANT; } save(); checkGlobal(); },
+    registerApp: function(info){ try{ lockBanner(info.id); }catch(e){}  var a = P.apps[info.id] || {}; for(var k in info) a[k] = info[k]; P.apps[info.id] = a; save(); checkGlobal(); },
+    addXP: function(app, n){ P.xp += n; P.xpByApp[app] = (P.xpByApp[app]||0) + n; farmCoins(); if(n > 0 && !isLocked(app)){ P.coinRest += n; var c = Math.floor(P.coinRest / XP_PRO_DIAMANT); P.coins += c; P.coinRest -= c * XP_PRO_DIAMANT; } save(); checkGlobal(); },
     coins: function(){ farmCoins(); return P.coins; },
     PACK_PREIS: PACK_PREIS, XP_PRO_DIAMANT: XP_PRO_DIAMANT, PITY_LEG: PITY_LEG, BACK: BACK,
     karten: function(){ farmCoins(); return {karten:P.karten, glitzer:P.glitzer, pity:P.pity, packs:P.packs}; },
@@ -154,6 +163,12 @@
     logRound: function(e){ e.t = Date.now(); P.log.push(e); if(P.log.length > 1500) P.log = P.log.slice(-1500); save(); },
     getLog: function(){ return P.log.slice(); },
     peekMult: peekMult, roundMult: roundMult,
+    isLocked: isLocked,
+    gesperrt: function(){ sperrInit(); return Object.assign({}, P.gesperrt); },
+    setLocked: function(app, on){ sperrInit(); if(on) P.gesperrt[app] = 1; else delete P.gesperrt[app]; save(); },
+    hasPin: function(){ return !!P.elternPin; },
+    setPin: function(pin){ return hashPin(pin).then(function(h){ P.elternPin = h; save(); }); },
+    checkPin: function(pin){ return hashPin(pin).then(function(h){ return h === P.elternPin; }); },
     countApp: achOf,
     checkGlobal: checkGlobal,
     exportData: function(){ return JSON.parse(JSON.stringify(P)); },

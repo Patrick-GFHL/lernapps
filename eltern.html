@@ -53,6 +53,7 @@ th{color:var(--muted);font-weight:700}
   <div class="panel"><h2>Lernzeit pro Tag (Minuten)</h2><div class="chart" id="chart"></div></div>
   <div class="panel"><h2>Themen</h2><div class="tblwrap" id="topics"></div></div>
   <div class="panel"><h2>Letzte Runden</h2><div class="tblwrap" id="rounds"></div></div>
+  <div class="panel" id="sperre"></div>
   <div class="panel"><h2>Bericht senden</h2>
     <p class="muted" style="margin-top:0">Erstellt eine kurze Zusammenfassung, die du per WhatsApp, Nachricht oder Mail verschicken kannst.</p>
     <button class="btn green" id="share">📤 Bericht teilen</button><span id="msg"></span>
@@ -116,6 +117,29 @@ document.getElementById('share').onclick=async()=>{
   try{await navigator.clipboard.writeText(text);document.getElementById('msg').textContent='In die Zwischenablage kopiert ✔';}catch(e){ta.select();document.getElementById('msg').textContent='Text markiert, bitte kopieren.';}
 };
 render();
+</script>
+<script>
+window.APP_NAMES=[{id:'chemie-ka1',name:'Chemie-Fabrik',icon:'🏭'},{id:'bio-immun-evo',name:'Immun-Festung',icon:'🛡️'},{id:'geo-plattentektonik',name:'Tiefen-Expedition',icon:'🌋'},{id:'nwt-waermelehre',name:'Eis & Feuer',icon:'🌡️'},{id:'nwt-statik',name:'Statik-Baustelle',icon:'🏗️'},{id:'gesch-ns',name:'Geschichtsarchiv',icon:'🗄️'},{id:'musik-klassik',name:'Redstone-Musikmaschine',icon:'🎵'},{id:'mathe-rechenwerk',name:'Redstone-Rechenwerk',icon:'🧮'}];
+/* Erledigte Arbeiten sperren: Übungsmodus ohne Belohnung, geschützt mit Eltern-PIN */
+(function(){
+  const H=window.LernHub,box=document.getElementById('sperre');let offen=false;
+  function apps(){const A=Object.assign({},H.get().apps||{});(window.APP_NAMES||[]).forEach(x=>{if(!A[x.id]||A[x.id].name===x.id)A[x.id]=Object.assign({},A[x.id]||{},x);});Object.keys(H.gesperrt()).forEach(id=>{if(!A[id])A[id]={id,name:id};});return Object.keys(A).map(id=>A[id]).filter(a=>a&&a.id).sort((x,y)=>String(x.name).localeCompare(String(y.name)));}
+  function draw(msg){
+    if(!offen){box.innerHTML=`<h2>🔒 Erledigte Arbeiten</h2><p style="margin:4px 0 10px">Apps zu schon geschriebenen Arbeiten bleiben zum Üben offen, geben aber keine Diamanten mehr. ${H.hasPin()?'Zum Ändern Eltern-PIN eingeben:':'<b>Lege zuerst eine Eltern-PIN fest</b> (mind. 4 Ziffern), damit die Kinder die Einstellung nicht selbst ändern:'}</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" style="font-size:18px;padding:6px 10px;width:140px"><button id="pinok" class="btn">${H.hasPin()?'Entsperren':'PIN festlegen'}</button></div><div style="margin-top:8px;color:#c0392b">${msg||''}</div>`;
+      const go=()=>{const v=document.getElementById('pin').value.trim();if(!/^\d{4,8}$/.test(v)){draw('Bitte 4 bis 8 Ziffern eingeben.');return;}
+        (H.hasPin()?H.checkPin(v):H.setPin(v).then(()=>true)).then(ok=>{if(ok){offen=true;draw();}else draw('Falsche PIN.');});};
+      document.getElementById('pinok').onclick=go;document.getElementById('pin').onkeydown=e=>{if(e.key==='Enter')go();};return;}
+    const L=H.gesperrt();
+    box.innerHTML=`<h2>🔒 Erledigte Arbeiten</h2><p style="margin:4px 0 10px">Haken = Arbeit geschrieben: App bleibt zum Üben offen, gibt aber keine Diamanten mehr.</p>
+      ${apps().map(a=>`<label style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25);font-size:17px"><input type="checkbox" data-app="${a.id}" ${L[a.id]?'checked':''} style="width:22px;height:22px"> ${a.icon||''} ${a.name}${a.fach?` <span style="opacity:.6">(${a.fach})</span>`:''}</label>`).join('')||'<p>Noch keine App gespielt.</p>'}
+      <p style="opacity:.7;font-size:14px;margin-top:8px">Neue Apps erscheinen hier, sobald sie einmal geöffnet wurden. Die Einstellung gilt über den Sync-Code auf allen Geräten.</p>
+      <button id="zu" class="btn" style="margin-top:6px">Fertig</button>`;
+    box.querySelectorAll('[data-app]').forEach(x=>x.onchange=()=>H.setLocked(x.dataset.app,x.checked));
+    document.getElementById('zu').onclick=()=>{offen=false;draw();};
+  }
+  draw();
+})();
 </script>
 </body>
 </html>
