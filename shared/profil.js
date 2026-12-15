@@ -11,8 +11,12 @@
   var SCHULJAHRESENDE = { 9: '2027-07-28' };
 
   /* ---------- Erledigte Arbeiten: Übungsmodus ohne Belohnung (Schalter im Eltern-Bereich, mit Eltern-PIN) ---------- */
-  var SPERR_START = ['chemie-ka1', 'bio-immun-evo', 'geo-plattentektonik', 'nwt-waermelehre', 'nwt-statik', 'gesch-ns', 'musik-klassik'];
-  function sperrInit(){ if(!P.gesperrt) P.gesperrt = {}; if(!P.sperrInit){ SPERR_START.forEach(function(a){ P.gesperrt[a] = 1; }); P.sperrInit = 1; save(); } }
+  /* Von Claude eingetragene Sperren, nach Version nummeriert. Jede neue Version wird auf jedem Gerät einmal übernommen;
+     danach gilt der Schalter im Eltern-Bereich. Neue Sperre: neue Nummer anhängen, z. B. 2:['bnt']. */
+  var SPERR_LISTE = {1:['chemie-ka1', 'bio-immun-evo', 'geo-plattentektonik', 'nwt-waermelehre', 'nwt-statik', 'gesch-ns', 'musik-klassik']};
+  function sperrInit(){ if(!P.gesperrt) P.gesperrt = {}; var v = P.sperrVersion || (P.sperrInit ? 1 : 0), neu = false;
+    Object.keys(SPERR_LISTE).map(Number).sort(function(a,b){ return a-b; }).forEach(function(n){ if(n > v){ SPERR_LISTE[n].forEach(function(a){ P.gesperrt[a] = 1; }); v = n; neu = true; } });
+    if(neu || !P.sperrInit){ P.sperrVersion = v; P.sperrInit = 1; save(); } }
   function isLocked(app){ sperrInit(); return !!P.gesperrt[app]; }
   function hashPin(pin){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode('lernhub-eltern:' + pin)).then(function(b){ return Array.from(new Uint8Array(b)).map(function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''); }); }
   function lockBanner(app){ if(!isLocked(app) || document.getElementById('lockban')) return;
