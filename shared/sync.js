@@ -7,7 +7,7 @@
   'use strict';
   var PROJECT = 'lernapps-bihler';          // Firebase-Projekt-ID
   var HUB = 'alex', PREFIX = 'ALEX';
-  function tracked(k){ return k === 'lernhub_profil_v1' || ['chemieMinerKA1_v1','bioImmunEvo_v1','geoPlatten_v1','nwtWaerme_v1','nwtStatik_v1','geschNS_v1','musikKlassik_v1'].indexOf(k) >= 0; }
+  function tracked(k){ return k === 'lernhub_profil_v1' || ['chemieMinerKA1_v1','bioImmunEvo_v1','geoPlatten_v1','nwtWaerme_v1','nwtStatik_v1','geschNS_v1','musikKlassik_v1','matheRechenwerk_v1'].indexOf(k) >= 0; }
   var PROFILE_KEYS = ['lernhub_profil_v1'];
 
   var LS; try{ LS = window.localStorage; }catch(e){ return; }
