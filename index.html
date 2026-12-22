@@ -87,6 +87,8 @@ a.app:hover{transform:translateY(-3px)}
 <script>
 /* Neue Lern-Apps hier eintragen: Ordner, Name, Icon, Beschreibung, localStorage-Schlüssel der App (für die Sterne) */
 const APPS=[
+  {id:'vokabeln',dir:'vokabeln/',name:'Wortschmiede',icon:'⚒️',sub:'Englisch-Vokabeln Klasse 9 · Unit 1 und Unit 2 bis „university“ · jeden Tag eine kurze Runde',key:'vokabeln_v1',maxStars:30,isNew:true},
+  {id:'englisch-comment',dir:'englisch-comment/',name:'Comment-Arena',icon:'💬',sub:'Englisch Klasse 9 · Comment schreiben: Aufbau, Überleitungen, Argumente, Stil, typische Fehler, Schreibwerkstatt · KA am 14.01.',key:'englComment_v1',maxStars:21,isNew:true},
   {id:'chemie-ka1',dir:'chemie-ka1/',name:'Chemie-Fabrik',icon:'🏭',sub:'Chemie Klasse 9 · KA Nr. 1: Massengesetze, Formeln, Reaktionsgleichungen, Stoffmenge, Stöchiometrie, Redoxreaktionen',key:'chemieMinerKA1_v1',maxStars:27,isNew:false},
   {id:'bio-immun-evo',dir:'bio-immun-evo/',name:'Immun-Festung',icon:'🛡️',sub:'Biologie Klasse 9 · Bakterien &amp; Viren, Krankheiten, Abwehr, Impfung, Allergie, Lamarck &amp; Darwin, Weismann, Urteilsbildung',key:'bioImmunEvo_v1',maxStars:33,isNew:false},
   {id:'geo-plattentektonik',dir:'geo-plattentektonik/',name:'Tiefen-Expedition',icon:'🌋',sub:'Geographie Klasse 9 · Aufbau der Erde, Plattengrenzen, Antriebe, Wilson-Zyklus, Subduktion, Vulkanismus',key:'geoPlatten_v1',maxStars:18,isNew:false},
@@ -94,7 +96,7 @@ const APPS=[
   {id:'nwt-statik',dir:'nwt-statik/',name:'Statik-Baustelle',icon:'🏗️',sub:'NWT Klasse 9 · Statik: Kraft und Hebelgesetz, Kräfte zeichnerisch und rechnerisch, Belastungsarten, Balken und Profile, Steifigkeit und Festigkeit, Seilzüge',key:'nwtStatik_v1',maxStars:24},
   {id:'gesch-ns',dir:'gesch-ns/',name:'Geschichtsarchiv',icon:'🗄️',sub:'Geschichte Klasse 9 · Nationalsozialismus nach dem Geschichtsbuch S. 14–81: Machtübertragung, Ideologie, Propaganda, KdF und Frauen, Jugend, Verfolgung, Wirtschaft, Außenpolitik und Olympia, Krieg und Vernichtungskrieg, Quellenarbeit · KA am 15.12.',key:'geschNS_v1',maxStars:30},
   {id:'musik-klassik',dir:'musik-klassik/',name:'Redstone-Musikmaschine',icon:'🎵',sub:'Musik Klasse 9 · Notenschlüssel, Dreiklänge und Umkehrungen, Quintenzirkel, Kadenz, Periode, Sonatenhauptsatzform, Beethoven · mit Hörübungen',key:'musikKlassik_v1',maxStars:27,isNew:false},
-  {id:'mathe-rechenwerk',dir:'mathe-rechenwerk/',name:'Redstone-Rechenwerk',icon:'🧮',sub:'Mathe Klasse 9 · Potenzen und Potenzgesetze, Wurzeln, Kongruenz und Ähnlichkeit, Potenz- und Exponentialfunktionen, Logarithmus, Wachstum · mit und ohne Rechner',key:'matheRechenwerk_v1',maxStars:24,isNew:true}
+  {id:'mathe-rechenwerk',dir:'mathe-rechenwerk/',name:'Redstone-Rechenwerk',icon:'🧮',sub:'Mathe Klasse 9 · Potenzen und Potenzgesetze, Wurzeln, Kongruenz und Ähnlichkeit, Potenz- und Exponentialfunktionen, Logarithmus, Wachstum · mit und ohne Rechner',key:'matheRechenwerk_v1',maxStars:24}
 ];
 const H=window.LernHub,G=H.get();H.checkGlobal();
 function read(k){try{const r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch(e){return null;}}
@@ -110,12 +112,17 @@ function renderProfile(){
   document.getElementById('edit').onclick=()=>{document.getElementById('editbox').innerHTML=`<div class="row" style="margin-top:10px"><input id="nm" maxlength="16" value="${esc(G.name||'')}" placeholder="Name"><button class="mini green" id="ok">Speichern</button></div>`;
     const ok=()=>{H.setName(document.getElementById('nm').value.trim());renderProfile();};document.getElementById('ok').onclick=ok;document.getElementById('nm').onkeydown=e=>{if(e.key==='Enter')ok();};document.getElementById('nm').focus();};
 }
+/* Wortschmiede: was ist heute dran? (gleiche Tageszählung wie in der App) */
+function vokHeute(){const s=read('vokabeln_v1'),n=new Date(),d=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);
+  if(!s||!s.w||!Object.keys(s.w).length)return '';
+  if(s.heute&&s.heute.d===d)return s.heute.z?'✔ Tagesziel geschafft':s.heute.offen?`Heute noch ${s.heute.offen} ${s.heute.offen===1?'Wort':'Wörter'}`:'';
+  const f=Object.values(s.w).filter(x=>x[0]>0&&x[1]<=d).length;return f?`Heute dran: ${f} ${f===1?'Wort':'Wörter'} und neue`:'Heute dran: neue Wörter';}
 function renderApps(){
   const SORT=APPS.slice().sort((x,y)=>(H.isLocked(x.id)?1:0)-(H.isLocked(y.id)?1:0));
   document.getElementById('apps').innerHTML=SORT.map(a=>{
     const s=read(a.key);const st=s?Object.values(s.stars||{}).reduce((x,y)=>x+y,0):0;const info=G.apps[a.id];
     const p=info?`★ ${st}${a.maxStars?' / '+a.maxStars:''} · 🏆 ${H.countApp(a.id)} / ${info.achTotal}`:'Noch nicht gespielt';
-    return `<a class="app" href="${a.dir}" style="${H.isLocked(a.id)?'opacity:.6':''}"><div class="ic">${a.icon}</div><div><div class="nm">${a.name}</div><div class="sub">${a.sub}</div><div class="prog">${p}</div>${H.isLocked(a.id)?'<span class="badge" style="background:#2b6cb0;color:#fff">✔ Arbeit geschrieben · nur Üben</span>':a.isNew?'<span class="badge">NEU</span>':''}</div></a>`;
+    return `<a class="app" href="${a.dir}" style="${H.isLocked(a.id)?'opacity:.6':''}"><div class="ic">${a.icon}</div><div><div class="nm">${a.name}</div><div class="sub">${a.sub}</div><div class="prog">${p}</div>${a.id==='vokabeln'&&vokHeute()?`<div style="font-size:16px;font-weight:700">⚒️ ${vokHeute()}</div>`:''}${H.isLocked(a.id)?'<span class="badge" style="background:#2b6cb0;color:#fff">✔ Arbeit geschrieben · nur Üben</span>':a.isNew?'<span class="badge">NEU</span>':''}</div></a>`;
   }).join('');
 }
 

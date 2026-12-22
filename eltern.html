@@ -48,8 +48,10 @@ th{color:var(--muted);font-weight:700}
 <body>
 <div class="wrap">
   <div class="top"><a class="btn" href="./">◀ Hub</a><h1>📊 Lernprotokoll</h1></div>
-  <p class="muted" style="font-size:15px">Zeigt, wann und wie gelernt wurde. Alles wird nur auf diesem Gerät gespeichert.</p>
+  <p class="muted" style="font-size:15px">Zeigt, wann und wie gelernt wurde. Mit dem Sync-Code aus dem Hub stehen hier auch die Runden von anderen Geräten.</p>
   <div class="panel"><div class="seg" id="range"></div><div class="kpis" id="kpis"></div></div>
+  <div class="panel" id="vok" style="display:none"></div>
+  <div class="panel" id="texte" style="display:none"></div>
   <div class="panel"><h2>Lernzeit pro Tag (Minuten)</h2><div class="chart" id="chart"></div></div>
   <div class="panel"><h2>Themen</h2><div class="tblwrap" id="topics"></div></div>
   <div class="panel"><h2>Letzte Runden</h2><div class="tblwrap" id="rounds"></div></div>
@@ -99,15 +101,35 @@ function render(){
   document.getElementById('rounds').innerHTML=R.length?`<table><tr><th>Wann</th><th>Thema</th><th>Ergebnis</th><th>Dauer</th></tr>${R.map(e=>{const d=new Date(e.t);const p=pct(e.right,e.total);const spt=e.total?(e.secs||0)/e.total:0;
     const res=e.boss?(e.done?(e.won?'👑 Boss besiegt':'💀 Boss verloren'):''):(e.stars!=null?'★'.repeat(e.stars)+'☆'.repeat(3-e.stars):'');
     return `<tr><td>${WD[d.getDay()]} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.<br><span class="muted">${pad(d.getHours())}:${pad(d.getMinutes())}</span></td><td>${esc(e.worldName)}<br><span class="muted" style="font-size:13px">${esc(e.appName)}</span></td>
-      <td><span class="${cls(p)}">${e.right}/${e.total}</span> ${res} ${e.done?'':'<span class="flag">abgebrochen</span>'} ${e.hints?`<span class="muted">💡${e.hints}</span>`:''} ${e.total>=3&&spt<6?'<span class="flag">sehr schnell</span>':''}</td><td>${fmtMin(e.secs||0)}</td></tr>`;}).join('')}</table>
-    <p class="muted" style="font-size:14px">„sehr schnell“ = weniger als 6 Sekunden pro Aufgabe. Das kann ein Hinweis auf Raten sein.</p>`:'<p class="muted">Noch keine Runden.</p>';
+      <td><span class="${cls(p)}">${e.right}/${e.total}</span> ${res} ${e.done?'':'<span class="flag">abgebrochen</span>'} ${e.hints?`<span class="muted">💡${e.hints}</span>`:''} ${e.total>=3&&spt<(e.app==='vokabeln'?2:6)?'<span class="flag">sehr schnell</span>':''}</td><td>${fmtMin(e.secs||0)}</td></tr>`;}).join('')}</table>
+    <p class="muted" style="font-size:14px">„sehr schnell“ = weniger als 6 Sekunden pro Aufgabe (bei Vokabeln weniger als 2). Das kann ein Hinweis auf Raten sein.</p>`:'<p class="muted">Noch keine Runden.</p>';
 }
+/* Wortschmiede und Comment-Texte: direkt aus den Spielständen dieses Geräts (mit Sync-Code also auch von den anderen Geräten) */
+function lies(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function vokabeln(){
+  const s=lies('vokabeln_v1'),el=document.getElementById('vok');if(!s||!s.w||!Object.keys(s.w).length)return null;
+  const n=new Date(),d=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),W=Object.entries(s.w),z=[0,1,2,3,4,5].map(i=>W.filter(x=>x[1][0]===i).length),sicher=z[3]+z[4]+z[5];
+  const z14=W.length,schwer=W.filter(x=>x[1][3]>=2&&x[1][0]<3).sort((a,b)=>b[1][3]-a[1][3]).slice(0,8).map(x=>x[0].split(':')[1].replace(/-(sth|sb)$/,'').replace(/-/g,' '));
+  el.style.display='';el.innerHTML=`<h2>⚒️ Vokabeln</h2><div class="kpis"><div class="kpi"><div class="v">${sicher} <span class="muted" style="font-size:16px">von ${z14}</span></div><div class="l">gelernte Wörter sitzen (Eisen oder besser)</div></div>
+    <div class="kpi"><div class="v">${s.ziel&&s.ziel.last>=d-1?s.ziel.reihe:0}</div><div class="l">Tagesziele in Folge${s.ziel&&s.ziel.last===d?' (heute geschafft)':' (heute noch offen)'}</div></div>
+    <div class="kpi"><div class="v" style="font-size:18px;line-height:1.35">${['','Holz','Stein','Eisen','Gold','Diamant'].map((n,i)=>i&&z[i]?z[i]+' '+n:'').filter(Boolean).join(', ')}</div><div class="l">Stufen der Wörter</div></div>
+    <div class="kpi"><div class="v">${(s.stats&&s.stats.doch)||0}</div><div class="l">mal selbst als richtig gewertet („stimmt auch“)</div></div></div>
+    ${schwer.length?`<p style="margin:12px 0 0"><b>Schwierige Wörter:</b> ${esc(schwer.join(', '))}</p>`:''}`;
+  return `Vokabeln: ${sicher} von ${z14} gelernten Wörtern sitzen, Tagesziel ${s.ziel&&s.ziel.last>=d-1?s.ziel.reihe:0} Tage in Folge`;}
+function texte(){
+  const s=lies('englComment_v1'),el=document.getElementById('texte');if(!s||!s.texte)return null;
+  const T=Object.values(s.texte).filter(x=>(x.text||'').trim().length>40).sort((a,b)=>b.t-a.t);if(!T.length)return null;
+  const NAME={abroad:'Every student should spend a few months abroad.',city:'Living in a city is better than living in the country.',speakup:'When you hear a racist or hurtful comment, you should always say something.',online:'Online friends can be as good as real friends.',phones:"Parents should be allowed to check their children's phones.",uniform:'All schools in Germany should have school uniforms.',social:'Social media should not be allowed for people under 16.'};
+  el.style.display='';el.innerHTML=`<h2>✍️ Geschriebene Comments</h2><p class="muted" style="margin-top:0">Zum Korrigieren den Text kopieren und in den Chat einfügen.</p>${T.map((x,i)=>{const d=new Date(x.t),t=x.titel||NAME[x.th]||'Eigenes Thema';
+    return `<details style="border-bottom:2px solid #3a3a44;padding:8px 0"><summary style="cursor:pointer"><b>${esc(t)}</b><br><span class="muted" style="font-size:14px">${pad(d.getDate())}.${pad(d.getMonth()+1)}. ${pad(d.getHours())}:${pad(d.getMinutes())} · ${x.n||0} Wörter · ${x.fertig?'★'.repeat(x.st||0)+'☆'.repeat(3-(x.st||0)):'noch nicht fertig'}${x.eing>200?' · <span class="flag">Text eingefügt</span>':''}</span></summary><p style="white-space:pre-wrap;background:#111;border:3px solid var(--line);padding:10px">${esc(x.text)}</p><button class="btn" data-kopie="${i}">📋 Kopieren</button></details>`;}).join('')}`;
+  el.querySelectorAll('[data-kopie]').forEach(b=>b.onclick=async()=>{const x=T[+b.dataset.kopie],t=`Comment: ${x.titel||NAME[x.th]||''}\n\n${x.text}`;try{await navigator.clipboard.writeText(t);b.textContent='✔ Kopiert';}catch(e){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const q=getSelection();q.removeAllRanges();q.addRange(r);b.textContent='Text markiert, bitte kopieren';}});
+  return `Comments geschrieben: ${T.filter(x=>x.fertig).length}`;}
 function report(){
   const L7=LOG.filter(e=>e.t>=Date.now()-7*864e5),s=stats(L7);
   const by={};L7.forEach(e=>{(by[e.worldName]=by[e.worldName]||[]).push(e);});
   const top=Object.keys(by).map(k=>{const t=stats(by[k]);return `• ${k}: ${t.rounds} Runde(n), ${pct(t.right,t.tasks)} % richtig`;}).join('\n');
   return `📊 Lernbericht ${G.name||''} – letzte 7 Tage\n`+
-    `Tage gelernt: ${s.days.size} · Lernzeit: ${fmtMin(s.secs)}\nRunden: ${s.rounds} · Aufgaben: ${s.tasks} · richtig: ${pct(s.right,s.tasks)} %\nSerie: ${G.streak.days||0} Tage\n`+(top?'\nThemen:\n'+top:'\nIn den letzten 7 Tagen wurde nichts gelernt.');
+    `Tage gelernt: ${s.days.size} · Lernzeit: ${fmtMin(s.secs)}\nRunden: ${s.rounds} · Aufgaben: ${s.tasks} · richtig: ${pct(s.right,s.tasks)} %\nSerie: ${G.streak.days||0} Tage\n`+[vokabeln(),texte()].filter(Boolean).map(x=>x+'\n').join('')+(top?'\nThemen:\n'+top:'\nIn den letzten 7 Tagen wurde nichts gelernt.');
 }
 document.getElementById('share').onclick=async()=>{
   const text=report();const ta=document.getElementById('rep');
@@ -115,7 +137,7 @@ document.getElementById('share').onclick=async()=>{
   ta.style.display='block';ta.value=text;
   try{await navigator.clipboard.writeText(text);document.getElementById('msg').textContent='In die Zwischenablage kopiert ✔';}catch(e){ta.select();document.getElementById('msg').textContent='Text markiert, bitte kopieren.';}
 };
-render();
+render();vokabeln();texte();
 </script>
 </body>
 </html>

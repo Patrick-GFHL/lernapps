@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wortschmiede – Vokabeln Klasse 9</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lern-Hub">
+<meta name="theme-color" content="#17171c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17171c;--panel:#2b2b33;--panel2:#35353f;--line:#0b0b0e;--text:#f1efe6;--muted:#b3b1a9;--green:#5fbf3a;--green-d:#3c8a20;--gold:#f2c94c;--red:#e05a47;--blue:#4fa3e0;--dia:#4ee6e0;
+ --l0:#5a4433;--l1:#a8743c;--l2:#8a8a8a;--l3:#ddd6cd;--l4:#f2c94c;--l5:#4ee6e0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:19px;line-height:1.45;min-height:100vh;
+ background-image:linear-gradient(rgba(255,255,255,.025) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.025) 2px,transparent 2px);background-size:32px 32px;
+ padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.pix{font-family:'Press Start 2P',ui-monospace,monospace;font-weight:400;letter-spacing:.3px}
+h1{font-size:16px;margin:0;line-height:1.5}
+h2{font-size:14px;margin:0 0 12px;line-height:1.6}
+h3{font-size:11px;margin:0 0 8px;line-height:1.7}
+p{margin:0 0 10px}
+button{font-family:inherit;font-size:18px;color:var(--text);cursor:pointer}
+a{color:var(--dia)}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px 60px}
+.muted{color:var(--muted)}.small{font-size:15px;line-height:1.4}
+/* Kopf */
+.ofen{height:14px;border-bottom:4px solid var(--line);background:repeating-linear-gradient(90deg,#6b2a12 0 14px,#c4511c 14px 28px,#f08a2c 28px 42px,#ffd15c 42px 50px,#f08a2c 50px 64px,#c4511c 64px 78px)}
+header.top{background:#202027;border-bottom:4px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 14px;max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:34px;height:34px;background:#4a4a55;box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.2);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px}
+.player{display:flex;align-items:center;gap:12px;flex:1;min-width:240px}
+.rank{font-weight:700;font-size:17px}
+.xpbar{flex:1;min-width:110px;height:20px;background:#111;border:3px solid var(--line);position:relative}
+.xpbar>div:first-child{height:100%;background:linear-gradient(#ffb648,#e0651c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:width .5s}
+.xptxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-shadow:1px 1px 0 #000;white-space:nowrap}
+.streak{font-weight:700;white-space:nowrap;font-size:17px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 12px;max-width:860px;margin:0 auto}
+/* Knöpfe */
+.btn{background:#6d6d78;border:3px solid var(--line);padding:9px 16px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.22);text-shadow:1px 1px 0 rgba(0,0,0,.6);text-decoration:none;color:var(--text);display:inline-block}
+.btn:hover{filter:brightness(1.1)}.btn:active{box-shadow:inset 4px 4px 0 rgba(0,0,0,.35)}
+.btn:disabled{filter:grayscale(1) brightness(.7);cursor:default}
+.btn:focus-visible,.in:focus-visible,.pk:focus-visible,.zeile:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn.green{background:var(--green)}.btn.gold{background:#b98a14}.btn.red{background:#b6412f}.btn.blue{background:#3b7fb8}
+.btn.sm{font-size:16px;padding:6px 11px}.btn.on{background:#d9601a}
+.btn.riesig{font-size:22px;font-weight:700;padding:14px 22px;width:100%;background:#d9601a}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.panel{background:var(--panel);border:4px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.3),inset 4px 4px 0 rgba(255,255,255,.07);padding:16px;margin:16px 0}
+/* Blöcke */
+.b{display:inline-block;width:24px;height:24px;border:2px solid var(--line);position:relative;flex:0 0 auto;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.2)}
+.b.g{width:44px;height:44px;border-width:3px;box-shadow:inset -5px -5px 0 rgba(0,0,0,.25),inset 5px 5px 0 rgba(255,255,255,.2)}
+.b.k{width:16px;height:16px;border-width:2px;vertical-align:-2px;margin-right:5px}
+.l0{background-color:var(--l0);background-image:linear-gradient(#7a5f48,#7a5f48),linear-gradient(#463425,#463425),linear-gradient(#7a5f48,#7a5f48);background-size:16% 16%;background-position:25% 30%,70% 60%,75% 20%;background-repeat:no-repeat}
+.l1{background:repeating-linear-gradient(0deg,#b07d45 0 22%,#8f5f2e 22% 30%)}
+.l2{background-color:var(--l2);background-image:linear-gradient(#6e6e6e,#6e6e6e),linear-gradient(#a3a3a3,#a3a3a3),linear-gradient(#6e6e6e,#6e6e6e);background-size:30% 16%,20% 16%,20% 16%;background-position:20% 35%,80% 25%,65% 75%;background-repeat:no-repeat}
+.l3{background-color:var(--l3);background-image:linear-gradient(#fff,#fff),linear-gradient(#b8aea2,#b8aea2);background-size:46% 14%,46% 14%;background-position:30% 28%,70% 72%;background-repeat:no-repeat}
+.l4{background-color:var(--l4);background-image:linear-gradient(#fff3b0,#fff3b0),linear-gradient(#c8961a,#c8961a);background-size:46% 14%,46% 14%;background-position:30% 28%,70% 72%;background-repeat:no-repeat}
+.l5{background-color:var(--l5);background-image:linear-gradient(#d8fffd,#d8fffd),linear-gradient(#22a9a5,#22a9a5),linear-gradient(#fff,#fff);background-size:30% 16%,30% 16%,16% 16%;background-position:25% 28%,75% 74%,70% 30%;background-repeat:no-repeat}
+.riss::after{content:"";position:absolute;inset:-2px;background:linear-gradient(115deg,transparent 46%,#0b0b0e 46% 54%,transparent 54%) 30% 0/60% 55% no-repeat,linear-gradient(60deg,transparent 45%,#0b0b0e 45% 54%,transparent 54%) 60% 100%/60% 60% no-repeat}
+.wand{display:flex;flex-wrap:wrap;gap:2px}
+.pk{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 0;border-bottom:2px solid #1d1d23}
+.pk:last-child{border-bottom:0}
+.pkk{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px;flex-wrap:wrap}
+.pkn{font-weight:700;font-size:18px}.stars{color:var(--gold);letter-spacing:1px;white-space:nowrap}.stars .off{color:#55545c}
+.legende{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--muted);margin-top:12px}
+/* Balken zur Arbeit */
+.stapel{display:flex;height:30px;border:3px solid var(--line);background:#111;margin:10px 0 8px}
+.stapel>span{display:block;height:100%;min-width:0;border-right:2px solid var(--line)}.stapel>span:last-child{border-right:0}
+.zahl{font-size:34px;font-weight:700;line-height:1.1}
+/* Runde */
+.rtop{display:flex;align-items:center;gap:10px;margin-top:14px}
+.band{flex:1;display:flex;gap:2px;min-width:0}
+.band i{flex:1;height:16px;border:2px solid var(--line);background:#111;min-width:3px}
+.band i.akt{background:#d9601a}.band i.l1{background:var(--l1)}.band i.l2{background:var(--l2)}.band i.l3{background:var(--l3)}.band i.l4{background:var(--l4)}.band i.l5{background:var(--l5)}
+.aufg{padding:18px 16px 16px}
+.kopfz{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:15px;color:var(--muted)}
+.frage{font-size:29px;font-weight:700;line-height:1.25;margin:4px 0 6px;overflow-wrap:anywhere}
+.satz{font-size:19px;background:#1d1d23;border:3px solid var(--line);padding:10px 12px;margin:10px 0}
+.luecke{display:inline-block;min-width:70px;border-bottom:3px solid var(--gold);color:var(--gold);font-weight:700;text-align:center;padding:0 4px}
+.in{font-family:inherit;font-size:24px;width:100%;padding:11px 12px;background:#111;color:var(--text);border:3px solid var(--line);box-shadow:inset 3px 3px 0 rgba(0,0,0,.6);border-radius:0;-webkit-appearance:none}
+.in.schlecht{border-color:var(--red)}.in.gut{border-color:var(--green)}
+.eing{display:flex;gap:10px;margin:12px 0 10px}.eing .in{flex:1;min-width:0}
+.wahl{display:grid;gap:10px;margin-top:12px}
+.wahl .btn{text-align:left;background:#4a4a55;padding:13px 14px;font-size:19px;overflow-wrap:anywhere}
+.wahl .btn.right{background:var(--green)}.wahl .btn.wrong{background:var(--red)}
+.hinw{background:#4a3f1c;border:3px solid var(--line);padding:9px 12px;font-size:17px;margin:10px 0}
+.hinw.fast{background:#5b3a10}
+.erg{border:3px solid var(--line);padding:12px 14px;margin-top:12px;background:#1d1d23}
+.erg.gut{border-left:10px solid var(--green)}.erg.schlecht{border-left:10px solid var(--red)}.erg.mittel{border-left:10px solid var(--gold)}
+.ergk{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.ergk .t{font-weight:700;font-size:20px;flex:1}
+.wort{font-size:25px;font-weight:700;overflow-wrap:anywhere}
+.deutsch{font-size:19px;margin:2px 0 8px}
+.merke{font-size:17px;color:#ffe3a1;margin-top:8px}
+.du del{color:#ff9d8f;text-decoration-thickness:2px}.neu ins{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:4px;text-underline-offset:4px}
+.ton{background:#3b7fb8;border:3px solid var(--line);width:44px;height:40px;padding:0;font-size:20px;line-height:1;flex:0 0 auto}
+.kacheln{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.kachel{min-width:44px;height:48px;padding:0 10px;font-size:23px;font-weight:700;background:#5b5b66;border:3px solid var(--line);box-shadow:inset -4px -4px 0 rgba(0,0,0,.35),inset 4px 4px 0 rgba(255,255,255,.2)}
+.kachel:disabled{opacity:.22}
+.schlitze{display:flex;flex-wrap:wrap;gap:5px;min-height:52px;background:#1d1d23;border:3px solid var(--line);padding:7px}
+.schlitz{min-width:30px;height:38px;border-bottom:3px solid #6d6d78;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700;background:none;border-width:0 0 3px;padding:0 4px}
+.schlitz.voll{border-color:var(--gold)}.schlitz.fix{border-color:transparent;min-width:10px}
+.auf{animation:auf .55s steps(6) both}
+@keyframes auf{0%{transform:translateY(-14px) rotate(-12deg);filter:brightness(2.2)}60%{transform:translateY(2px) rotate(3deg)}100%{transform:none;filter:none}}
+/* Liste */
+.zeile{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:2px solid #1d1d23;padding:9px 0}
+.zeile .e{font-weight:700}.zeile .d{color:var(--muted);font-size:16px;line-height:1.3}
+.zdet{padding:4px 0 12px 34px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{background:#4a4a55;border:3px solid var(--line);padding:7px 11px;font-size:16px}
+.chip.on{background:#d9601a}
+table.fehl{border-collapse:collapse;width:100%;font-size:17px}table.fehl td{border-bottom:2px solid #1d1d23;padding:7px 6px;vertical-align:top}
+/* Erfolge, Meldungen */
+.achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ach{display:flex;gap:12px;align-items:center;background:var(--panel2);border:4px solid var(--line);padding:9px 11px}
+.ach .ai{font-size:26px;width:46px;height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;background:#1d1d23;border:3px solid var(--line)}
+.ach .an{font-weight:700;font-size:17px}.ach .ad{font-size:15px;color:var(--muted);line-height:1.3}
+.ach.locked .an{color:var(--muted)}.ach.got{background:#3a3020}
+#toasts{position:fixed;top:12px;right:12px;display:flex;flex-direction:column;gap:10px;z-index:50;pointer-events:none}
+.toast{background:#212126;border:4px solid var(--line);box-shadow:0 0 0 3px #d9601a;padding:10px 14px;display:flex;gap:12px;align-items:center;max-width:320px;animation:tin .35s both}
+.toast .ti{font-size:28px}.toast .tt{font-size:14px;color:var(--gold)}.toast .tn{font-weight:700}
+.toast.out{animation:tout .35s both}
+@keyframes tin{from{transform:translateX(120%)}to{transform:none}}@keyframes tout{to{transform:translateX(130%)}}
+label.sch{display:flex;gap:10px;align-items:center;padding:7px 0;cursor:pointer}label.sch input{width:24px;height:24px}
+textarea.code{width:100%;min-height:80px;font-family:ui-monospace,monospace;font-size:13px;background:#111;color:var(--text);border:3px solid var(--line);padding:8px}
+.warn{margin-top:10px;background:#4a1f1a;border:3px solid var(--line);padding:10px}
+@media(max-width:560px){body{font-size:18px}h1{font-size:13px}.frage{font-size:25px}.player{min-width:100%}.panel{padding:14px 13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.runde header.top,body.runde .ofen{display:none}
+body.runde .rtop{margin-top:calc(10px + env(safe-area-inset-top))}
+.band.viel{gap:1px}.band.viel i{border-width:0;min-width:1px}
+</style>
+</head>
+<body>
+<div class="ofen"></div>
+<header class="top">
+  <div class="hrow">
+    <div class="brand"><a href="../" class="btn sm">◀ Hub</a><div class="logo">⚒️</div><h1>Wortschmiede</h1></div>
+    <div class="player">
+      <div class="rank" id="rank"></div>
+      <div class="xpbar"><div id="xpfill" style="width:0"></div><div class="xptxt" id="xptxt"></div></div>
+      <div class="streak" id="streak"></div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="btn sm" data-nav="heim">Schmiede</button>
+    <button class="btn sm" data-nav="liste">Wörter</button>
+    <button class="btn sm" data-nav="test">Test</button>
+    <button class="btn sm" data-nav="ach" id="navach">Erfolge</button>
+    <button class="btn sm" data-nav="opt">Einstellungen</button>
+  </nav>
+</header>
+<main class="wrap" id="view"></main>
+<div id="toasts"></div>
+
+<script>window.LERNSYNC_DELAY=15000;</script>
+<script src="../shared/sync.js"></script>
+<script src="../shared/profil.js"></script>
+<script src="en.js"></script>
+<script>
+"use strict";
+/* ============ Grundlagen ============ */
+const KEY='vokabeln_v1',APP='vokabeln',NAME='Wortschmiede',H=window.LernHub;
+const KURSE=Object.values(window.VOK||{});
+const $=s=>document.querySelector(s),view=$('#view');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const modus=an=>document.body.classList.toggle('runde',!!an);
+/* Tage als ganze Zahlen (Ortszeit), damit „morgen“ immer morgen ist */
+function dayNum(d){d=d||new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
+function dnFrom(s){const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5);}
+function datum(s){const [y,m,d]=s.split('-').map(Number),w=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(y,m-1,d).getDay()];return `${w}, ${d}.${m}.`;}
+
+/* ============ Stufen ============ */
+const STUFE=['Erde','Holz','Stein','Eisen','Gold','Diamant'];
+const PAUSE=[0,1,2,4,8,16];           // Tage bis zur nächsten Wiederholung je Stufe
+const SITZT=3;                         // ab Eisen gilt ein Wort als sicher
+const POS={n:'Nomen',v:'Verb',a:'Adjektiv',d:'Adverb',k:'Bindewort',p:'Wendung'};
+const RANKS=[['Kohlenschaufler',0],['Lehrling',150],['Geselle',450],['Schmied',1000],['Rüstungsschmied',1900],['Meisterschmied',3200],['Netherit-Schmied',5000]];
+const rankIdx=xp=>{let r=0;RANKS.forEach((k,i)=>{if(xp>=k[1])r=i;});return r;};
+
+/* ============ Wörter einlesen ============ */
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const WORT={},PAKET={},doppelt=[];
+KURSE.forEach(k=>k.packs.forEach(p=>{p.kurs=k;PAKET[p.id]=p;p.words=p.w.map(e=>{const o=e[4]||{},id=k.id+':'+(o.id||slug(e[0]));
+  const w={id,en:e[0],de:e[1],pos:e[2],ex:e[3],o,p,k};if(WORT[id])doppelt.push(id);WORT[id]=w;return w;});}));
+const zeig=w=>(w.pos==='v'?'(to) ':'')+(w.o.x||w.en);
+const satzVoll=w=>w.ex.replace(/[\[\]]/g,'');
+const satzTeil=w=>(w.ex.match(/\[([^\]]+)\]/)||[])[1]||'';
+const satzLuecke=w=>esc(w.ex).replace(/\[[^\]]+\]/,'<span class="luecke">?</span>');
+const satzFett=w=>esc(w.ex).replace(/\[([^\]]+)\]/,'<b>$1</b>');
+/* Kernform zum Bauen: ohne sth./sb., Klammern und Punkte */
+const kern=w=>w.o.c||w.en.replace(/\([^)]*\)/g,' ').replace(/\b(sth|sb)\./g,' ').replace(/…/g,' ').replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim().replace(/ to do$/,' to');
+const aktiv=k=>k.packs.filter(p=>p.an);
+const worte=ps=>ps.reduce((a,p)=>a.concat(p.words),[]);
+
+/* ============ Antworten prüfen ============ */
+function normEn(s){s=String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”„"]/g,'').replace(/…|\.\.\./g,' ').replace(/[.,!?;:()\/]/g,' ')
+  .replace(/\b(sth|sb|something|somebody|someone)\b/g,' ').replace(/[-–]/g,' ').replace(/\s+/g,' ').trim();
+  return s.replace(/^to (?=\S)/,'').replace(/^(the|a|an) (?=\S)/,'').replace(/[\s']/g,'');}
+function enForms(w){if(w._en)return w._en;const f=[w.en.replace(/\([^)]*\)/g,' '),w.en.replace(/[()]/g,' '),kern(w)].concat(w.o.a||[]);
+  if(w.o.x&&w.o.x.indexOf('…')<0)f.push(w.o.x);return w._en=[...new Set(f.map(normEn).filter(Boolean))];}
+function normDe(s){return String(s).toLowerCase().replace(/[„“”"‚‘’'`´…]/g,'').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.!?:]/g,' ')
+  .replace(/\b(jemandem|jemanden|jemand|jmdn|jmdm|jmd|jdn|jdm|jd|jm|jn|etwas|etw|sich|zu tun)\b/g,' ').replace(/[-–,]/g,' ').replace(/\s+/g,' ').trim()
+  .replace(/^(der|die|das|ein|eine|einen|einem|den|dem) (?=\S)/,'').replace(/\s/g,'');}
+const STOP=new Set(['','der','die','das','in','im','ins','ein','eine','zu','zum','zur','von','auf','r','s','etwas','sich','mit','haben','sein','wegen']);
+/* Klammern gehören dazu oder auch nicht: „(sich) streiten“ = streiten oder sich streiten */
+const ohneKl=s=>[s.replace(/\([^)]*\)/g,' '),s.replace(/[()]/g,'')];
+function deForms(w){if(w._de)return w._de;const out=new Set(),nimm=(s,alles)=>{const n=normDe(s);if(n&&(alles||!STOP.has(n)))out.add(n);};
+  if(w.o.D)w.o.D.forEach(s=>nimm(s,1));
+  else ohneKl(w.de.replace(/([A-Za-zÄÖÜäöüß]+)\/in\b/g,'$1, $1in')).forEach(s=>[s].concat(s.split(/[;,\/]/)).forEach(t=>nimm(t)));
+  (w.o.d||[]).forEach(s=>nimm(s,1));return w._de=out;}
+function dist(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;let p=Array.from({length:n+1},(_,i)=>i),pp=null;
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],pp[j-2]+1);}pp=p;p=c;}return p[n];}
+const teilt=(a,b)=>{for(const x of deForms(a))if(deForms(b).has(x))return true;return false;};
+/* ok = richtig, fast = Schreibfehler, auch = richtiges, aber anderes Wort, nein = falsch */
+function checkEn(eing,w,satz){const n=normEn(eing);if(!n)return 'leer';const f=enForms(w);if(f.includes(n))return 'ok';
+  if(satz&&normEn(satzTeil(w))===n)return 'ok';
+  if((w.o.s||[]).some(s=>normEn(s)===n))return 'auch';
+  if(w.k.packs.some(p=>p.words.some(x=>x!==w&&enForms(x).includes(n)&&teilt(x,w))))return 'auch';
+  const alle=satz?f.concat([normEn(satzTeil(w))]):f;let best=9,len=0;alle.forEach(x=>{const d=dist(n,x);if(d<best){best=d;len=x.length;}});
+  return best<=(len>=9?2:len>=4?1:0)?'fast':'nein';}
+function checkDe(eing,w){const roh=String(eing).trim();if(!roh)return 'leer';const f=[...deForms(w)];
+  const teile=ohneKl(roh).reduce((a,x)=>a.concat([x],x.split(/[;,\/]| oder /)),[]).map(normDe).filter(Boolean);if(!teile.length)return 'nein';
+  if(teile.some(n=>f.includes(n)))return 'ok';
+  return teile.some(n=>f.some(x=>dist(n,x)<=(x.length>=9?2:x.length>=5?1:0)))?'okfast':'nein';}
+/* Unterschiede sichtbar machen (längste gemeinsame Teilfolge) */
+function vergleich(du,soll){const a=[...du],b=[...soll],m=a.length,n=b.length,L=Array.from({length:m+1},()=>new Array(n+1).fill(0));const eq=(x,y)=>x.toLowerCase()===y.toLowerCase();
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=eq(a[i],b[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  let i=0,j=0,x='',y='';while(i<m||j<n){if(i<m&&j<n&&eq(a[i],b[j])){x+=esc(a[i++]);y+=esc(b[j++]);}else if(j>=n||(i<m&&L[i+1][j]>=L[i][j+1]))x+='<del>'+esc(a[i++])+'</del>';else y+='<ins>'+esc(b[j++])+'</ins>';}
+  return [x.replace(/<\/del><del>/g,''),y.replace(/<\/ins><ins>/g,'')];}
+
+/* ============ Spielstand ============
+   S.w[id] = [Stufe, fällig am (Tag), richtig, falsch, zuletzt (Tag), Zeitstempel in Sekunden] */
+function defState(){return {v:1,xp:0,w:{},stars:{},combo:0,stats:{ok:0,no:0,bestCombo:0,dikt:0,knapp:0,doch:0,runden:0,perfekt:0,test90:0,test100:0,ziele:0,bestReihe:0},ziel:{last:0,reihe:0},plan:{},tests:[],set:{ton:1,klang:1}};}
+function mergeS(d,o){for(const k in o){if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))mergeS(d[k],o[k]);else d[k]=o[k];}return d;}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return mergeS(defState(),JSON.parse(r));}catch(e){}return defState();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let S=load();
+const st=id=>S.w[id]||[0,0,0,0,0,0],stufe=w=>st(w.id)[0];
+function setW(id,lvl,due,richtig){const s=st(id).slice(),t=dayNum();s[0]=lvl;s[1]=due;if(richtig===true)s[2]++;else if(richtig===false)s[3]++;s[4]=t;s[5]=Math.floor(Date.now()/1000);S.w[id]=s;sterne(WORT[id].p);}
+function sterneVon(p){const m=Math.min(...p.words.map(stufe));return m>=4?3:m>=3?2:m>=1?1:0;}
+function sterne(p){const n=sterneVon(p);if(n>(S.stars[p.id]||0)){S.stars[p.id]=n;toast('⭐',n+(n===1?' Stern':' Sterne'),p.name);}}
+const sternHtml=n=>'<span class="stars">'+[0,1,2].map(i=>i<n?'★':'<span class="off">★</span>').join('')+'</span>';
+let kurs=KURSE[0];
+
+/* ============ Arbeit und Tagesplan ============ */
+function arbeit(k){const a=k.arbeit;if(!a)return null;const t=dayNum(),d=dnFrom(a.datum);if(t>d)return null;
+  const ws=worte(k.packs.filter(p=>p.an&&p.arbeit));return {name:a.name,datum:a.datum,tage:d-t,neuTage:dnFrom(a.neuBis)-t+1,ws,sitzt:ws.filter(w=>stufe(w)>=SITZT).length,neu:ws.filter(w=>!stufe(w))};}
+function plan(k){const t=dayNum();if(!S.plan||Array.isArray(S.plan))S.plan={};if(S.plan[k.id]&&S.plan[k.id].d===t)return S.plan[k.id];
+  const ws=worte(aktiv(k)),A=arbeit(k);
+  let f=ws.filter(w=>{const s=st(w.id);return s[0]>0&&s[1]<=t;}).sort((a,b)=>st(a.id)[1]-st(b.id)[1]||stufe(a)-stufe(b));
+  let neu=ws.filter(w=>!stufe(w)),q=8;
+  if(A&&A.neu.length){neu=A.neu;q=clamp(Math.ceil(neu.length/Math.max(1,A.neuTage>0?A.neuTage:A.tage)),8,20);}
+  f=f.slice(0,45);                                    // mehr als 45 Wiederholungen am Tag bringen nichts, der Rest kommt morgen
+  if(f.length>30&&!(A&&A.neu.length))q=5;             // ohne Arbeit in Sicht: bei vielen Wiederholungen weniger Neues
+  const ids=f.map(w=>w.id).concat(neu.slice(0,q).map(w=>w.id)),end=[];
+  if(A&&A.neuTage<=0&&A.tage>0){ // Endspurt: Wackelkandidaten und lange nicht gesehene Wörter dazunehmen
+    const frei=A.ws.filter(w=>stufe(w)>0&&!ids.includes(w.id)&&st(w.id)[4]<t).sort((a,b)=>stufe(a)-stufe(b)||st(a.id)[4]-st(b.id)[4]);
+    frei.slice(0,Math.max(0,30-ids.length)).forEach(w=>end.push(w.id));}
+  let alle=ids.concat(end);
+  if(!alle.length)alle=ws.filter(w=>stufe(w)>0&&st(w.id)[4]<t).sort((a,b)=>st(a.id)[4]-st(b.id)[4]).slice(0,10).map(w=>w.id); // nichts fällig: 10 Wörter zum Warmhalten
+  S.plan[k.id]={d:t,ids:alle,f:[],x:0,z:0};save();return S.plan[k.id];}
+const offen=k=>{const p=plan(k);return p.ids.filter(id=>WORT[id]&&!p.f.includes(id));};
+function erledigt(id){const p=plan(WORT[id].k);if(p.ids.includes(id)&&!p.f.includes(id))p.f.push(id);}
+function zielPruefen(){const p=plan(kurs);if(p.z||!p.ids.length||p.ids.some(id=>WORT[id]&&!p.f.includes(id)))return 0;
+  p.z=1;const t=dayNum();S.ziel.reihe=S.ziel.last===t-1?S.ziel.reihe+1:S.ziel.last===t?S.ziel.reihe:1;S.ziel.last=t;S.stats.ziele++;S.stats.bestReihe=Math.max(S.stats.bestReihe,S.ziel.reihe);
+  const b=50+10*Math.min(S.ziel.reihe,7);gainXP(b);return b;}
+const zielXP=()=>50+10*Math.min((S.ziel.last===dayNum()-1?S.ziel.reihe:0)+1,7);
+/* Extra-Wörter gibt es, solange heute nicht schon zu viel Unbekanntes dazukam (Bekanntes zählt nicht) */
+const extraOk=()=>{const t=dayNum();return Object.keys(S.w).filter(id=>S.w[id][4]===t&&S.w[id][0]===1).length<25;};
+/* Diese Zahl liest der Hub: heute fällig */
+function merkeHeute(){const k=kurs,p=plan(k);S.heute={d:p.d,offen:offen(k).length,z:p.z};}
+
+/* ============ Ton ============ */
+let stimmen=[];function ladeStimmen(){try{stimmen=speechSynthesis.getVoices()||[];}catch(e){stimmen=[];}}
+if('speechSynthesis' in window){ladeStimmen();try{speechSynthesis.onvoiceschanged=ladeStimmen;}catch(e){}}
+function stimme(k){const nett=/daniel|serena|kate|sonia|ryan|libby|google uk|karen|samantha/i;for(const l of k.stimme){const v=stimmen.filter(x=>x.lang.replace('_','-').toLowerCase().indexOf(l.toLowerCase())===0);if(v.length)return v.find(x=>nett.test(x.name))||v[0];}return null;}
+const kannSprechen=k=>S.set.ton&&!!stimme(k);
+const sprech=w=>w.en.replace(/sth\./g,'something').replace(/sb\./g,'somebody').replace(/[()…]/g,' ').replace(/\//g,' or ').replace(/\s+/g,' ').trim();
+function sag(txt,k,tempo){if(!S.set.ton||!('speechSynthesis' in window))return;const v=stimme(k);if(!v)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.voice=v;u.lang=v.lang;u.rate=tempo||.92;speechSynthesis.speak(u);}catch(e){}}
+const tonKnopf=(w,was)=>kannSprechen(w.k)?`<button class="ton" type="button" data-sag="${esc(was||sprech(w))}" aria-label="Anhören">🔊</button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sag]');if(b){e.preventDefault();e.stopPropagation();sag(b.dataset.sag,kurs);}});
+let ac=null;function klang(gut){if(!S.set.klang)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime;
+  (gut?[[2093,.09],[3322,.06],[5274,.03]]:[[130,.12],[98,.1]]).forEach(([f,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=gut?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+(gut?.35:.18));o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.4);});}catch(e){}}
+
+/* ============ Kopfzeile, Meldungen, Erfolge ============ */
+function updateHeader(){const G=H.get(),r=rankIdx(S.xp),n=RANKS[r+1];$('#rank').textContent=(G.name?G.name+' · ':'')+RANKS[r][0];
+  $('#xpfill').style.width=(n?Math.min(100,(S.xp-RANKS[r][1])/(n[1]-RANKS[r][1])*100):100)+'%';$('#xptxt').textContent=n?`${S.xp} / ${n[1]} XP`:`${S.xp} XP`;
+  $('#streak').textContent=`🔥 ${pl(G.streak.days||0,'Tag','Tage')}`;$('#navach').textContent=`Erfolge ${H.countApp(APP)}/${ACH.length}`;}
+const tq=[];let tb=0;function toast(i,t,n){tq.push([i,t,n]);if(!tb)nextToast();}
+function nextToast(){const t=tq.shift();if(!t){tb=0;return;}tb=1;const el=document.createElement('div');el.className='toast';el.innerHTML=`<div class="ti">${t[0]}</div><div><div class="tt">${t[1]}</div><div class="tn">${t[2]}</div></div>`;$('#toasts').appendChild(el);
+  setTimeout(()=>{el.classList.add('out');setTimeout(()=>{el.remove();nextToast();},350);},2300);}
+const zahlAb=l=>Object.keys(S.w).filter(id=>WORT[id]&&S.w[id][0]>=l).length;
+const alleAb=(ws,l)=>ws.length>0&&ws.every(w=>stufe(w)>=l);
+const ACH=[
+ ['runde1','🔨','Erster Hammerschlag','Die erste Runde beendet.',()=>S.stats.runden>=1],
+ ['ziel1','🎯','Tagwerk geschafft','Zum ersten Mal das Tagesziel erreicht.',()=>S.stats.ziele>=1],
+ ['ziel3','🔥','Drei Tage Glut','3 Tage hintereinander das Tagesziel erreicht.',()=>S.stats.bestReihe>=3],
+ ['ziel7','🌋','Eine Woche unter Feuer','7 Tage hintereinander das Tagesziel erreicht.',()=>S.stats.bestReihe>=7],
+ ['ziel14','🏔️','Ewiges Feuer','14 Tage hintereinander das Tagesziel erreicht.',()=>S.stats.bestReihe>=14],
+ ['w25','🪵','Holzlager','25 Wörter kennengelernt.',()=>zahlAb(1)>=25],
+ ['w100','🧱','Das wird eine Mauer','100 Wörter kennengelernt.',()=>zahlAb(1)>=100],
+ ['e25','⛓️','Eisenzeit','25 Wörter auf Eisen oder besser.',()=>zahlAb(3)>=25],
+ ['e100','⚙️','Eiserne Hundert','100 Wörter auf Eisen oder besser.',()=>zahlAb(3)>=100],
+ ['g50','🥇','Goldrausch','50 Wörter auf Gold oder besser.',()=>zahlAb(4)>=50],
+ ['d1','💎','Der erste Diamant','Ein Wort bis auf Diamant geschmiedet.',()=>zahlAb(5)>=1],
+ ['d50','👑','Schatzkammer','50 Wörter auf Diamant.',()=>zahlAb(5)>=50],
+ ['comment','💬','Comment-Arsenal','Alle Comment-Wörter auf Eisen oder besser.',()=>alleAb(PAKET.u1k.words,3)],
+ ['unit1','🦘','Unit 1 im Griff','Alle Wörter aus Unit 1 auf Eisen oder besser.',()=>alleAb(worte(Object.values(PAKET).filter(p=>p.id.indexOf('u1')===0)),3)],
+ ['bereit','🛡️','Bereit für die Arbeit','Alle Wörter für die Arbeit am 14.01. auf Eisen oder besser.',()=>alleAb(worte(Object.values(PAKET).filter(p=>p.arbeit)),3)],
+ ['c10','⚡','Combo ×10','10 richtige Antworten hintereinander.',()=>S.stats.bestCombo>=10],
+ ['c25','🌩️','Combo ×25','25 richtige Antworten hintereinander.',()=>S.stats.bestCombo>=25],
+ ['c50','🌟','Combo ×50','50 richtige Antworten hintereinander.',()=>S.stats.bestCombo>=50],
+ ['perfekt','✨','Makellose Klinge','Eine Runde mit mindestens 15 Wörtern ohne Fehler.',()=>S.stats.perfekt>=1],
+ ['knapp','🔧','Nachgefeilt','15 Schreibfehler selbst gefunden und verbessert.',()=>S.stats.knapp>=15],
+ ['stur','🪨','Harter Brocken','Ein Wort, das du 3-mal falsch hattest, auf Eisen gebracht.',()=>Object.keys(S.w).some(id=>S.w[id][3]>=3&&S.w[id][0]>=3)],
+ ['test90','📝','Test bestanden','Mindestens 90 % in einem Test mit 10 oder mehr Wörtern.',()=>S.stats.test90>=1],
+ ['test100','💯','Volle Punktzahl','100 % in einem Test mit 20 oder mehr Wörtern.',()=>S.stats.test100>=1],
+ ['rang','🏆','Netherit-Schmied','Den höchsten Rang erreicht.',()=>rankIdx(S.xp)>=6]
+];
+const starsTotal=()=>Object.values(S.stars).reduce((a,b)=>a+b,0),maxStars=()=>KURSE.reduce((a,k)=>a+aktiv(k).length*3,0);
+function registerApp(){H.registerApp({id:APP,name:NAME,icon:'⚒️',fach:'Englisch',klasse:9,achTotal:ACH.length,maxStars:maxStars(),stars:starsTotal()});}
+function checkAch(){registerApp();ACH.forEach(([id,ic,n,d,f])=>{if(!H.has(APP,id)&&f()){H.unlock(APP,id,ic,n,d);toast(ic,'Erfolg freigeschaltet',n);}});updateHeader();}
+H.on(ev=>{if(ev.type==='ach')toast(ev.ach.icon,'Meta-Erfolg freigeschaltet',ev.ach.name);});
+let lastRank=rankIdx(S.xp);
+function gainXP(n){if(!n)return;S.xp+=n;const r=rankIdx(S.xp);if(r>lastRank){lastRank=r;toast('⬆️','Neuer Rang',RANKS[r][0]);}H.addXP(APP,n);if(R)R.xp+=n;}
+
+/* ============ Startseite ============ */
+const blk=(l,c)=>`<span class="b l${l} ${c||''}"></span>`;
+function legende(){return `<div class="legende">${STUFE.map((s,i)=>`<span>${blk(i,'k')}${i?s:'noch neu'}</span>`).join('')}</div>`;}
+function wand(p){const t=dayNum(),f=plan(p.kurs).f;return `<span class="wand">${p.words.map(w=>{const s=st(w.id);return blk(s[0],s[0]>0&&s[1]<=t&&!f.includes(w.id)?'riss':'');}).join('')}</span>`;}
+function renderHeim(){modus(0);R=null;T=null;const k=kurs,A=arbeit(k),o=offen(k),p=plan(k),neu=o.filter(id=>!st(id)[0]).length,alt=o.length-neu;merkeHeute();save();
+  let h='';
+  if(!H.get().name)h+=`<div class="panel"><h2>Willkommen in der Wortschmiede</h2><p>Wie heißt du?</p><div class="row"><input class="in" id="nm" maxlength="16" placeholder="Name" style="width:220px"><button class="btn green" id="nmok">Los geht's</button></div></div>`;
+  if(!S.stats.runden)h+=`<div class="panel"><h2>So geht's</h2><p>Jedes Wort ist ein Block. Kannst du es, wenn es dran ist, wird er härter: Holz, Stein, Eisen, Gold, Diamant. Vergisst du es, fällt es ein Stück zurück.</p><p class="muted small">Wörter, die du schon kannst, landen sofort auf Eisen. Du übst also vor allem deine Lücken.</p></div>`;
+  /* Heute */
+  const min=Math.max(1,Math.round((neu*38+alt*11)/60));
+  h+=`<div class="panel"><h2>Heute</h2>`;
+  if(o.length)h+=`<p style="font-size:21px">${neu?`<b>${pl(neu,'neues Wort','neue Wörter')}</b>`:''}${neu&&alt?' und ':''}${alt?`<b>${alt}</b> zum Auffrischen`:''}. <span class="muted">Etwa ${min} ${min===1?'Minute':'Minuten'}.</span></p>
+    <button class="btn riesig" id="los">${p.f.length?'Weiterschmieden':'An die Arbeit'}</button>
+    <p class="muted small" style="margin:10px 0 0">Alles geschafft? Dann gibt es <b style="color:var(--gold)">+${zielXP()} XP</b> extra. Jeder Tag in Folge bringt mehr.</p>`;
+  else if(p.ids.length||p.z){const rest=worte(aktiv(k)).filter(w=>!stufe(w)).length;h+=`<p style="font-size:21px">✔ <b>Tagesziel geschafft.</b> ${S.ziel.reihe>1?`Das war Tag ${S.ziel.reihe} in Folge.`:''}</p><p class="muted">Morgen ${morgen(k)}</p>${rest?(extraOk()?`<button class="btn blue" id="mehr">${Math.min(10,rest)} neue Wörter extra</button>`:'<p class="muted small" style="margin:0">Genug Neues für heute. Mehr bleibt an einem Tag kaum hängen.</p>'):''}`;}
+  else h+=`<p>Heute ist nichts fällig. ${morgen(k)}</p>`;
+  h+=`</div>`;
+  /* Arbeit */
+  if(A){const n=A.ws.length,z=STUFE.map((_,i)=>A.ws.filter(w=>stufe(w)===i).length);
+    h+=`<div class="panel"><h2>${A.name}</h2><div class="row" style="justify-content:space-between"><div><span class="zahl">${A.tage?pl(A.tage,'Tag','Tage'):'Heute!'}</span><div class="muted small">${A.tage?'bis '+datum(A.datum):'Viel Erfolg!'}</div></div><div style="text-align:right"><span class="zahl">${A.sitzt} / ${n}</span><div class="muted small">Wörter sitzen</div></div></div>
+     <div class="stapel" role="img" aria-label="${A.sitzt} von ${n} Wörtern sitzen">${[5,4,3,2,1].filter(i=>z[i]).map(i=>`<span class="l${i}" style="width:${z[i]/n*100}%;background-size:12px 5px"></span>`).join('')}</div>
+     <p class="small muted" style="margin:0">${A.neu.length?(A.neuTage>0?`Wenn du jeden Tag dranbleibst, hast du bis ${datum(k.arbeit.neuBis)} alles einmal gelernt. Danach wird nur noch wiederholt.`:`Noch ${pl(A.neu.length,'neues Wort','neue Wörter')} übrig.`):'Alle Wörter sind angefangen. Jetzt zählt das Wiederholen.'} Als sicher gilt ein Wort ab Eisen.</p>
+     <p style="margin:12px 0 0"><a class="btn sm" href="../englisch-comment/">Zur Comment-Arena</a></p></div>`;}
+  /* Mauer */
+  h+=`<div class="panel"><h2>Deine Wortmauer</h2>${aktiv(k).map(q=>{const s=q.words.filter(w=>stufe(w)>=SITZT).length;return `<button class="pk" data-p="${q.id}"><span class="pkk"><span><span class="pkn">${q.name}</span> <span class="muted small">${q.sub}</span></span><span class="small">${s}/${q.words.length} ${sternHtml(S.stars[q.id]||0)}</span></span>${wand(q)}</button>`;}).join('')}${legende()}<p class="muted small" style="margin:10px 0 0">Ein Block mit Riss ist heute zum Auffrischen dran.</p></div>`;
+  const rest=k.packs.filter(q=>!q.an);
+  if(rest.length)h+=`<p class="muted small">Danach geht es weiter: ${rest.reduce((a,q)=>a+q.words.length,0)} Wörter aus ${[...new Set(rest.map(q=>q.sub.split(' · ')[0]))].join(', ')} liegen schon bereit.</p>`;
+  view.innerHTML=h;
+  const l=$('#los');if(l)l.onclick=()=>startRunde(offen(kurs),'tag');
+  const m=$('#mehr');if(m)m.onclick=()=>{vorziehen(worte(aktiv(kurs)).filter(w=>!stufe(w)).slice(0,10));};
+  view.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>renderPaket(b.dataset.p));
+  const nk=$('#nmok');if(nk){const f=()=>{const v=$('#nm').value.trim();if(v){H.setName(v);updateHeader();renderHeim();}};nk.onclick=f;$('#nm').onkeydown=e=>{if(e.key==='Enter')f();};}
+}
+function morgen(k){const t=dayNum(),n=worte(aktiv(k)).filter(w=>{const s=st(w.id);return s[0]>0&&s[1]<=t+1;}).length;return n?`warten ${pl(n,'Wort','Wörter')} zum Auffrischen.`:'geht es mit neuen Wörtern weiter.';}
+function vorziehen(ws){if(!ws.length)return;const p=plan(kurs);ws.forEach(w=>{if(!p.ids.includes(w.id))p.ids.push(w.id);});p.x++;save();startRunde(offen(kurs),'tag');}
+
+/* ============ Runde ============ */
+let R=null,taste=null;
+document.addEventListener('keydown',e=>{if(taste)taste(e);});
+function startRunde(ids,typ){
+  if(typ==='frei'){R={typ,ids:ids.slice(),q:ids.map(id=>({id,s:'frei'})),fertig:{},n:0,ok:0,no:0,hilfe:0,xp:0,secs:0,auf:0,fehler:[],anz:0};window.scrollTo(0,0);return weiter();}
+  const alt=shuffle(ids.filter(id=>st(id)[0]>0)),neu=ids.filter(id=>!st(id)[0]),q=[];
+  let a=0,n=0;const v=neu.length?Math.max(1,Math.round(alt.length/neu.length)):0;
+  while(a<alt.length||n<neu.length){for(let i=0;i<(neu.length?v:1)&&a<alt.length;i++)q.push({id:alt[a++],s:'wdh'});if(n<neu.length)q.push({id:neu[n++],s:'neu'});}
+  R={typ,ids:ids.slice(),q,fertig:{},n:0,ok:0,no:0,hilfe:0,xp:0,secs:0,t0:Date.now(),auf:0,fehler:[],anz:0};window.scrollTo(0,0);weiter();}
+const einreihen=(k,x)=>R.q.splice(Math.min(k,R.q.length),0,x);
+function band(){return `<div class="band ${R.ids.length>24?'viel':''}" role="img" aria-label="${R.n} von ${R.ids.length} Wörtern fertig">${R.ids.map((id,i)=>{const l=Object.keys(R.fertig);return i<l.length?`<i class="l${R.fertig[l[i]]}"></i>`:i===l.length?'<i class="akt"></i>':'<i></i>';}).join('')}</div>`;}
+function rahmen(inner,w,extra){modus(1);view.innerHTML=`<div class="rtop"><button class="btn sm" id="stop">Pause</button>${band()}<b>${R.n}/${R.ids.length}</b></div><div class="panel aufg"><div class="kopfz"><span>${extra||''}</span><span>${blk(stufe(w),'k')}${stufe(w)?STUFE[stufe(w)]:'neu'}</span></div>${inner}<div id="fb"></div></div>`;
+  $('#stop').onclick=()=>{taste=null;ende(false);};}
+function weiter(){taste=null;if(!R)return;const x=R.q.shift();if(!x)return ende(true);x.t=Date.now();R.akt=x;const w=WORT[x.id];
+  if(w.k.nurDeutsch){ // z. B. Latein: nur in Richtung Deutsch
+    if(x.s==='bau')return wahlDe(w,x);
+    return x.s==='wdh'&&stufe(w)===1&&Math.random()<.4?wahlDe(w,x):tippDe(w,x);}
+  if(x.s==='frei')return Math.random()<.65?tippEn(w,x):tippDe(w,x);
+  if(x.s==='bau')return bauen(w,x);
+  if(x.s!=='wdh')return tippEn(w,x);
+  /* fällige Wörter: Aufgabenart nach Stufe */
+  const l=stufe(w),r=Math.random(),ohr=kannSprechen(w.k);
+  if(l===1)return r<.4?wahlDe(w,x):tippEn(w,x);
+  if(l===2)return r<.7?tippEn(w,x):tippDe(w,x);
+  if(l===3)return r<.35?lueckeEn(w,x):r<.55&&ohr?diktat(w,x):r<.8?tippEn(w,x):tippDe(w,x);
+  if(l===4)return r<.45?tippEn(w,x):r<.65&&ohr?diktat(w,x):r<.8?lueckeEn(w,x):tippDe(w,x);
+  return r<.7?tippEn(w,x):tippDe(w,x);}
+const eingabe=(ph,lang)=>`<form class="eing" id="f" autocomplete="off"><input class="in" id="in" type="text" lang="${lang}" placeholder="${ph}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="btn green" type="submit">Prüfen</button></form>`;
+function einfrieren(cls){const i=$('#in');if(!i)return;const v=i.value;i.classList.remove('schlecht');i.classList.add(cls);i.oninput=()=>{i.value=v;};const f=$('#f');if(f)f.onsubmit=e=>{e.preventDefault();const n=$('#nx');if(n&&!n.disabled&&n.dataset.frei)n.click();};const b=f&&f.querySelector('button');if(b)b.disabled=true;const r=$('#nix');if(r&&r.parentNode)r.parentNode.style.display='none';}
+function fokus(){const i=$('#in');if(i)try{i.focus({preventScroll:true});}catch(e){i.focus();}}
+
+/* --- Deutsch → Englisch tippen (auch der erste Kontakt mit einem neuen Wort) --- */
+function tippEn(w,x){const neu=x.s==='neu';
+  rahmen(`<div class="frage">${esc(w.de)}</div>${eingabe('auf Englisch …','en')}<div id="hi"></div>
+   <div class="row">${neu?'<button class="btn sm" id="nix">Kenn ich noch nicht</button>':'<button class="btn sm" id="nix">Weiß ich nicht</button>'}<button class="btn sm" id="satz">Beispielsatz</button>${neu?'':'<button class="btn sm gold" id="tipp">Anfangsbuchstabe</button>'}</div>`,w,`${POS[w.pos]}${neu?' · Kennst du das schon?':''}`);
+  $('#satz').onclick=()=>{$('#satz').disabled=true;$('#hi').insertAdjacentHTML('beforeend',`<div class="satz">${satzLuecke(w)}</div>`);fokus();};
+  tippLogik(w,x,false);}
+/* --- Lücke im Beispielsatz --- */
+function lueckeEn(w,x){rahmen(`<div class="satz" style="font-size:22px">${satzLuecke(w)}</div><p class="muted" style="margin:0">${esc(w.de)}</p>${eingabe('das fehlende Wort …','en')}<div id="hi"></div><div class="row"><button class="btn sm" id="nix">Weiß ich nicht</button><button class="btn sm gold" id="tipp">Anfangsbuchstabe</button></div>`,w,'Was fehlt im Satz?');tippLogik(w,x,true);}
+/* --- Diktat --- */
+function diktat(w,x){x.dikt=1;const txt=satzVoll(w);rahmen(`<div class="row"><button class="btn blue" id="hoer">🔊 Satz anhören</button><button class="btn sm" id="lang">langsam</button></div><div class="satz" style="font-size:22px">${satzLuecke(w)}</div>${eingabe('das fehlende Wort …','en')}<div id="hi"></div><div class="row"><button class="btn sm" id="nix">Weiß ich nicht</button><button class="btn sm gold" id="tipp">Anfangsbuchstabe</button></div>`,w,'Hör genau hin');
+  $('#hoer').onclick=()=>{sag(txt,w.k,.95);fokus();};$('#lang').onclick=()=>{sag(txt,w.k,.6);fokus();};setTimeout(()=>sag(txt,w.k,.95),150);tippLogik(w,x,true);}
+function tippLogik(w,x,satz){fokus();let zu=false;const loes=satz?satzTeil(w):kern(w);
+  const tp=$('#tipp');if(tp)tp.onclick=()=>{x.hilfe=1;R.hilfe++;tp.disabled=true;hinweis(`Es beginnt mit <b>${esc(loes.slice(0,loes.length>6?2:1))}</b> und hat ${loes.replace(/[^a-z]/gi,'').length} Buchstaben${loes.includes(' ')?` in ${loes.split(' ').length} Wörtern`:''}.`);fokus();};
+  const hinweis=(m,c)=>{let e=$('#hw');if(!e){$('#hi').insertAdjacentHTML('afterbegin','<div id="hw"></div>');e=$('#hw');}e.className='hinw '+(c||'');e.innerHTML=m;};
+  $('#nix').onclick=()=>{if(zu)return;zu=true;fertigEn(w,x,'',x.s==='neu'?'neu':'nein',satz);};
+  $('#f').onsubmit=e=>{e.preventDefault();if(zu)return;const v=$('#in').value,r=checkEn(v,w,satz);if(r==='leer'){fokus();return;}
+    if(r==='auch'&&!x.auch){x.auch=1;hinweis(`Stimmt auch! Gesucht ist hier aber ein anderes Wort. Es beginnt mit <b>${esc(loes[0])}</b>.`);$('#in').select();return;}
+    if(r==='fast'&&!x.fast){x.fast=1;klang(false);hinweis(`<b>Fast!</b> Da steckt noch ein Schreibfehler drin. Findest du ihn?`,'fast');$('#in').classList.add('schlecht');fokus();return;}
+    zu=true;fertigEn(w,x,v,r==='ok'?(x.fast?'knapp':x.hilfe?'hilfe':'ok'):'nein',satz);};}
+
+/* --- Englisch → Deutsch: auswählen oder tippen --- */
+const gruppe=p=>p==='d'||p==='k'||p==='p'?'x':p;
+function ablenker(w){const alle=worte(aktiv(w.k)).filter(o=>o!==w&&gruppe(o.pos)===gruppe(w.pos)&&!teilt(o,w)&&!(w.o.s||[]).some(s=>enForms(o).includes(normEn(s)))&&!(o.o.s||[]).some(s=>enForms(w).includes(normEn(s))));
+  const nah=shuffle(alle.filter(o=>o.p===w.p)),fern=shuffle(alle.filter(o=>o.p!==w.p)),out=[];nah.concat(fern).forEach(o=>{if(out.length<3&&!out.some(q=>teilt(q,o)))out.push(o);});return out;}
+function wahlDe(w,x){const opt=shuffle([w].concat(ablenker(w)));let zu=false;
+  rahmen(`<div class="row"><div class="frage" style="flex:1">${esc(zeig(w))}</div>${tonKnopf(w)}</div><div class="wahl">${opt.map((o,i)=>`<button class="btn" data-i="${i}">${esc(o.de)}</button>`).join('')}</div>`,w,`${POS[w.pos]} · Was heißt das?`);
+  sag(sprech(w),w.k);
+  const nimm=i=>{if(zu||!opt[i])return;zu=true;const gut=opt[i]===w;view.querySelectorAll('[data-i]').forEach(b=>{b.disabled=true;if(opt[+b.dataset.i]===w)b.classList.add('right');else if(+b.dataset.i===i)b.classList.add('wrong');});auswertung(w,x,gut?'ok':'nein','',true);};
+  view.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>nimm(+b.dataset.i));
+  taste=e=>{if(/^[1-4]$/.test(e.key))nimm(+e.key-1);};}
+function tippDe(w,x){let zu=false;rahmen(`<div class="row"><div class="frage" style="flex:1">${esc(zeig(w))}</div>${tonKnopf(w)}</div>${eingabe('auf Deutsch …','de')}<div id="hi"></div><div class="row"><button class="btn sm" id="nix">${x.s==='neu'?'Kenn ich noch nicht':'Weiß ich nicht'}</button><button class="btn sm" id="satz">Beispielsatz</button></div>`,w,`${POS[w.pos]} · Was heißt das?`);
+  sag(sprech(w),w.k);fokus();$('#satz').onclick=()=>{$('#satz').disabled=true;$('#hi').innerHTML=`<div class="satz">${satzFett(w)}</div>`;fokus();};
+  $('#nix').onclick=()=>{if(zu)return;zu=true;einfrieren('schlecht');if(x.s==='neu')return unbekannt(w,x);auswertung(w,x,'nein','',true);};
+  $('#f').onsubmit=e=>{e.preventDefault();if(zu)return;const v=$('#in').value,r=checkDe(v,w);if(r==='leer'){fokus();return;}zu=true;einfrieren(r==='nein'?'schlecht':'gut');if(r==='nein'&&x.s==='neu')return unbekannt(w,x,'Noch nicht ganz. Schau es dir an');auswertung(w,x,r==='nein'?'nein':'ok',v,true);};}
+function unbekannt(w,x,titel){R.anz++;lernen(w);zeit();karte(w,x,titel);}
+
+/* --- Wort aus Buchstaben oder Wörtern bauen --- */
+function bauen(w,x){const ziel=kern(w),wo=ziel.split(' '),mitWort=wo.length>=3,teile=mitWort?wo:[...ziel].filter(c=>/[a-z]/i.test(c)),pool=shuffle(teile.map((c,i)=>i));let sel=[],zu=false,vers=0;
+  if(teile.length>2&&pool.every((v,i)=>teile[v]===teile[i]))pool.reverse();
+  function zeichne(){let k=0;const sch=mitWort?wo.map((_,i)=>`<button type="button" class="schlitz ${sel[i]!==undefined?'voll':''}" style="min-width:60px" data-s="${i}">${sel[i]!==undefined?esc(teile[sel[i]]):''}</button>`).join(''):[...ziel].map(c=>/[a-z]/i.test(c)?(()=>{const i=k++;return `<button type="button" class="schlitz ${sel[i]!==undefined?'voll':''}" data-s="${i}">${sel[i]!==undefined?esc(teile[sel[i]]):''}</button>`;})():`<span class="schlitz fix">${c===' '?'':esc(c)}</span>`).join('');
+    rahmen(`<div class="frage">${esc(w.de)}</div><div class="schlitze">${sch}</div><div class="kacheln">${pool.map(i=>`<button type="button" class="kachel" data-t="${i}" ${sel.includes(i)?'disabled':''}>${esc(teile[i])}</button>`).join('')}</div><div id="hi">${x.msg||''}</div>`,w,'Bau das Wort zusammen');
+    view.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(zu)return;sel.push(+b.dataset.t);x.msg='';if(sel.length===teile.length)pruefe();else zeichne();});
+    view.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{if(zu)return;const i=+b.dataset.s;if(i<sel.length){sel.splice(i,1);zeichne();}});}
+  function pruefe(){const was=sel.map(i=>teile[i].toLowerCase()).join(' '),soll=teile.map(c=>c.toLowerCase()).join(' ');
+    if(was===soll){zu=true;zeichne();view.querySelectorAll('.kachel,.schlitz').forEach(b=>b.disabled=true);klang(true);gainXP(1);kurzOk(w);}
+    else{vers++;let g=0;while(g<sel.length&&teile[sel[g]].toLowerCase()===teile[g].toLowerCase())g++;sel=sel.slice(0,g);klang(false);x.msg=`<div class="hinw">${g?'Bis hierhin stimmt es.':'So noch nicht.'}${vers>1?` Als Nächstes kommt <b>${esc(teile[g])}</b>.`:''}</div>`;zeichne();}}
+  zeichne();}
+function kurzOk(w){sag(sprech(w),w.k);$('#fb').innerHTML=`<div class="erg gut"><div class="wort">${esc(zeig(w))}</div><p style="margin:6px 0 0">${satzFett(w)}</p></div><button class="btn green" id="nx" style="margin-top:12px">Weiter</button>`;knopfWeiter();}
+function knopfWeiter(){const n=$('#nx');n.onclick=()=>{zeit();weiter();};setTimeout(()=>{n.dataset.frei=1;},250);taste=e=>{if(e.key==='Enter'){e.preventDefault();if(n.dataset.frei&&!e.repeat&&!n.disabled&&document.contains(n))n.click();}};
+  setTimeout(()=>{const e=$('#nx');if(e)e.scrollIntoView({block:'nearest',behavior:'smooth'});},60);}
+function zeit(){if(R&&R.akt){const n=Date.now();R.secs+=Math.min(n-R.akt.t,120000)/1000;R.akt.t=n;}}
+
+/* --- Lernkarte für unbekannte Wörter --- */
+function karte(w,x,titel){modus(1);view.innerHTML=`<div class="rtop"><button class="btn sm" id="stop">Pause</button>${band()}<b>${R.n}/${R.ids.length}</b></div><div class="panel aufg"><div class="kopfz"><span>${titel||'Neues Wort'}</span><span>${POS[w.pos]}</span></div>
+   <div class="row"><div class="frage" style="flex:1">${esc(zeig(w))}</div>${tonKnopf(w)}</div><div class="deutsch" style="font-size:22px">${esc(w.de)}</div><div class="satz">${satzFett(w)} ${tonKnopf(w,satzVoll(w))}</div>${w.o.f?`<p class="merke">${esc(w.o.f)}</p>`:''}${w.o.n?`<p class="merke">${esc(w.o.n)}</p>`:''}<button class="btn green" id="nx" style="margin-top:8px">Gemerkt, weiter</button></div>`;
+  $('#stop').onclick=()=>{taste=null;ende(false);};sag(sprech(w),w.k);knopfWeiter();}
+
+/* --- Ergebnis Deutsch → Englisch --- */
+function fertigEn(w,x,v,erg,satz){einfrieren(erg==='nein'||erg==='neu'?'schlecht':'gut');
+  if(x.s==='neu'&&erg==='neu')return unbekannt(w,x);
+  if(x.s==='neu'&&erg==='nein')return unbekannt(w,x,'Noch nicht ganz. Schau es dir an');
+  auswertung(w,x,erg,v,false,satz);}
+function lernen(w){einreihen(1,{id:w.id,s:'bau'});einreihen(5,{id:w.id,s:'tipp',vers:0});}
+function auswertung(w,x,erg,v,de,satz){
+  const t=dayNum(),alt=stufe(w),fae=alt>0&&st(w.id)[1]<=t,gut=erg!=='nein';let neu=alt,xp=0,fertig=false;R.anz++;
+  if(x.s==='frei'){if(!gut&&alt){const s=st(w.id);setW(w.id,alt,Math.min(s[1],t+1),false);}else if(alt)S.w[w.id][2]++;fertig=true;}
+  else if(x.s==='neu'){neu=erg==='ok'||erg==='knapp'?(erg==='ok'?3:2):1;xp=5;fertig=true;setW(w.id,neu,t+PAUSE[neu],true);}
+  else if(x.s==='wdh'){
+    if(gut){const voll=erg==='ok';neu=voll&&fae?Math.min(5,alt+1):alt;xp=voll?(fae?5:3):2;fertig=true;setW(w.id,neu,t+(voll?PAUSE[neu]:1),true);}
+    else{neu=Math.max(1,alt-2);setW(w.id,neu,t+1,false);if(!R.fehler.includes(w.id))R.fehler.push(w.id);einreihen(4,{id:w.id,s:'nochmal',vers:0});}}
+  else{ /* tipp oder nochmal: heute sichern */
+    if(gut){neu=Math.max(1,alt);xp=2;fertig=true;setW(w.id,neu,t+1,true);}
+    else{x.vers=(x.vers||0)+1;if(!R.fehler.includes(w.id))R.fehler.push(w.id);if(x.vers>=3){neu=1;fertig=true;setW(w.id,1,t+1,false);}else{if(alt)setW(w.id,alt,t+1,false);einreihen(3,{id:w.id,s:x.s,vers:x.vers});}}}
+  if(gut){R.ok++;S.stats.ok++;S.combo=(S.combo||0)+1;S.stats.bestCombo=Math.max(S.stats.bestCombo,S.combo);if(erg==='knapp')S.stats.knapp++;if(x.dikt)S.stats.dikt++;}else{R.no++;S.stats.no++;S.combo=0;}
+  if(fertig&&!(w.id in R.fertig)){R.fertig[w.id]=neu;R.n++;if(neu>alt)R.auf++;if(x.s!=='frei')erledigt(w.id);}
+  if(neu===5&&alt<5&&xp)xp+=5;gainXP(xp);klang(gut);merkeHeute();save();
+  /* Anzeige */
+  const auf=neu>alt,ab=neu<alt&&x.s!=='frei',kn=erg==='knapp'||erg==='hilfe';let kopf;
+  if(gut)kopf=x.s==='neu'&&neu===3?'Kannst du schon! Direkt auf Eisen':auf?`Richtig! Jetzt ${STUFE[neu]}`:kn?'Richtig, aber mit Hilfe. Es kommt morgen noch mal':'Richtig!';
+  else kopf=ab?`Leider nein. Zurück auf ${STUFE[neu]}`:'Leider nein';
+  const soll=satz?satzTeil(w):(w.o.x&&!v?w.o.x:naechste(v,w));let vgl='';
+  if(!gut&&v&&!de){const d=aehnlich(v,soll)?vergleich(v,soll):[esc(v),esc(soll)];vgl=`<div class="du">Du: ${d[0]}</div><div class="wort neu">${d[1]}</div>`;}
+  $('#fb').innerHTML=`<div class="erg ${gut?(kn?'mittel':'gut'):'schlecht'}"><div class="ergk"><span class="b g l${neu} ${auf?'auf':''}"></span><span class="t">${kopf}${xp?` <span class="muted" style="font-weight:400;white-space:nowrap">+${xp} XP</span>`:''}</span>${tonKnopf(w)}</div>
+    ${de&&v&&!gut?`<div class="du">Du: ${esc(v)}</div>`:''}${vgl||`<div class="wort">${esc(zeig(w))}</div>`}${de?`<div class="deutsch">${esc(w.de)}</div>`:''}<div style="margin-top:4px">${satzFett(w)}</div>${w.o.f?`<div class="merke">${esc(w.o.f)}</div>`:''}${w.o.n?`<div class="merke">${esc(w.o.n)}</div>`:''}</div>
+    ${de&&v&&!gut&&x.s!=='frei'?'<button class="btn sm" id="doch" style="margin-top:10px">Meine Antwort stimmt auch</button>':''}
+    ${!gut&&!de?`<p style="margin:14px 0 0">Schreib es einmal richtig ab:</p><form class="eing" id="ab" autocomplete="off"><input class="in" id="abin" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></form><button class="btn blue" id="nx" disabled>Weiter</button>`:`<button class="btn ${gut?'green':'blue'}" id="nx" style="margin-top:12px">Weiter</button>`}`;
+  if(!de||gut)sag(satz&&gut?satzVoll(w):sprech(w),w.k);
+  knopfWeiter();checkAch();
+  const dk=$('#doch');if(dk)dk.onclick=()=>{ /* zählt doch: Stufe zurücksetzen, im Protokoll mitzählen */
+    dk.disabled=true;S.stats.doch++;S.stats.no--;S.stats.ok++;R.no--;R.ok++;const s=st(w.id).slice();s[3]--;S.w[w.id]=s;const n=x.s==='wdh'&&fae?Math.min(5,alt+1):Math.max(1,alt);setW(w.id,n,t+PAUSE[n],true);R.fehler=R.fehler.filter(z=>z!==w.id);
+    R.q=R.q.filter(z=>!(z.id===w.id&&z.s==='nochmal'));if(!(w.id in R.fertig)){R.fertig[w.id]=n;R.n++;erledigt(w.id);}gainXP(3);save();$('.erg').className='erg mittel';$('.ergk .t').textContent='Okay, zählt. '+STUFE[n];};
+  const ab_=$('#abin');if(ab_){const ziel=[normEn(soll)].concat(enForms(w));const p=()=>{if(ziel.includes(normEn(ab_.value))){$('#nx').disabled=false;ab_.classList.add('gut');return true;}return false;};ab_.oninput=p;taste=null;
+    $('#ab').onsubmit=e=>{e.preventDefault();if(p())$('#nx').click();else ab_.classList.add('schlecht');};setTimeout(()=>{try{ab_.focus();}catch(e){}},30);}
+}
+/* die Schreibweise, die der Eingabe am nächsten kommt */
+function naechste(v,w){const k=[kern(w)].concat(w.o.a||[]);if(!v)return zeig(w);const n=normEn(v);let b=k[0],d=99;k.forEach(x=>{const e=dist(n,normEn(x));if(e<d){d=e;b=x;}});return aehnlich(v,b)?b:k[0];}
+const aehnlich=(v,soll)=>dist(normEn(v),normEn(soll))<=Math.max(2,soll.length*.4);
+
+/* ============ Ende der Runde ============ */
+function ende(voll){const r=R;if(!r)return;taste=null;modus(0);if(!r.anz){R=null;return renderHeim();}
+  zeit();let bonus=0;if(r.typ==='tag'){bonus=zielPruefen();H.touchStreak();}if(voll){S.stats.runden++;if(r.ids.length>=15&&!r.no)S.stats.perfekt++;}
+  H.logRound({app:APP,appName:NAME,world:r.typ,worldName:r.typ==='frei'?'Freies Üben':'Vokabelrunde',boss:false,won:null,right:r.ok,total:r.ok+r.no,planned:r.ids.length,stars:null,secs:Math.round(r.secs),hints:r.hilfe,done:voll});
+  merkeHeute();save();checkAch();if(window.LernSync&&LernSync.active())try{LernSync.syncNow();}catch(e){}
+  const l=Object.keys(r.fertig).map(id=>WORT[id]);R=null;const o=offen(kurs).length;
+  view.innerHTML=`<div class="panel"><h2>${voll?(bonus?'Tagesziel geschafft!':'Runde beendet'):'Pause'}</h2>
+   <p style="font-size:21px"><b>${pl(l.length,'Wort','Wörter')}</b> bearbeitet${r.auf?`, <b>${r.auf}</b> davon ${r.auf===1?'ist':'sind'} jetzt härter`:''}.</p>
+   ${l.length?`<div class="wand" style="margin:12px 0">${l.map(w=>`<span class="b g l${stufe(w)} auf" title="${esc(w.en)}"></span>`).join('')}</div>`:''}
+   <p>${r.xp?`<b style="color:var(--gold)">+${r.xp} XP</b>`:'Freies Üben gibt keine XP.'}${bonus?`, davon ${bonus} für das Tagesziel${S.ziel.reihe>1?` (Tag ${S.ziel.reihe} in Folge)`:''}`:''}</p>
+   ${r.fehler.length?`<h3 style="margin-top:16px">Darauf solltest du achten</h3><table class="fehl">${r.fehler.map(id=>WORT[id]).map(w=>`<tr><td><b>${esc(zeig(w))}</b><br><span class="muted">${esc(w.de)}</span></td><td style="width:50px">${tonKnopf(w)}</td></tr>`).join('')}</table>`:voll&&r.typ!=='frei'?'<p>Kein einziger Fehler.</p>':''}
+   <div class="row" style="margin-top:16px">${r.typ==='tag'&&o?`<button class="btn green" id="wei">Weiter: noch ${pl(o,'Wort','Wörter')}</button>`:''}<button class="btn ${r.typ==='tag'&&o?'':'green'}" id="heim">Zur Schmiede</button></div></div>`;
+  window.scrollTo(0,0);const w=$('#wei');if(w)w.onclick=()=>startRunde(offen(kurs),'tag');$('#heim').onclick=renderHeim;}
+
+/* ============ Paket und Wörterliste ============ */
+let offeneZeile='';
+function zeileHtml(w){const s=st(w.id);return `<button class="zeile" data-z="${w.id}">${blk(s[0])}<span style="flex:1;min-width:0"><span class="e">${esc(zeig(w))}</span><br><span class="d">${esc(w.de)}</span></span></button><div class="zdet" id="z-${CSS.escape(w.id)}" hidden></div>`;}
+function zeilenAktiv(){view.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const w=WORT[b.dataset.z],d=b.nextElementSibling,s=st(w.id),t=dayNum();if(!d.hidden){d.hidden=true;return;}d.hidden=false;const wann=s[0]?(s[1]<=t?'heute dran':s[1]===t+1?'morgen dran':`in ${s[1]-t} Tagen dran`):'noch nicht gelernt';
+   d.innerHTML=`<div class="row"><span style="flex:1">${satzFett(w)}</span>${tonKnopf(w)}</div>${w.o.f?`<div class="merke">${esc(w.o.f)}</div>`:''}${w.o.n?`<div class="merke">${esc(w.o.n)}</div>`:''}<div class="muted small" style="margin-top:6px">${s[0]?STUFE[s[0]]+', ':''}${wann}${s[2]+s[3]?` · ${s[2]}× richtig, ${s[3]}× falsch`:''}</div>`;sag(sprech(w),w.k);});}
+function renderPaket(id){modus(0);R=null;taste=null;const p=PAKET[id],be=p.words.filter(w=>stufe(w)>0),ne=p.words.filter(w=>!stufe(w)),pn=plan(kurs),frei=ne.filter(w=>!pn.ids.includes(w.id));
+  view.innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${p.name}</h2>${sternHtml(S.stars[p.id]||0)}</div><p class="muted small">${p.sub} · ${p.words.length} Wörter</p>${wand(p)}
+   <p class="muted small" style="margin-top:12px">1 Stern: alle Wörter angefangen. 2 Sterne: alle auf Eisen. 3 Sterne: alle auf Gold.</p>
+   <div class="row">${be.length?`<button class="btn green" id="frei">${pl(be.length,'Wort','Wörter')} frei üben</button>`:''}${frei.length&&extraOk()?`<button class="btn blue" id="vor">${Math.min(10,frei.length)} neue vorziehen</button>`:''}<button class="btn" id="tst">Test schreiben</button></div>
+   <p class="muted small" style="margin:10px 0 0">Freies Üben gibt keine XP. Die gibt es für Wörter, die heute dran sind.</p></div>
+   <div class="panel">${p.words.map(zeileHtml).join('')}</div>`;window.scrollTo(0,0);zeilenAktiv();
+  const f=$('#frei');if(f)f.onclick=()=>{startRunde(shuffle(be).slice(0,25).map(w=>w.id),'frei');};
+  const v=$('#vor');if(v)v.onclick=()=>vorziehen(frei.slice(0,10));$('#tst').onclick=()=>{testWahl={p:[p.id],n:Math.min(20,p.words.length),r:testWahl.r};renderTest();};}
+let such='';
+function renderListe(){modus(0);R=null;taste=null;const k=kurs,wackel=worte(aktiv(k)).filter(w=>st(w.id)[3]>=2&&stufe(w)<4).sort((a,b)=>st(b.id)[3]-st(a.id)[3]);
+  view.innerHTML=`<div class="panel"><h2>Alle Wörter</h2><input class="in" id="su" placeholder="Suchen, Deutsch oder Englisch" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(such)}"></div><div id="li"></div>`;
+  const z=()=>{const n=such.trim().toLowerCase();let h='';if(n.length>1){const t=worte(aktiv(k)).filter(w=>(w.en+' '+(w.o.x||'')+' '+w.de+' '+(w.o.a||[]).join(' ')).toLowerCase().includes(n));h=`<div class="panel">${t.length?t.map(zeileHtml).join(''):'<p>Nichts gefunden. Vielleicht anders geschrieben?</p>'}</div>`;}
+    else{if(wackel.length)h+=`<div class="panel"><h3>Deine harten Brocken</h3>${wackel.slice(0,15).map(zeileHtml).join('')}</div>`;h+=aktiv(k).map(p=>`<div class="panel"><h3>${p.name}</h3><p class="muted small">${p.sub}</p>${p.words.map(zeileHtml).join('')}</div>`).join('');}
+    $('#li').innerHTML=h;zeilenAktiv();};
+  $('#su').oninput=e=>{such=e.target.value;z();};z();}
+
+/* ============ Test ============ */
+let T=null,testWahl={p:null,n:20,r:'beide'};
+function renderTest(){modus(0);R=null;T=null;taste=null;const k=kurs,ps=aktiv(k);
+  if(!testWahl.p){testWahl.p=ps.filter(p=>p.words.some(w=>stufe(w)>0)).map(p=>p.id);if(!testWahl.p.length)testWahl.p=[ps[0].id];}
+  const neu=()=>{const y=window.scrollY;renderTest();window.scrollTo(0,y);};
+  view.innerHTML=`<div class="panel"><h2>Vokabeltest</h2><p>Wie in der Schule: keine Tipps, Ergebnis erst am Schluss. Was du hier richtig hast, wandert mindestens auf Eisen. Falsches übst du morgen noch mal.</p>
+   <h3>Welche Pakete?</h3><div class="chips">${ps.map(p=>`<button class="chip ${testWahl.p.includes(p.id)?'on':''}" data-tp="${p.id}">${p.name}</button>`).join('')}<button class="chip" id="alle">${testWahl.p.length===ps.length?'keins':'alle'}</button></div>
+   <h3>Wie viele Wörter?</h3><div class="chips">${[10,20,30].map(x=>`<button class="chip ${testWahl.n===x?'on':''}" data-tn="${x}">${x}</button>`).join('')}</div>
+   <h3>Richtung</h3><div class="chips">${[['beide','gemischt'],['en','Deutsch → Englisch'],['de','Englisch → Deutsch']].map(([v,l])=>`<button class="chip ${testWahl.r===v?'on':''}" data-tr="${v}">${l}</button>`).join('')}</div>
+   <button class="btn riesig" id="tlos" ${testWahl.p.length?'':'disabled'}>Test starten</button></div>
+   ${S.tests.length?`<div class="panel"><h3>Deine letzten Tests</h3><table class="fehl">${S.tests.slice(-8).reverse().map(t=>{const d=new Date(t.t);return `<tr><td>${d.getDate()}.${d.getMonth()+1}.</td><td>${t.p.map(id=>PAKET[id]?PAKET[id].name:id).slice(0,3).join(', ')}${t.p.length>3?' …':''}</td><td style="text-align:right;white-space:nowrap"><b>${String(t.r).replace('.',',')} / ${t.n}</b> (${Math.round(t.r/t.n*100)} %)</td></tr>`;}).join('')}</table></div>`:''}`;
+  view.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const id=b.dataset.tp;testWahl.p=testWahl.p.includes(id)?testWahl.p.filter(x=>x!==id):testWahl.p.concat(id);neu();});
+  $('#alle').onclick=()=>{testWahl.p=testWahl.p.length===ps.length?[]:ps.map(p=>p.id);neu();};
+  view.querySelectorAll('[data-tn]').forEach(b=>b.onclick=()=>{testWahl.n=+b.dataset.tn;neu();});view.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{testWahl.r=b.dataset.tr;neu();});
+  $('#tlos').onclick=()=>{const ws=shuffle(testWahl.p.reduce((a,id)=>a.concat(PAKET[id].words),[])).slice(0,testWahl.n);T={p:testWahl.p.slice(),i:0,t0:Date.now(),l:ws.map((w,i)=>({w,de:testWahl.r==='de'||(testWahl.r==='beide'&&i%3===2),v:''}))};T.l=shuffle(T.l);testFrage();};}
+function testFrage(){modus(1);const x=T.l[T.i],w=x.w;view.innerHTML=`<div class="rtop"><button class="btn sm" id="stop">Abbrechen</button><div class="band">${T.l.map((_,i)=>`<i class="${i===T.i?'akt':i<T.i?'l2':''}"></i>`).join('')}</div><b>${T.i+1}/${T.l.length}</b></div>
+   <div class="panel aufg"><div class="kopfz"><span>${POS[w.pos]}</span><span>${x.de?'auf Deutsch':'auf Englisch'}</span></div><div class="frage">${esc(x.de?zeig(w):w.de)}</div>${eingabe(x.de?'auf Deutsch …':'auf Englisch …',x.de?'de':'en').replace('>Prüfen<','>Weiter<')}</div>`;
+  fokus();$('#stop').onclick=()=>{T=null;renderTest();};$('#f').onsubmit=e=>{e.preventDefault();x.v=$('#in').value.trim();T.i++;if(T.i<T.l.length)testFrage();else testEnde();};}
+function testEnde(){modus(0);const t=dayNum(),X=T;T=null;X.l.forEach(x=>{const r=x.v?(x.de?checkDe(x.v,x.w):checkEn(x.v,x.w)):'nein';x.r=r==='ok'||r==='okfast'||r==='auch'?1:r==='fast'?.5:0;});
+  let xp=0;X.l.forEach(x=>{const w=x.w,s=st(w.id),fae=s[0]>0&&s[1]<=t;if(x.r===1){if(s[0]<SITZT){setW(w.id,SITZT,t+PAUSE[SITZT],true);erledigt(w.id);xp+=5;}else if(fae){const n=Math.min(5,s[0]+1);setW(w.id,n,t+PAUSE[n],true);erledigt(w.id);xp+=5;}}else if(s[0]){setW(w.id,Math.max(1,s[0]-(x.r?1:2)),t+1,false);}});
+  const pkt=()=>X.l.reduce((a,x)=>a+x.r,0),n=X.l.length,secs=Math.round(Math.min((Date.now()-X.t0)/1000,3600));
+  const eintrag={t:Date.now(),p:X.p,n,r:pkt()};S.tests.push(eintrag);if(S.tests.length>30)S.tests=S.tests.slice(-30);
+  const wert=()=>{const q=eintrag.r/n;if(n>=10&&q>=.9)S.stats.test90=Math.max(1,S.stats.test90);if(n>=20&&q===1)S.stats.test100=1;};wert();gainXP(xp);H.touchStreak();const bonus=zielPruefen();
+  H.logRound({app:APP,appName:NAME,world:'test',worldName:'Vokabeltest',boss:false,won:null,right:Math.floor(eintrag.r),total:n,planned:n,stars:null,secs,hints:0,done:true});
+  const zeichne=()=>{const f=X.l.filter(x=>x.r<1),q=Math.round(eintrag.r/n*100);view.innerHTML=`<div class="panel"><h2>Ergebnis</h2><div class="zahl">${String(eintrag.r).replace('.',',')} von ${n}</div><p class="muted">${q} Prozent${xp?` · +${xp} XP`:''}${bonus?` · Tagesziel +${bonus} XP`:''}</p>
+    ${f.length?`<table class="fehl">${f.map(x=>{const w=x.w,i=X.l.indexOf(x);let du=x.v?esc(x.v):'<span class="muted">nichts</span>',so=esc(x.de?w.de:zeig(w));if(!x.de&&x.v){const z=naechste(x.v,w);if(aehnlich(x.v,z)){const d=vergleich(x.v,z);du=d[0];so=d[1];}}return `<tr><td><b>${esc(x.de?zeig(w):w.de)}</b><div class="du">Du: ${du}</div><div class="neu">Richtig: <b>${so}</b></div>${x.r===.5?'<div class="muted small">Schreibfehler: halber Punkt</div>':''}${x.de&&x.v?`<button class="btn sm" data-doch="${i}" style="margin-top:6px">Stimmt auch</button>`:''}</td><td style="width:50px">${tonKnopf(w)}</td></tr>`;}).join('')}</table>`:'<p>Alles richtig. Stark!</p>'}
+    <div class="row" style="margin-top:14px"><button class="btn green" id="nochm">Neuer Test</button><button class="btn" id="heim">Zur Schmiede</button></div></div>`;
+    view.querySelectorAll('[data-doch]').forEach(b=>b.onclick=()=>{const x=X.l[+b.dataset.doch];x.r=1;S.stats.doch++;setW(x.w.id,Math.max(SITZT,stufe(x.w)),t+PAUSE[SITZT],true);eintrag.r=pkt();wert();save();checkAch();zeichne();});
+    $('#nochm').onclick=renderTest;$('#heim').onclick=renderHeim;};
+  merkeHeute();save();checkAch();zeichne();window.scrollTo(0,0);if(window.LernSync&&LernSync.active())try{LernSync.syncNow();}catch(e){}}
+
+/* ============ Erfolge ============ */
+function renderAch(){modus(0);R=null;taste=null;view.innerHTML=`<div class="panel"><h2>Erfolge: ${H.countApp(APP)} von ${ACH.length}</h2><p class="muted" style="margin:0">Beste Combo: ${S.stats.bestCombo} · Tagesziele: ${S.stats.ziele} · Längste Reihe: ${pl(S.stats.bestReihe,'Tag','Tage')}</p></div>
+  <div class="achs">${ACH.map(([id,ic,n,d])=>{const g=H.has(APP,id);return `<div class="ach ${g?'got':'locked'}"><div class="ai">${g?ic:'🔒'}</div><div><div class="an">${n}</div><div class="ad">${d}</div></div></div>`;}).join('')}</div>`;}
+
+/* ============ Einstellungen ============ */
+function renderOpt(){modus(0);R=null;taste=null;let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify({v:2,app:APP,state:S,profil:H.exportData()}))));}catch(e){}
+  const v=stimme(kurs);view.innerHTML=`<div class="panel"><h2>Ton</h2><label class="sch"><input type="checkbox" id="o1" ${S.set.ton?'checked':''}> Wörter vorlesen und Hör-Aufgaben</label><label class="sch"><input type="checkbox" id="o2" ${S.set.klang?'checked':''}> Hammerschlag bei richtigen Antworten</label>
+    <p class="muted small">${v?`Stimme: ${esc(v.name)} (${esc(v.lang)})`:'Auf diesem Gerät gibt es keine englische Stimme. Dann entfallen die Hör-Aufgaben.'}</p>${v?'<button class="btn sm blue" id="prob">Stimme testen</button>':''}</div>
+   <div class="panel"><h2>Spielstand</h2><p>Name: <input class="in" id="nm2" maxlength="16" value="${esc(H.get().name||'')}" style="width:210px;display:inline-block"> <button class="btn sm green" id="nmsave">Speichern</button></p>
+    <p class="muted small">Dein Fortschritt wird automatisch gespeichert. Mit dem Sync-Code aus dem Lern-Hub ist er auf allen Geräten gleich.</p>
+    <h3>Speichercode</h3><textarea class="code" id="code" readonly>${code}</textarea><div class="row" style="margin-top:8px"><button class="btn blue sm" id="copy">Kopieren</button><span id="cm" class="muted"></span></div>
+    <h3 style="margin-top:18px">Laden</h3><textarea class="code" id="imp" placeholder="Speichercode hier einfügen"></textarea><div class="row" style="margin-top:8px"><button class="btn green sm" id="load">Laden</button><span id="lm"></span></div>
+    <h3 style="margin-top:18px">Neu anfangen</h3><button class="btn red sm" id="reset">Wortschmiede zurücksetzen</button><div id="rs"></div></div>`;
+  $('#o1').onchange=e=>{S.set.ton=e.target.checked?1:0;save();};$('#o2').onchange=e=>{S.set.klang=e.target.checked?1:0;save();if(S.set.klang)klang(true);};const pr=$('#prob');if(pr)pr.onclick=()=>sag('On the one hand, city life is exciting.',kurs);
+  $('#nmsave').onclick=()=>{H.setName($('#nm2').value.trim());updateHeader();};
+  $('#copy').onclick=()=>{const ta=$('#code');try{navigator.clipboard.writeText(ta.value).then(()=>$('#cm').textContent='Kopiert',()=>{ta.select();$('#cm').textContent='Markiert, jetzt kopieren';});}catch(e){ta.select();}};
+  $('#load').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#imp').value.trim()))));if(o.app!==APP)throw 0;H.importData(o.profil);S=mergeS(defState(),o.state);lastRank=rankIdx(S.xp);save();checkAch();$('#lm').textContent='✔ Geladen';}catch(e){$('#lm').textContent='✘ Dieser Code passt nicht zur Wortschmiede.';}};
+  $('#reset').onclick=()=>{$('#rs').innerHTML='<div class="warn">Alle Stufen, Sterne und Erfolge der Wortschmiede löschen? <button class="btn red sm" id="ry">Ja, löschen</button> <button class="btn sm" id="rn">Abbrechen</button></div>';$('#rn').onclick=()=>{$('#rs').innerHTML='';};
+    $('#ry').onclick=()=>{S=defState();S.neuAb=Date.now();const G=H.get();Object.keys(G.ach).forEach(k=>{if(k.indexOf(APP+':')===0)delete G.ach[k];});H.importData(G);lastRank=0;save();registerApp();updateHeader();renderHeim();};};}
+
+/* ============ Start ============ */
+const SEITE={heim:()=>renderHeim(),liste:()=>renderListe(),test:()=>renderTest(),ach:()=>renderAch(),opt:()=>renderOpt()};
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{taste=null;if(R&&R.anz)ende(false);window.scrollTo(0,0);SEITE[b.dataset.nav]();});
+updateHeader();renderHeim();checkAch();H.checkGlobal();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});});
+</script>
+</body>
+</html>
