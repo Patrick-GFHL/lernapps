@@ -87,7 +87,7 @@ a.app:hover{transform:translateY(-3px)}
 <script>
 /* Neue Lern-Apps hier eintragen: Ordner, Name, Icon, Beschreibung, localStorage-Schlüssel der App (für die Sterne) */
 const APPS=[
-  {id:'vokabeln',dir:'vokabeln/',name:'Wortschmiede',icon:'⚒️',sub:'Englisch-Vokabeln Klasse 9 · Unit 1 und Unit 2 bis „university“ · jeden Tag eine kurze Runde',key:'vokabeln_v1',maxStars:30,isNew:true},
+  {id:'vokabeln',dir:'vokabeln/',name:'Wortschmiede',icon:'⚒️',sub:'Vokabeln Klasse 9 · Englisch: Unit 1 und Unit 2 bis „university“ · Latein: bis Lektion 21 · jeden Tag eine kurze Runde',key:'vokabeln_v1',maxStars:96,isNew:true},
   {id:'englisch-comment',dir:'englisch-comment/',name:'Comment-Arena',icon:'💬',sub:'Englisch Klasse 9 · Comment schreiben: Aufbau, Überleitungen, Argumente, Stil, typische Fehler, Schreibwerkstatt · KA am 14.01.',key:'englComment_v1',maxStars:21,isNew:true},
   {id:'chemie-ka1',dir:'chemie-ka1/',name:'Chemie-Fabrik',icon:'🏭',sub:'Chemie Klasse 9 · KA Nr. 1: Massengesetze, Formeln, Reaktionsgleichungen, Stoffmenge, Stöchiometrie, Redoxreaktionen',key:'chemieMinerKA1_v1',maxStars:27,isNew:false},
   {id:'bio-immun-evo',dir:'bio-immun-evo/',name:'Immun-Festung',icon:'🛡️',sub:'Biologie Klasse 9 · Bakterien &amp; Viren, Krankheiten, Abwehr, Impfung, Allergie, Lamarck &amp; Darwin, Weismann, Urteilsbildung',key:'bioImmunEvo_v1',maxStars:33,isNew:false},
@@ -115,8 +115,11 @@ function renderProfile(){
 /* Wortschmiede: was ist heute dran? (gleiche Tageszählung wie in der App) */
 function vokHeute(){const s=read('vokabeln_v1'),n=new Date(),d=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);
   if(!s||!s.w||!Object.keys(s.w).length)return '';
-  if(s.heute&&s.heute.d===d)return s.heute.z?'✔ Tagesziel geschafft':s.heute.offen?`Heute noch ${s.heute.offen} ${s.heute.offen===1?'Wort':'Wörter'}`:'';
-  const f=Object.values(s.w).filter(x=>x[0]>0&&x[1]<=d).length;return f?`Heute dran: ${f} ${f===1?'Wort':'Wörter'} und neue`:'Heute dran: neue Wörter';}
+  const wort=n=>n+(n===1?' Wort':' Wörter'),ids=Object.keys(s.w),heute=s.heute&&s.heute.d===d&&s.heute.k||{};
+  /* je Sprache: was in der App heute schon berechnet wurde, sonst die fälligen Wörter zählen */
+  return [['en','Englisch'],['la','Latein']].filter(([k])=>ids.some(id=>id.indexOf(k+':')===0)).map(([k,name])=>{const h=heute[k];
+    if(h)return name+(h.z?': ✔ geschafft':h.o?`: heute noch ${wort(h.o)}`:': ✔ für heute fertig');
+    const f=ids.filter(id=>id.indexOf(k+':')===0&&s.w[id][0]>0&&s.w[id][1]<=d).length;return name+(f?`: heute ${wort(f)} und neue`:': neue Wörter');}).join('<br>⚒️ ');}
 function renderApps(){
   const SORT=APPS.slice().sort((x,y)=>(H.isLocked(x.id)?1:0)-(H.isLocked(y.id)?1:0));
   document.getElementById('apps').innerHTML=SORT.map(a=>{

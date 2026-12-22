@@ -8,4 +8,9 @@ Neue App mit eigenem Spielstand: den localStorage-Schlüssel in `shared/sync.js`
 
 ## Wortschmiede (`vokabeln/`)
 
-Dauerhafter Vokabeltrainer. Die Wörter stehen in `vokabeln/en.js` (Aufbau oben in der Datei erklärt). Pakete mit `an: 1` sind sichtbar, alle anderen warten. `arbeit: 1` heißt: gehört zur nächsten Arbeit, Datum steht oben unter `arbeit`. Eine weitere Sprache (z. B. Latein) kommt als eigene Datei `la.js` mit `window.VOK.la = {…, nurDeutsch: 1}` dazu, dann wird nur in Richtung Deutsch abgefragt. Kennungen der Wörter nicht ändern, sonst geht deren Lernstand verloren.
+Dauerhafter Vokabeltrainer für Englisch (`vokabeln/en.js`) und Latein (`vokabeln/la.js`). Der Aufbau ist jeweils oben in der Datei erklärt. Pakete mit `an: 1` sind sichtbar, alle anderen warten.
+
+- **Neue Lektion oder Unit freischalten:** beim Paket `an: 1` setzen. In Latein kommt die neueste Lektion automatisch zuerst dran (`rueckwaerts: 1`). Danach in `index.html` (Hub) Beschreibung und `maxStars` der Kachel anpassen (3 Sterne je sichtbarem Paket) und in `sw.js` die Cache-Nummer erhöhen.
+- **Arbeit eintragen:** oben im Kurs `arbeit: {name, datum, neuBis}` und bei den Paketen, die drankommen, `arbeit: 1`. Der Tagesplan verteilt die neuen Wörter dann so, dass bis `neuBis` alles einmal dran war. Die Sprache mit der nächsten Arbeit ist an jedem neuen Tag vorausgewählt.
+- **Latein** wird nur in Richtung Deutsch abgefragt (`nurDeutsch: 1`). Statt eines Beispielsatzes stehen dort die Lernformen.
+- Kennungen der Wörter nicht ändern, sonst geht deren Lernstand verloren.

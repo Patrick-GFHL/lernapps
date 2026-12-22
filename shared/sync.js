@@ -87,8 +87,16 @@
     if(A.plan || B.plan){ o.plan = {}; var ap = A.plan||{}, bp = B.plan||{};
       Object.keys(ap).concat(Object.keys(bp)).forEach(function(c){ var a = ap[c], b = bp[c]; o.plan[c] = !a ? b : !b ? a : a.d > b.d ? a : b.d > a.d ? b : {d:a.d, ids:vereinigt(a.ids, b.ids), f:vereinigt(a.f, b.f), x:Math.max(a.x||0, b.x||0), z:Math.max(a.z||0, b.z||0)}; }); }
     if(A.tests || B.tests){ var seen = {}; o.tests = (A.tests||[]).concat(B.tests||[]).filter(function(t){ if(seen[t.t]) return false; seen[t.t] = 1; return true; }).sort(function(x, y){ return x.t - y.t; }).slice(-30); }
-    if(A.heute && B.heute) o.heute = A.heute.d > B.heute.d ? A.heute : B.heute.d > A.heute.d ? B.heute : {d:A.heute.d, offen:Math.min(A.heute.offen, B.heute.offen), z:Math.max(A.heute.z||0, B.heute.z||0)};
+    if(A.heute && B.heute) o.heute = A.heute.d > B.heute.d ? A.heute : B.heute.d > A.heute.d ? B.heute : heuteMix(A.heute, B.heute);
     return JSON.stringify(stabil(o));
+  }
+  /* Tagesstand der Wortschmiede für den Hub, je Sprache: das Gerät, das weiter ist, zählt */
+  function heuteMix(a, b){
+    var k = {}, ak = a.k||{}, bk = b.k||{}, l = Object.keys(ak).concat(Object.keys(bk));
+    if(!l.length) return {d:a.d, offen:Math.min(a.offen, b.offen), z:Math.max(a.z||0, b.z||0)};
+    l.forEach(function(c){ var x = ak[c], y = bk[c]; k[c] = !x ? y : !y ? x : {o:Math.min(x.o, y.o), z:Math.max(x.z||0, y.z||0)}; });
+    var offen = 0, z = 1; for(var c in k){ offen += k[c].o; if(!k[c].z) z = 0; }
+    return {d:a.d, offen:offen, z:z, k:k};
   }
   var EINZELN = {vokabeln_v1:1, englComment_v1:1};
   /* Remote in lokal einmischen. preferRemote: beim Beitreten gewinnt der Cloud-Stand immer. */

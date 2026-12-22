@@ -108,14 +108,15 @@ function render(){
 function lies(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
 function vokabeln(){
   const s=lies('vokabeln_v1'),el=document.getElementById('vok');if(!s||!s.w||!Object.keys(s.w).length)return null;
-  const n=new Date(),d=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),W=Object.entries(s.w),z=[0,1,2,3,4,5].map(i=>W.filter(x=>x[1][0]===i).length),sicher=z[3]+z[4]+z[5];
-  const z14=W.length,schwer=W.filter(x=>x[1][3]>=2&&x[1][0]<3).sort((a,b)=>b[1][3]-a[1][3]).slice(0,8).map(x=>x[0].split(':')[1].replace(/-(sth|sb)$/,'').replace(/-/g,' '));
-  el.style.display='';el.innerHTML=`<h2>⚒️ Vokabeln</h2><div class="kpis"><div class="kpi"><div class="v">${sicher} <span class="muted" style="font-size:16px">von ${z14}</span></div><div class="l">gelernte Wörter sitzen (Eisen oder besser)</div></div>
+  const n=new Date(),d=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5),W=Object.entries(s.w),z=[0,1,2,3,4,5].map(i=>W.filter(x=>x[1][0]===i).length);
+  const SP=[['en','Englisch'],['la','Latein']].map(([k,name])=>{const w=W.filter(x=>x[0].indexOf(k+':')===0);return {name,n:w.length,sicher:w.filter(x=>x[1][0]>=3).length};}).filter(x=>x.n);
+  const schwer=W.filter(x=>x[1][3]>=2&&x[1][0]<3).sort((a,b)=>b[1][3]-a[1][3]).slice(0,8).map(x=>x[0].split(':')[1].replace(/-(sth|sb)$/,'').replace(/-/g,' '));
+  el.style.display='';el.innerHTML=`<h2>⚒️ Vokabeln</h2><div class="kpis">${SP.map(x=>`<div class="kpi"><div class="v">${x.sicher} <span class="muted" style="font-size:16px">von ${x.n}</span></div><div class="l">${x.name}: gelernte Wörter sitzen (Eisen oder besser)</div></div>`).join('')}
     <div class="kpi"><div class="v">${s.ziel&&s.ziel.last>=d-1?s.ziel.reihe:0}</div><div class="l">Tagesziele in Folge${s.ziel&&s.ziel.last===d?' (heute geschafft)':' (heute noch offen)'}</div></div>
     <div class="kpi"><div class="v" style="font-size:18px;line-height:1.35">${['','Holz','Stein','Eisen','Gold','Diamant'].map((n,i)=>i&&z[i]?z[i]+' '+n:'').filter(Boolean).join(', ')}</div><div class="l">Stufen der Wörter</div></div>
     <div class="kpi"><div class="v">${(s.stats&&s.stats.doch)||0}</div><div class="l">mal selbst als richtig gewertet („stimmt auch“)</div></div></div>
     ${schwer.length?`<p style="margin:12px 0 0"><b>Schwierige Wörter:</b> ${esc(schwer.join(', '))}</p>`:''}`;
-  return `Vokabeln: ${sicher} von ${z14} gelernten Wörtern sitzen, Tagesziel ${s.ziel&&s.ziel.last>=d-1?s.ziel.reihe:0} Tage in Folge`;}
+  return `Vokabeln: ${SP.map(x=>`${x.name} ${x.sicher} von ${x.n}`).join(', ')} gelernten Wörtern sitzen, Tagesziel ${s.ziel&&s.ziel.last>=d-1?s.ziel.reihe:0} Tage in Folge`;}
 function texte(){
   const s=lies('englComment_v1'),el=document.getElementById('texte');if(!s||!s.texte)return null;
   const T=Object.values(s.texte).filter(x=>(x.text||'').trim().length>40).sort((a,b)=>b.t-a.t);if(!T.length)return null;
