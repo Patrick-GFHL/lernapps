@@ -232,6 +232,7 @@ function checkEn(eing,w,satz){const n=normEn(eing);if(!n)return 'leer';const f=e
 function checkDe(eing,w){const roh=String(eing).trim();if(!roh)return 'leer';const f=[...deForms(w)];
   const teile=ohneKl(roh).reduce((a,x)=>a.concat([x],x.split(/[;,\/]| oder /)),[]).map(normDe).filter(Boolean);if(!teile.length)return 'nein';
   if(teile.some(n=>f.includes(n)))return 'ok';
+  if(w.k.packs.some(p=>p.an&&p.words.some(o=>o!==w&&enForms(o).some(x=>enForms(w).includes(x))&&teile.some(n=>deForms(o).has(n)))))return 'auch'; // gleiches Wort, andere Bedeutung
   return teile.some(n=>f.some(x=>dist(n,x)<=(x.length>=9?2:x.length>=5?1:0)))?'okfast':'nein';}
 /* Unterschiede sichtbar machen (längste gemeinsame Teilfolge) */
 function vergleich(du,soll){const a=[...du],b=[...soll],m=a.length,n=b.length,L=Array.from({length:m+1},()=>new Array(n+1).fill(0));const eq=(x,y)=>x.toLowerCase()===y.toLowerCase();
@@ -435,7 +436,9 @@ function wahlDe(w,x){const opt=shuffle([w].concat(ablenker(w)));let zu=false;
 function tippDe(w,x){let zu=false;rahmen(`<div class="row"><div class="frage" style="flex:1">${esc(zeig(w))}</div>${tonKnopf(w)}</div>${eingabe('auf Deutsch …','de')}<div id="hi"></div><div class="row"><button class="btn sm" id="nix">${x.s==='neu'?'Kenn ich noch nicht':'Weiß ich nicht'}</button><button class="btn sm" id="satz">Beispielsatz</button></div>`,w,`${POS[w.pos]} · Was heißt das?`);
   sag(sprech(w),w.k);fokus();$('#satz').onclick=()=>{$('#satz').disabled=true;$('#hi').innerHTML=`<div class="satz">${satzFett(w)}</div>`;fokus();};
   $('#nix').onclick=()=>{if(zu)return;zu=true;einfrieren('schlecht');if(x.s==='neu')return unbekannt(w,x);auswertung(w,x,'nein','',true);};
-  $('#f').onsubmit=e=>{e.preventDefault();if(zu)return;const v=$('#in').value,r=checkDe(v,w);if(r==='leer'){fokus();return;}zu=true;einfrieren(r==='nein'?'schlecht':'gut');if(r==='nein'&&x.s==='neu')return unbekannt(w,x,'Noch nicht ganz. Schau es dir an');auswertung(w,x,r==='nein'?'nein':'ok',v,true);};}
+  $('#f').onsubmit=e=>{e.preventDefault();if(zu)return;const v=$('#in').value,r=checkDe(v,w);if(r==='leer'){fokus();return;}
+    if(r==='auch'&&!x.auch){x.auch=1;$('#satz').disabled=true;$('#hi').innerHTML=`<div class="hinw">Das heißt es auch. Hier ist eine andere Bedeutung gesucht:</div><div class="satz">${satzFett(w)}</div>`;$('#in').select();return;}
+    const gut=r==='ok'||r==='okfast';zu=true;einfrieren(gut?'gut':'schlecht');if(!gut&&x.s==='neu')return unbekannt(w,x,'Noch nicht ganz. Schau es dir an');auswertung(w,x,gut?'ok':'nein',v,true);};}
 function unbekannt(w,x,titel){R.anz++;lernen(w);zeit();karte(w,x,titel);}
 
 /* --- Wort aus Buchstaben oder Wörtern bauen --- */
