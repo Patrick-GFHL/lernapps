@@ -276,6 +276,119 @@ PRAEP: [
  ['the difference <b>___</b> city and country life', ['between', 'of', 'from', 'to']], ['They spend a lot of money <b>___</b> clothes.', ['on', 'for', 'at', 'in']], ['You should stand up <b>___</b> your friends.', ['for', 'by', 'at', 'of']], ['Do not put the blame <b>___</b> others.', ['on', 'to', 'for', 'at']], ['He is good <b>___</b> writing.', ['at', 'in', 'on', 'by']], ['That is a good example <b>___</b> teamwork.', ['of', 'from', 'to', 'on']]
 ],
 
+/* ==================== Spiegelsaal: Fehler aus eigenen Texten, an anderen Themen geübt ====================
+   Alle Sätze sind selbst geschrieben. Der Satz ist zugleich die Kennung dafür, was schon sitzt: Wer ihn ändert, fängt bei diesem Satz neu an. */
+/* [Gruppe, Satz mit [Lücke], deutscher Hinweis, typische Falle(n), weitere richtige Antworten] */
+ZWILLING: [
+ ['wichtig', 'Friends are more [important] than money.', 'wichtig', ['imported']],
+ ['wichtig', 'An [important] advantage of a big city is public transport.', 'wichtig', ['imported']],
+ ['wichtig', 'It is [important] to listen to other opinions.', 'wichtig', ['imported']],
+ ['wichtig', 'The most [important] reason is your health.', 'wichtig', ['imported']],
+ ['leben', 'A dog can change your whole [life].', 'Leben', ['live']],
+ ['leben', 'Team sport prepares you for later [life].', 'Leben', ['live']],
+ ['leben', '[Life] in a village is quieter than in a city.', 'das Leben', ['live'], ['living']],
+ ['leben', 'Many people want to [live] near a big city.', 'wohnen, leben', ['life']],
+ ['leben', 'My grandparents [live] on a farm.', 'leben, wohnen', ['life']],
+ ['seite', 'Every plan has a good and a bad [side].', 'Seite', ['site']],
+ ['seite', 'We should always look at both [sides] of a problem.', 'Seiten', ['sites', 'site', 'side']],
+ ['seite', 'This [site] shows you the cheapest flights.', 'Internetseite', ['side'], ['website', 'web site', 'webpage', 'web page', 'page']],
+ ['geraet', 'We have to switch off all our [devices] in class.', 'Geräte', ['devises', 'devise', 'device']],
+ ['geraet', 'A tablet is a useful [device] for school.', 'Gerät', ['devise']],
+ ['studie', 'A new [study] shows that many teenagers sleep too little.', 'Studie', ['studie']],
+ ['studie', '[Studies] show that sport helps you to concentrate.', 'Studien', ['studien', 'studys', 'study']]
+],
+ZW_ERKL: {
+ wichtig: '<b>important</b>: wichtig. <b>imported</b>: importiert.',
+ leben: '<b>life</b>: das Leben (Nomen). <b>live</b>: leben, wohnen (Verb).',
+ seite: '<b>side</b>: die Seite. <b>site</b>: Website oder Gelände.',
+ geraet: '<b>device</b>: das Gerät, mit c. Das Verb devise heißt „sich ausdenken“.',
+ studie: '<b>study</b>: die Studie, Mehrzahl <b>studies</b>.'
+},
+/* [Gruppe, Satz mit [Lücke], Hinweis, Falle(n), weitere richtige Antworten, Erklärung] */
+WENDUNG: [
+ ['detail', 'Please explain your idea [in detail].', 'genau, ausführlich', ['detailed', 'in detailed', 'in details', 'more detailed', 'detail'], ['in more detail', 'in great detail'], 'Nach dem Verb: <b>in detail</b>. Vor einem Nomen: a detailed plan.'],
+ ['tell', 'My parents always [tell] me to go to bed early.', 'sagen', ['say', 'says', 'said'], ['told'], 'Mit Person heißt es <b>tell</b>: They tell me to go. Ohne Person: say.'],
+ ['tell', 'The coach [told] us to run faster.', 'sagte', ['said', 'say', 'says'], ['tells'], 'Mit Person heißt es <b>tell, told</b>: He told us to run.'],
+ ['reason', 'Another [reason] why I like dogs is that they are always happy to see you.', 'Grund', ['point', 'argument', 'thing'], [], 'Grund, warum: <b>reason why</b>. Nach point steht kein why.'],
+ ['interested', 'Some students are not interested [in] sport.', 'an', ['on', 'at', 'by', 'for', 'of', 'about', 'an'], [], 'Es heißt immer <b>interested in</b> und uninterested in.'],
+ ['do', 'A good dog [does] exactly what you want.', 'tut, macht', ['makes', 'make', 'do'], [], 'machen im Sinn von tun: <b>do</b>. make heißt „herstellen“: make a cake.'],
+ ['ing', 'Some people start [playing] games when they are bored.', 'spielen', ['play', 'plays', 'played'], ['to play'], 'Nach start: <b>start playing</b> oder start to play.'],
+ ['aufschreiben', 'Many people [write down] their goals and then forget them.', 'aufschreiben (zwei Wörter)', ['write on', 'write up', 'write', 'handwrite', 'handwriting'], ['note down'], 'aufschreiben: <b>write down</b>. handwriting heißt „Handschrift“.']
+],
+/* Auswahl: die erste Antwort ist richtig */
+WENDUNG_MC: [
+ { g: 'detail', q: '„Beschreib es genauer.“', c: ['Describe it in more detail.', 'Describe it more detailed.', 'Describe it in more detailed.', 'Describe it detailed more.'], e: 'Nach dem Verb: in detail, in more detail. detailed steht vor einem Nomen: a detailed text.' },
+ { g: 'tell', q: '„Meine Mutter sagt, ich soll früher ins Bett gehen.“', c: ['My mother tells me to go to bed earlier.', 'My mother says me to go to bed earlier.', 'My mother says to me, go to bed earlier.', 'My mother tells me, that I go to bed earlier.'], e: 'tell + Person + to + Verb, ohne Komma.' },
+ { g: 'reason', q: '„Ein weiterer Grund, warum Haustiere gut sind, ist …“', c: ['Another reason why pets are good is …', 'Another point why pets are good is …', 'Another reason because pets are good is …', 'One more point because pets are good is …'], e: 'Grund, warum: reason why' },
+ { g: 'interested', q: '„Er interessiert sich nicht für den Unterricht.“', c: ['He is not interested in the lesson.', 'He is not interested by the lesson.', 'He is not interesting in the lesson.', 'He does not interest for the lesson.'], e: 'interested in. interesting heißt „interessant“.' },
+ { g: 'seite', q: '„Social Media hat auch gute Seiten.“', c: ['Social media also has good sides.', 'Social media also has good sites.', 'Social media has not only bad sites.', 'Social media has also a good site.'], e: 'side: Seite. site: Website oder Gelände.' },
+ { g: 'to', q: '„Bitte deinen Lehrer, es zu erklären.“', c: ['Ask your teacher to explain it.', 'Ask your teacher, to explain it.', 'Ask your teacher that he explains it.', 'Ask to your teacher to explain it.'], e: 'ask + Person + to + Verb, ohne Komma.' },
+ { g: 'verb', q: '„auch wenn du zu Hause bist“', c: ['even if you are at home', 'even if you at home', 'even if you home are', 'also if you at home are'], e: 'Jeder Satz braucht ein Verb, direkt nach dem Subjekt: you are.' },
+ { g: 'und', q: '„Sie steht auf, frühstückt und geht zur Schule.“', c: ['She gets up, has breakfast and goes to school.', 'She gets up, has breakfast, goes to school.', 'She get up, have breakfast and go to school.', 'She gets up has breakfast, goes to school.'], e: 'Vor dem letzten Teil einer Aufzählung steht and.' },
+ { g: 'them', q: '„Die Bücher sind lang, aber ich mag sie.“', c: ['The books are long, but I like them.', 'The books are long, but I like it.', 'The books are long, but I like they.', 'The books is long, but I like them.'], e: 'books ist Mehrzahl, also them.' },
+ { g: 'wichtig', q: '„Das ist der wichtigste Punkt.“', c: ['This is the most important point.', 'This is the most imported point.', 'This is the importantest point.', 'This is the more important point.'], e: 'important: wichtig. Lange Adjektive steigert man mit more und most.' },
+ { g: 'studie', q: '„eine Studie aus den USA“', c: ['a study from the USA', 'a studie from the USA', 'a studying from the USA', 'a studies from the USA'], e: 'study, Mehrzahl studies' },
+ { g: 'aufschreiben', q: '„Viele schreiben etwas auf und vergessen es dann.“', c: ['Many people write something down and then forget it.', 'Many people have a handwriting and then forget it.', 'Many people write something on and then forget it.', 'Many people do a handwriting and then forget it.'], e: 'aufschreiben: write down. handwriting heißt „Handschrift“.' },
+ { g: 'leben', q: '„das Leben nach der Schule“', c: ['life after school', 'live after school', 'the live after school', 'lives after school'], e: 'life ist das Nomen. Allgemein gesagt steht es ohne the.' }
+],
+/* wie HIT: [Satz mit [Fehler], Verbesserung, Erklärung], dazu vorne die Gruppe */
+SPIEGEL_HIT: [
+ ['wichtig', 'The most [imported] thing in a team is trust.', 'the most important thing', 'imported heißt „importiert“.'],
+ ['wichtig', 'It is more [imported] to be healthy than to be rich.', 'more important', 'imported heißt „importiert“.'],
+ ['seite', 'Living in the country has many good [sites].', 'many good sides', 'site heißt „Website“ oder „Gelände“.'],
+ ['leben', 'People in the country have a quiet [live].', 'a quiet life', 'live ist das Verb, life das Nomen.'],
+ ['leben', 'After school, your real [live] begins.', 'your real life', 'live ist das Verb, life das Nomen.'],
+ ['geraet', 'Please switch off your [devises] at night.', 'your devices', 'Das Gerät schreibt man mit c: device.'],
+ ['reason', 'There is another [point] why I like school uniforms.', 'another reason why', 'Grund, warum: reason why'],
+ ['interested', 'Some teenagers are not interested [by] politics.', 'interested in politics', 'Es heißt immer interested in.'],
+ ['detail', 'You should explain your plan [detailed].', 'explain your plan in detail', 'Nach dem Verb: in detail'],
+ ['tell', 'My father often [says] me to help in the garden.', 'My father often tells me to help', 'Mit Person heißt es tell.'],
+ ['them', 'I love comics and read [it] every evening.', 'read them', 'comics ist Mehrzahl, also them.'],
+ ['plural', '[Student] need more time for their hobbies.', 'Students need', 'Mehrere Schüler: students, mit s'],
+ ['to', 'She asked [me, to] help her with her homework.', 'She asked me to help her', 'Vor to steht hier kein Komma.'],
+ ['studie', 'A new [Studie] shows that pets make people happy.', 'A new study', 'Studie ist deutsch. Englisch: study'],
+ ['do', 'A robot [makes] everything you say.', 'does everything you say', 'machen im Sinn von tun: do. make: herstellen'],
+ ['ing', 'Many teenagers start [scroll] through their phones before breakfast.', 'start scrolling', 'Nach start: Verb mit -ing'],
+ ['namen', 'My cousin watches [youtube] for hours.', 'YouTube', 'Namen schreibt man groß, auch die von Apps und Spielen.'],
+ ['because', 'I like my [village, because] everybody knows me.', 'I like my village because …', 'Vor because steht hier kein Komma.']
+],
+/* Komma statt Satzende: [,] markiert die Stelle, an der ein neuer Satz beginnt. Zweites Feld: Zeichen, das dort hingehört */
+KOMMA: [
+ ['If you live in a village, you need a bike[,] the bus only comes twice a day.'],
+ ['Pets are great friends[,] for example, my dog always waits for me at the door.'],
+ ["In my view, school should start later[,] many students are still tired at eight o'clock."],
+ ['Firstly, uniforms save money[,] you do not need expensive shoes, jackets or bags.'],
+ ['When I was ten, I got my first phone[,] my parents checked it every evening.'],
+ ['Of course, a year abroad is expensive[,] however, there are scholarships.'],
+ ['My sister, who lives in Berlin, loves the city[,] she never wants to move back.'],
+ ['Although it was raining, we went swimming[,] it was a great day.'],
+ ['On the one hand, phones are useful[,] on the other hand, they can distract you.'],
+ ['To sum up, sport is good for your body[,] it also helps you to make new friends.'],
+ ['If you have a question, you can ask your teacher[,] you do not have to wait until the next day.'],
+ ['As a result, many students sleep badly[,] they cannot concentrate in class.'],
+ ['My parents trust me[,] that is why I show them my phone, my messages and my photos.'],
+ ['Should schools have uniforms[,] some people say yes, but others say no.', '?'],
+ ['Is it a good idea to live in the country[,] in my view, it is.', '?']
+],
+/* Welcher Satz sagt aus Versehen das Gegenteil? Die erste Antwort ist der verdrehte Satz */
+GEGENTEIL: [
+ { q: 'Du bist <b>für</b> Schuluniformen.', c: ['Schools without uniforms have fewer problems with bullying.', 'Uniforms can stop bullying because everybody wears the same.', 'With a uniform, nobody has to buy expensive brands.', 'There is no better way to feel like a team than a uniform.'] },
+ { q: 'Du bist <b>gegen</b> Handys im Unterricht.', c: ['Students should not switch off their phones during lessons.', 'Phones should stay in the bag during lessons.', 'You cannot concentrate with a phone on your desk.', 'Schools should not allow phones in class.'] },
+ { q: 'Du findest: Nur wer sich kümmern kann, soll ein <b>Haustier</b> haben.', c: ['People who can look after a pet should not have one.', 'People who cannot look after a pet should not have one.', 'If you do not have time for a pet, do not buy one.', 'Only people with enough time should get a pet.'] },
+ { q: 'Du bist <b>für</b> ein Auslandsjahr.', c: ['There is no reason to spend a year abroad.', 'There is no better way to learn a language than a year abroad.', 'Nobody should miss this great opportunity.', 'You will not forget your host family.'] },
+ { q: 'Du bist <b>gegen</b> Social Media für Kinder unter 16.', c: ['Children under 16 should not be kept away from social media.', 'Children under 16 should not use social media.', 'Social media is not safe for young children.', 'Parents should not allow social media before the age of 16.'] },
+ { q: 'Du möchtest, dass die Schule <b>später</b> anfängt.', c: ["School should not start later than eight o'clock.", "School should not start before nine o'clock.", 'Nobody can learn well when they are tired.', "Eight o'clock is too early for most teenagers."] },
+ { q: 'Du findest, Eltern sollen Handys <b>nicht</b> kontrollieren.', c: ["Parents who do not check their children's phones make a mistake.", 'Parents should trust their children.', 'Nobody likes it when other people read their messages.', 'Checking a phone is not a sign of trust.'] }
+],
+/* Bleibt das Beispiel beim Thema? Die erste Antwort passt genau zur Frage */
+BEZUG: [
+ { q: 'Should students use tablets in class?', c: ['With a tablet, you can look up a new word during the lesson.', 'At home, I watch films on my tablet every evening.', 'My sister got a new tablet for her birthday.', 'Tablets are smaller than laptops.'], e: 'Gefragt ist nach dem Unterricht, nicht nach zu Hause.' },
+ { q: 'Should dogs be allowed in the office?', c: ['A dog can help people to relax on a stressful day at work.', 'My dog sleeps in my bed at night.', 'Dogs need a long walk every morning.', 'There are many different kinds of dogs.'], e: 'Gefragt ist nach dem Büro, nicht nach Hunden allgemein.' },
+ { q: 'Should school start at nine?', c: ['Tired students cannot follow the first lesson.', 'My favourite lesson is sport.', 'Our school is near the station.', 'I often watch TV after school.'], e: 'Gefragt ist nach der Uhrzeit, nicht nach der Schule allgemein.' },
+ { q: 'Should teenagers have a part-time job?', c: ['If you earn your own money, you learn to plan what you spend.', 'My mother works in an office.', 'Some jobs are very interesting.', 'I get pocket money every month.'], e: 'Gefragt ist nach Jobs für Jugendliche, nicht nach Jobs allgemein.' },
+ { q: 'Should there be no homework at weekends?', c: ['Without homework, you have two whole days for your family and your hobbies.', 'On Mondays, we have maths in the first lesson.', 'My homework is always on my desk.', 'Our teachers are very nice.'], e: 'Gefragt ist nach dem Wochenende ohne Hausaufgaben.' }
+],
+
 /* ==================== Schreibwerkstatt ==================== */
 THEMEN: [
  { id: 'abroad', t: 'Every student should spend a few months abroad.', d: 'Auslandsaufenthalt', pro: ['fluent English', 'more independent, more self-confident', 'new friends, another culture', 'good for your CV'], con: ['expensive', 'homesick', 'miss lessons at home', 'no time with friends and team'], w: ['abroad', 'exchange', 'opportunity', 'self-confident', 'be homesick', 'advantage'],

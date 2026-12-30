@@ -77,7 +77,7 @@
     }
     var o = {}, k; for(k in A) o[k] = A[k]; for(k in B) if(!(k in o)) o[k] = B[k];
     ['xp','combo','curCombo','neuAb'].forEach(function(f){ if(A[f] !== undefined || B[f] !== undefined) o[f] = Math.max(A[f]||0, B[f]||0); });
-    ['stars','plays'].forEach(function(f){ if(A[f] || B[f]) o[f] = maxMap(A[f], B[f]); });
+    ['stars','plays','sp'].forEach(function(f){ if(A[f] || B[f]) o[f] = maxMap(A[f], B[f]); });
     if(A.stats || B.stats){ o.stats = maxMap(A.stats, B.stats); if(o.stats.byWorld) o.stats.byWorld = maxMap((A.stats||{}).byWorld, (B.stats||{}).byWorld); }
     if(A.w || B.w){ o.w = {}; var aw = A.w||{}, bw = B.w||{};
       Object.keys(aw).concat(Object.keys(bw)).forEach(function(id){ var a = aw[id], b = bw[id]; o.w[id] = !a ? b : !b ? a : (a[5]||0) !== (b[5]||0) ? ((a[5]||0) > (b[5]||0) ? a : b) : a[0] >= b[0] ? a : b; }); }
